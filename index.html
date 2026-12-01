@@ -165,6 +165,19 @@ button,a{-webkit-tap-highlight-color:transparent}
  .video-channel-link{font-size:11px}
 }
 
+
+/* Victory Month banner */
+.victory-month{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#006a3c 0%,#008c50 52%,#e51b36 52%,#b5122b 100%);color:#fff;padding:22px 16px;margin:0;border-bottom:4px solid #f4c542}
+.victory-month:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;border:2px solid #ffffff35;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 18px #ffffff0d,0 0 0 38px #ffffff0a}
+.victory-month-inner{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:center;gap:18px;text-align:center}
+.victory-month-flag{width:58px;height:38px;flex:0 0 auto;background:#006a3c;border:1px solid #ffffff55;display:grid;place-items:center;box-shadow:0 5px 15px #0003}
+.victory-month-flag:after{content:"";width:19px;height:19px;border-radius:50%;background:#f42a41}
+.victory-month-copy{position:relative}
+.victory-month-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:2px;color:#ffe7a0;margin-bottom:2px}
+.victory-month h2{font-size:clamp(23px,4vw,36px);line-height:1.2;margin:0;font-weight:900;text-shadow:0 2px 8px #0003}
+.victory-month p{margin:6px 0 0;font-size:14px;font-weight:600;color:#fff}
+@media(max-width:520px){.victory-month{padding:17px 12px}.victory-month-inner{gap:11px}.victory-month-flag{width:46px;height:30px}.victory-month-flag:after{width:15px;height:15px}.victory-month p{font-size:12px}.victory-month-kicker{font-size:10px;letter-spacing:1.5px}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"BD Barguna News","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","description":"বরগুনা ও দেশের সর্বশেষ সংবাদ, ছবি ও ভিডিও খবর।","inLanguage":"bn-BD"}</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -175,6 +188,19 @@ button,a{-webkit-tap-highlight-color:transparent}
 <div id="readingProgress" aria-hidden="true"></div>
 <button id="backToTop" type="button" aria-label="পাতার উপরে যান" title="উপরে যান">↑</button>
 <div class="topbar"><div class="wrap"><span id="today">আজকের সংবাদ</span><span>বরগুনা, বাংলাদেশ</span></div></div>
+
+<section class="victory-month" id="victoryMonthBanner" aria-label="বিজয় মাস">
+  <div class="victory-month-inner">
+    <span class="victory-month-flag" aria-hidden="true"></span>
+    <div class="victory-month-copy">
+      <span class="victory-month-kicker">১৬ ডিসেম্বর · মহান বিজয় দিবস</span>
+      <h2>বিজয়ের মাস ডিসেম্বর</h2>
+      <p>মহান মুক্তিযুদ্ধে সকল শহীদের প্রতি বিনম্র শ্রদ্ধা</p>
+    </div>
+    <span class="victory-month-flag" aria-hidden="true"></span>
+  </div>
+</section>
+
 <header><div class="wrap head"><div><div class="brand"><img src="images/bd-barguna-logo.webp?v=20261118" alt="BD Barguna News নতুন লোগো">BD Barguna News</div><div class="tagline">বরগুনা ও দেশের সর্বশেষ সংবাদ</div></div><form class="search" id="searchForm"><input id="q" type="search" placeholder="খবর খুঁজুন..." aria-label="খবর খুঁজুন"><button type="submit">খুঁজুন</button></form></div></header>
 <nav aria-label="প্রধান বিভাগ"><div class="wrap nav"><details class="more-menu"><summary aria-label="আরও মেনু">⋮</summary><div class="more-menu-panel"><a href="#latest" data-category="all">হোম</a><a href="#latest" data-category="আজকের সর্বশেষ খবর">আজকের সর্বশেষ খবর</a><a href="#videos">ভিডিও</a><a href="#quick-links">ই-পেপার ও প্রয়োজনীয় লিংক</a><a href="admin/">অ্যাডমিন প্যানেল</a><a href="contact.html">যোগাযোগ</a></div></details><a href="#latest" data-category="all">হোম</a><a href="#latest" data-category="all">আজকের সর্বশেষ খবর</a><a href="#latest" data-category="বিশেষ সংবাদ">বিশেষ সংবাদ</a><a href="#latest" data-category="করোনাভাইরাস">করোনাভাইরাস</a><a href="#latest" data-category="বরগুনা">বরগুনা</a><a href="#latest" data-category="সম্পাদকীয়">সম্পাদকীয়</a><a href="#latest" data-category="জাতীয়">জাতীয়</a><a href="#latest" data-category="রাজধানী">রাজধানী</a><a href="#latest" data-category="সারাদেশ">সারাদেশ</a><a href="#latest" data-category="রাজনীতি">রাজনীতি</a><a href="#latest" data-category="বিশ্ব সংবাদ">বিশ্ব সংবাদ</a><a href="#latest" data-category="খেলা">খেলা</a><a href="#latest" data-category="বিনোদন">বিনোদন</a><a href="#latest" data-category="অর্থনীতি">অর্থনীতি</a><a href="#latest" data-category="টেক">টেক</a><a href="#latest" data-category="শিক্ষা">শিক্ষা</a><a href="#latest" data-category="স্বাস্থ্য">স্বাস্থ্য</a><a href="#latest" data-category="চাকরি">চাকরি</a><a href="#latest" data-category="সোশ্যাল মিডিয়া">সোশ্যাল মিডিয়া</a><a href="#latest" data-category="আইন-আদালত">আইন-আদালত</a><a href="#latest" data-category="প্রজন্ম">প্রজন্ম</a><a href="#latest" data-category="প্রবাস">প্রবাস</a><a href="#latest" data-category="ক্যাম্পাস">ক্যাম্পাস</a><a href="#latest" data-category="সাহিত্য">সাহিত্য</a><a href="#latest" data-category="ধর্ম">ধর্ম</a><a href="#latest" data-category="ছবি">ছবি</a><a href="#videos">ভিডিও</a><a href="#quick-links">ই-পেপার</a><a href="#latest" data-category="English">English</a></div></nav>
 <div class="subnav"><div class="wrap subnav-inner"><strong>বিভাগ</strong><a href="#latest" data-category="all">সর্বশেষ</a><a href="#latest" data-category="বিশেষ সংবাদ">বিশেষ সংবাদ</a><a href="#latest" data-category="জাতীয়">জাতীয়</a><a href="#latest" data-category="সারাদেশ">সারাদেশ</a><a href="#latest" data-category="রাজনীতি">রাজনীতি</a><a href="#latest" data-category="বিশ্ব সংবাদ">বিশ্ব সংবাদ</a><a href="#latest" data-category="খেলা">খেলা</a><a href="#latest" data-category="বিনোদন">বিনোদন</a><a href="#latest" data-category="অর্থনীতি">অর্থনীতি</a><a href="#latest" data-category="লাইফস্টাইল">লাইফস্টাইল</a><a href="#latest" data-category="টেক">টেক</a><a href="#latest" data-category="আইন-আদালত">আইন-আদালত</a><a href="#videos">ভিডিও</a><a href="#latest" data-category="মতামত">মতামত</a><a href="#latest" data-category="অন্যান্য">অন্যান্য</a><a href="#latest" data-category="English">Eng</a></div></div>
