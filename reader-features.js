@@ -57,5 +57,5 @@ function initNotifications(){
  }
  check();setInterval(check,300000);
 }
-initQuiz();initOpinion();initReporters();initNotifications();
+initQuiz();initReporters();initNotifications();
 })();
