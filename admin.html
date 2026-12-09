@@ -17,7 +17,12 @@
 <label><input id="enabled" type="checkbox" checked style="width:auto"> বিজ্ঞাপন চালু রাখুন</label>
 <div class="row"><button type="submit" id="saveBtn">বিজ্ঞাপন সংরক্ষণ</button><button type="button" class="secondary" id="clearBtn">নতুন বিজ্ঞাপন</button></div></form>
 <div class="msg" id="managerMsg" role="status">ছবির URL দিলে ছবিসহ বিজ্ঞাপন দেখাবে। URL না দিলে নাম দিয়ে বিজ্ঞাপন দেখাবে।</div>
-<h2 style="margin-top:20px">আপনার বিজ্ঞাপনসমূহ</h2><div id="adList">লোড হচ্ছে...</div></section>
+<h2 style="margin-top:20px">আপনার বিজ্ঞাপনসমূহ</h2><div id="adList">লোড হচ্ছে...</div>
+<section style="margin-top:26px;padding-top:18px;border-top:1px solid #e4e7ec">
+<h2>সাংবাদিক নিয়োগের আবেদন</h2><p class="muted">নতুন আবেদনগুলো যাচাই করে অনুমোদন বা বাতিল করুন।</p>
+<div class="row"><button type="button" class="secondary" id="refreshJournalists">আবেদন রিফ্রেশ</button><span class="muted" id="journalistCount" style="align-self:center">লোড হচ্ছে...</span></div>
+<div id="journalistMsg" class="msg" role="status">আবেদন লোড হচ্ছে...</div><div id="journalistList"></div>
+</section></section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
@@ -50,7 +55,43 @@ if(!entries.length){list.textContent="এখনও কোনো বিজ্ঞ�
 entries.forEach(([id,a])=>{const box=document.createElement("div");box.className="aditem";const title=document.createElement("strong");title.textContent=a.title||"নামহীন বিজ্ঞাপন";box.appendChild(title);const info=document.createElement("small");info.textContent="অবস্থান: "+({top:"উপরে",middle:"মাঝখানে",footer:"নিচে"}[a.position]||a.position)+" · "+(a.enabled?"চালু":"বন্ধ");box.appendChild(info);
 if(a.imageUrl){const im=document.createElement("img");im.src=a.imageUrl;im.alt=a.title||"বিজ্ঞাপন";im.onerror=()=>im.remove();box.appendChild(im);}
 const actions=document.createElement("div");actions.className="row";const edit=document.createElement("button");edit.textContent="সম্পাদনা";edit.onclick=()=>{ $("adId").value=id;$("title").value=a.title||"";$("image").value=a.imageUrl||"";$("imageFile").value="";$("imagePreview").textContent=a.imageUrl?"বর্তমান ছবি সংরক্ষিত আছে। নতুন ছবি দিলে সেটি বদলাবে।":"";$("link").value=a.link||"";$("position").value=a.position||"top";$("enabled").checked=a.enabled!==false;window.scrollTo({top:0,behavior:"smooth"});};const del=document.createElement("button");del.className="danger";del.textContent="মুছুন";del.onclick=()=>{if(confirm("এই বিজ্ঞাপনটি মুছে ফেলবেন?"))db.ref("ads/"+id).remove().then(()=>msg("managerMsg","বিজ্ঞাপন মুছে ফেলা হয়েছে।")).catch(e=>msg("managerMsg",e.message));};actions.append(edit,del);box.appendChild(actions);list.appendChild(box);});}
-function showUser(u){if(isAdmin(u)){$("loginPanel").classList.add("hidden");$("manager").classList.remove("hidden");db.ref("ads").on("value",render,e=>msg("managerMsg","ডেটা পড়া যায়নি: "+e.message));}else{$("manager").classList.add("hidden");$("loginPanel").classList.remove("hidden");if(u)msg("loginMsg","এই ইমেইলটি অ্যাডমিন নয়।");}}
+function renderJournalistApplications(snapshot){
+ const list=$("journalistList");list.innerHTML="";
+ const entries=Object.entries(snapshot.val()||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+ const pending=entries.filter(([,a])=>(a.status||"pending")==="pending").length;
+ $("journalistCount").textContent="মোট "+entries.length+"টি · অপেক্ষমাণ "+pending+"টি";
+ if(!entries.length){list.textContent="এখনও কোনো আবেদন জমা হয়নি।";return;}
+ entries.forEach(([id,a])=>{
+  const box=document.createElement("article");box.className="aditem";
+  const name=document.createElement("strong");name.textContent=a.name||"নাম দেওয়া হয়নি";box.appendChild(name);
+  const detail=document.createElement("div");detail.style.whiteSpace="pre-wrap";
+  const date=a.createdAt?new Date(a.createdAt).toLocaleString("bn-BD"):"তারিখ নেই";
+  detail.textContent="মোবাইল: "+(a.phone||"—")+"\nকর্মএলাকা: "+(a.area||"—")+"\nঅভিজ্ঞতা: "+(a.experience||"উল্লেখ নেই")+"\nজমার সময়: "+date+"\nঅবস্থা: "+({pending:"অপেক্ষমাণ",approved:"অনুমোদিত",rejected:"বাতিল"}[a.status||"pending"]||a.status);
+  box.appendChild(detail);
+  if(a.photo){const link=document.createElement("a");link.href=a.photo;link.target="_blank";link.rel="noopener noreferrer";link.textContent="ছবির লিংক দেখুন";link.style.display="inline-block";link.style.marginTop="8px";box.appendChild(link);}
+  if((a.status||"pending")==="pending"){
+   const actions=document.createElement("div");actions.className="row";
+   const approve=document.createElement("button");approve.textContent="অনুমোদন";approve.onclick=()=>updateApplication(id,"approved");
+   const reject=document.createElement("button");reject.className="danger";reject.textContent="বাতিল";reject.onclick=()=>{if(confirm("এই আবেদনটি বাতিল করবেন?"))updateApplication(id,"rejected");};
+   actions.append(approve,reject);box.appendChild(actions);
+  }else{
+   const undo=document.createElement("button");undo.className="secondary";undo.style.marginTop="10px";undo.textContent="আবার অপেক্ষমাণ করুন";undo.onclick=()=>updateApplication(id,"pending");box.appendChild(undo);
+  }
+  list.appendChild(box);
+ });
+}
+function updateApplication(id,status){
+ if(!isAdmin(auth.currentUser)){msg("journalistMsg","অনুমোদিত অ্যাডমিন লগইন প্রয়োজন।");return;}
+ db.ref("journalistApplications/"+id).update({status,reviewedAt:Date.now(),reviewedBy:ADMIN})
+ .then(()=>msg("journalistMsg",status==="approved"?"আবেদন অনুমোদিত হয়েছে।":status==="rejected"?"আবেদন বাতিল করা হয়েছে।":"আবেদন আবার অপেক্ষমাণ করা হয়েছে।"))
+ .catch(e=>msg("journalistMsg","পরিবর্তন হয়নি: "+e.message+" — Firebase Database Rules পরীক্ষা করুন।"));
+}
+function loadJournalistApplications(){
+ db.ref("journalistApplications").off("value");
+ db.ref("journalistApplications").on("value",renderJournalistApplications,e=>msg("journalistMsg","আবেদন পড়া যায়নি: "+e.message+"। Firebase Database Rules পরীক্ষা করুন।"));
+}
+$("refreshJournalists").onclick=loadJournalistApplications;
+function showUser(u){if(isAdmin(u)){$("loginPanel").classList.add("hidden");$("manager").classList.remove("hidden");db.ref("ads").on("value",render,e=>msg("managerMsg","ডেটা পড়া যায়নি: "+e.message));loadJournalistApplications();}else{db.ref("journalistApplications").off("value");$("manager").classList.add("hidden");$("loginPanel").classList.remove("hidden");if(u)msg("loginMsg","এই ইমেইলটি অ্যাডমিন নয়।");}}
 auth.onAuthStateChanged(showUser);
 $("loginBtn").onclick=()=>{const email=$("email").value.trim().toLowerCase(),pass=$("password").value;if(email!==ADMIN){msg("loginMsg","শুধু অনুমোদিত অ্যাডমিন ইমেইল ব্যবহার করুন।");return;}auth.signInWithEmailAndPassword(email,pass).then(()=>msg("loginMsg","লগইন সফল।")).catch(e=>msg("loginMsg","লগইন হয়নি: "+e.message));};
 $("createBtn").onclick=()=>{const email=$("email").value.trim().toLowerCase(),pass=$("password").value;if(email!==ADMIN){msg("loginMsg","শুধু অনুমোদিত অ্যাডমিন ইমেইল ব্যবহার করুন।");return;}if(pass.length<8){msg("loginMsg","কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");return;}auth.createUserWithEmailAndPassword(email,pass).then(c=>c.user.sendEmailVerification()).then(()=>msg("loginMsg","যাচাইয়ের ইমেইল পাঠানো হয়েছে। ইনবক্স থেকে Verify করে তারপর লগইন করুন।")).catch(e=>msg("loginMsg","অ্যাকাউন্ট তৈরি হয়নি: "+e.message));};
