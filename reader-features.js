@@ -59,7 +59,7 @@ function initJournalistApplication(){
    if(file)photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('ছবি পড়া যায়নি'));reader.readAsDataURL(file);});
    await db.ref('journalistApplications').push({name:name.slice(0,80),phone:phone.slice(0,20),area:area.slice(0,100),experience:experience.slice(0,600),photo,photoName:file?file.name.slice(0,120):'',createdAt:Date.now(),status:'pending'});
    form.reset();if(preview)preview.textContent='';status.textContent='আবেদন ও ছবি সফলভাবে জমা হয়েছে। সম্পাদকীয় যাচাই শেষে আপনার সঙ্গে যোগাযোগ করা হবে।';
-  }catch(err){status.textContent='আবেদন জমা হয়নি। Firebase Database Rules/সংযোগ পরীক্ষা করুন।';console.warn('Journalist application failed',err);}
+  }catch(err){status.textContent='আবেদন জমা হয়নি: '+(err&&err.code?err.code+' — ':'')+(err&&err.message?err.message:'অজানা সমস্যা')+'।';console.warn('Journalist application failed',err);}
   finally{button.disabled=false;}
  });
 }
