@@ -10,7 +10,7 @@ const index=Number(params.get('index'));
 const requestedSlug=params.get('slug')||'';
 fetch('news.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(items=>{
 if(!Array.isArray(items))throw new Error('সংবাদের তালিকা পাওয়া যায়নি');
-const n=(requestedSlug?items.find(x=>x&&String(x.slug||'')===requestedSlug):null)||(Number.isInteger(index)&&index>=0?items[index]:null);
+const n=(requestedSlug?items.find(x=>x&&(String(x.slug||'')===requestedSlug||String(x.title||'')===requestedSlug)):null)||(Number.isInteger(index)&&index>=0?items[index]:null);
 if(!n)throw new Error('সংবাদটি তালিকায় নেই');
 const img=safeUrl(n.image||n.imageUrl||'')||new URL(categoryFallback(n.category),location.href).href;
 document.title=(n.title||'সংবাদের বিস্তারিত')+' | BD Barguna News';
