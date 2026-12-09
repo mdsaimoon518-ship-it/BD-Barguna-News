@@ -355,6 +355,8 @@ footer{background:#202a36;border-top:3px solid #b51b30;padding:30px 0}
 
 /* Listen to and copy news cards */
 .news-action-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #d9dee7;border-radius:999px;padding:7px 12px;background:#fff;color:#263445;font-size:12px;font-weight:800;cursor:pointer}.news-action-btn:hover{border-color:var(--red);color:var(--red)}.news-action-btn[aria-pressed="true"]{background:#fff0f2;border-color:var(--red);color:var(--red)}#newsAudioStatus{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1200;background:#17212b;color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;box-shadow:0 5px 18px #0003;display:none;max-width:90%;text-align:center}#newsAudioStatus.visible{display:block}
+
+.dynamic-ad{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:970px;width:100%;margin:10px auto;padding:12px 16px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;color:#17212b;box-shadow:0 3px 14px #1420330b;text-align:center}.dynamic-ad img{display:block;max-width:100%;max-height:130px;object-fit:contain}.dynamic-ad strong{font-size:16px}.dynamic-ad-label{font-size:11px;font-weight:800;color:#8b1020;background:#fff0f2;padding:3px 8px;border-radius:4px}.ad-empty{color:#98a2b3;text-align:center;font-size:12px;padding:8px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"BD Barguna News","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","description":"বরগুনা ও দেশের সর্বশেষ সংবাদ, ছবি ও ভিডিও খবর।","inLanguage":"bn-BD"}</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -768,4 +770,30 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 })();
 </script>
 
+<script>
+/* Dynamic advertising slots: public read, admin-only writes enforced by database rules. */
+(function(){
+ const cfg={apiKey:"AIzaSyAmAyhVJfCRs4AzW_Hs-MxI5ydJzvxRE74",authDomain:"bd-barguna-news.firebaseapp.com",databaseURL:"https://bd-barguna-news-default-rtdb.firebaseio.com",projectId:"bd-barguna-news",storageBucket:"bd-barguna-news.firebasestorage.app",messagingSenderId:"468693004369",appId:"1:1:1"};
+ try{
+  if(typeof firebase==="undefined")return;
+  if(!firebase.apps.length)firebase.initializeApp(cfg);
+  const db=firebase.database();
+  const slots={top:document.getElementById("ads-top"),middle:document.getElementById("ads-middle"),footer:document.getElementById("ads-footer")};
+  const cleanUrl=(v)=>{try{const u=new URL(v,location.href);return ["http:","https:"].includes(u.protocol)?u.href:"#";}catch(e){return "#";}};
+  function show(data){
+   Object.values(slots).forEach(el=>{if(el)el.replaceChildren();});
+   const ads=Object.values(data||{}).filter(a=>a&&a.enabled!==false&&slots[a.position]).sort((a,b)=>(a.updatedAt||0)-(b.updatedAt||0));
+   ads.forEach(a=>{
+    const host=slots[a.position];if(!host)return;
+    const link=document.createElement("a");link.href=cleanUrl(a.link||"#");link.target="_blank";link.rel="noopener sponsored";link.className="dynamic-ad";
+    const tag=document.createElement("span");tag.className="dynamic-ad-label";tag.textContent="বিজ্ঞাপন";link.appendChild(tag);
+    if(a.imageUrl){const img=document.createElement("img");img.src=cleanUrl(a.imageUrl);img.alt=a.title||"বিজ্ঞাপন";img.loading="lazy";img.onerror=()=>img.remove();link.appendChild(img);}
+    const title=document.createElement("strong");title.textContent=a.title||"বিজ্ঞাপন";link.appendChild(title);host.appendChild(link);
+   });
+   Object.entries(slots).forEach(([pos,el])=>{if(el&&!el.children.length)el.innerHTML='<div class="ad-empty">এই স্থানে বর্তমানে কোনো বিজ্ঞাপন নেই।</div>';});
+  }
+  db.ref("ads").on("value",snap=>show(snap.val()),err=>console.warn("Ads could not load:",err));
+ }catch(e){console.warn("Dynamic ads unavailable:",e);}
+})();
+</script>
 </body></html>
