@@ -528,6 +528,20 @@ footer{background:#18232d!important;padding:35px 0;border-top:4px solid var(--re
 </section>
 <div class="columns"><section><div class="section-head"><h2 class="section-title">আরও খবর</h2></div><div id="moreNews"><div class="empty">আরও সংবাদ যুক্ত হলে এখানে দেখা যাবে।</div></div></section><aside class="popular"><h2 class="section-title">জনপ্রিয় সংবাদ</h2><ol id="popularNews"><li>পাঠসংখ্যা অনুযায়ী জনপ্রিয় সংবাদ এখানে দেখা যাবে।</li></ol></aside></div>
 </main>
+
+<section class="brn-features wrap" id="reader-services">
+ <div class="section-head"><h2 class="section-title">পাঠক সেবা ও অংশগ্রহণ</h2><span class="muted">আপনার মতামতই আমাদের শক্তি</span></div>
+ <div class="brn-feature-grid">
+  <article class="brn-feature"><div class="brn-icon">🗳️</div><h3>পাঠক কুইজ</h3><p class="brn-note">একটি বিষয়ে আপনার মতামত জানান।</p><div id="readerQuiz"></div></article>
+  <article class="brn-feature"><div class="brn-icon">💬</div><h3>পাঠকের মতামত</h3><p class="brn-note">আপনার পরামর্শ редакীয় টিমের কাছে পাঠান।</p><form id="readerOpinionForm"><label for="opName">আপনার নাম (ঐচ্ছিক)</label><input id="opName" maxlength="60" placeholder="নাম লিখুন"><label for="opMessage">মতামত</label><textarea id="opMessage" maxlength="1000" required placeholder="আপনার মতামত লিখুন…"></textarea><button class="brn-btn" type="submit">মতামত পাঠান</button><p class="brn-note" id="opStatus" role="status">আপনার মতামত পর্যালোচনার পর প্রকাশ করা হতে পারে।</p></form></article>
+  <article class="brn-feature"><div class="brn-icon">🔔</div><h3>নিউজ নোটিফিকেশন</h3><p class="brn-note">নতুন খবরের নোটিফিকেশন পেতে অনুমতি দিন।</p><button class="brn-btn" id="enableNewsAlerts" type="button">নোটিফিকেশন চালু করুন</button><p class="brn-note" id="alertStatus" role="status">এই সুবিধা চালু রাখতে ওয়েবসাইট খোলা রাখুন।</p></article>
+  <article class="brn-feature"><div class="brn-icon">🎙️</div><h3>আমাদের সাংবাদিক</h3><p class="brn-note">BD Barguna News-এর সংবাদকর্মীদের পরিচিতি।</p><div id="reporterDirectory"><p class="brn-note">তথ্য লোড হচ্ছে…</p></div></article>
+ </div>
+</section>
+<style>
+.brn-features{margin-top:32px;margin-bottom:30px}.brn-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.brn-feature{background:#fff;border:1px solid #e5e8ef;border-radius:15px;padding:18px;box-shadow:0 7px 22px rgba(15,23,42,.055);min-width:0}.brn-feature h3{margin:5px 0 7px;font-size:18px}.brn-icon{font-size:27px}.brn-note{font-size:13px;color:#667085;margin:8px 0}.brn-feature label{display:block;font-size:13px;font-weight:700;margin:8px 0 4px}.brn-feature input:not([type=radio]),.brn-feature textarea{width:100%;padding:10px 12px;border:1px solid #d9dee7;border-radius:8px;font:inherit;font-size:14px}.brn-feature textarea{min-height:86px;resize:vertical}.brn-btn{background:#a90e27;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:800;cursor:pointer;margin-top:9px}.brn-btn:disabled{opacity:.55;cursor:not-allowed}.brn-choice{display:block;padding:9px 10px;background:#f5f6f9;border-radius:8px;margin:7px 0!important;font-weight:600!important}.brn-choice input{accent-color:#a90e27;margin-right:7px}.brn-reporter{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eee}.brn-reporter img,.brn-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff0f2;display:grid;place-items:center}.brn-reporter strong,.brn-reporter span,.brn-reporter small{display:block}.brn-reporter span,.brn-reporter small{font-size:12px;color:#667085}@media(max-width:600px){.brn-feature-grid{grid-template-columns:1fr}.brn-feature{padding:15px}}
+</style>
+
 <div class="wrap ad-slot ad-footer" data-ad-position="footer" aria-label="বিজ্ঞাপন"><div class="dynamic-ad-list" id="ads-footer"><div class="ad-empty">বিজ্ঞাপনের তথ্য লোড হচ্ছে...</div></div></div>
 <section class="resource-hub wrap" id="quick-links" aria-label="প্রয়োজনীয় লিংক">
   <div class="section-head"><h2 class="section-title">প্রয়োজনীয় লিংক</h2><span class="muted">সেবা ও তথ্য</span></div>
@@ -796,4 +810,5 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
  }catch(e){console.warn("Dynamic ads unavailable:",e);}
 })();
 </script>
+<script src="reader-features.js?v=1" defer></script>
 </body></html>
