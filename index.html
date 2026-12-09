@@ -856,4 +856,49 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 <script>
 (()=>{const button=document.getElementById('shareWebsiteButton');if(!button)return;button.addEventListener('click',async()=>{const data={title:'BD Barguna News',text:'বরগুনা ও দেশের সর্বশেষ সংবাদ পড়ুন BD Barguna News-এ',url:location.href};try{if(navigator.share){await navigator.share(data);}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(data.url);button.textContent='✓ লিংক কপি হয়েছে';setTimeout(()=>button.textContent='↗ ওয়েবসাইট শেয়ার',2500);}else{window.prompt('ওয়েবসাইটের লিংক কপি করুন:',data.url);}}catch(error){if(error.name!=='AbortError')alert('শেয়ার করা যায়নি। আবার চেষ্টা করুন।');}});})();
 </script>
+
+<style id="brn-accessibility-style">
+#brn-accessibility{position:fixed;right:14px;bottom:82px;z-index:1100;font-family:Arial,"Noto Sans Bengali",sans-serif}
+#brn-accessibility-toggle{border:0;border-radius:50%;width:46px;height:46px;background:#18232d;color:#fff;font-size:21px;box-shadow:0 5px 18px #0003;cursor:pointer}
+#brn-accessibility-panel{display:none;position:absolute;right:0;bottom:54px;width:224px;padding:13px;background:#fff;color:#18232d;border:1px solid #d9dee7;border-radius:12px;box-shadow:0 10px 30px #0002}
+#brn-accessibility-panel.open{display:block}
+#brn-accessibility-panel strong{display:block;margin-bottom:9px}
+#brn-accessibility-panel .brn-access-row{display:flex;gap:7px;margin:7px 0}
+#brn-accessibility-panel button{flex:1;border:1px solid #d9dee7;background:#f6f7f9;color:#18232d;border-radius:7px;padding:8px;font-weight:800;cursor:pointer}
+#brn-accessibility-panel button[aria-pressed=true]{background:#18232d;color:#fff}
+body.brn-dark{background:#111820!important;color:#edf2f7!important}
+body.brn-dark header,body.brn-dark .hero,body.brn-dark .side-card,body.brn-dark .news-card,body.brn-dark .video-card,body.brn-dark .popular,body.brn-dark .list-story,body.brn-dark .editor-profile,body.brn-dark .brn-feature,body.brn-dark .weather-panel,body.brn-dark .opinion-panel,body.brn-dark .resource-grid a,body.brn-dark .saved-news-section,body.brn-dark .ad-slot{background:#1d2935!important;color:#edf2f7!important;border-color:#344454!important}
+body.brn-dark .card-body h3,body.brn-dark .hero h1,body.brn-dark .side-card h3,body.brn-dark .list-story h3,body.brn-dark .section-title,body.brn-dark .editor-profile h2,body.brn-dark .brn-feature h3,body.brn-dark .saved-news-item a{color:#f3f6fa!important}
+body.brn-dark p,body.brn-dark small,body.brn-dark .muted,body.brn-dark .summary,body.brn-dark .meta{color:#bdc8d4!important}
+body.brn-dark input,body.brn-dark textarea{background:#111c27!important;color:#fff!important;border-color:#46596b!important}
+body.brn-large-text main .card-body h3,body.brn-large-text main .hero h1,body.brn-large-text main .side-card h3,body.brn-large-text main .list-story h3,body.brn-large-text main p,body.brn-large-text .brn-features p{font-size:1.13em!important}
+@media(max-width:520px){#brn-accessibility{right:10px;bottom:72px}#brn-accessibility-toggle{width:42px;height:42px}}
+@media print{#brn-accessibility{display:none!important}}
+</style>
+
+<div id="brn-accessibility">
+ <button id="brn-accessibility-toggle" type="button" aria-label="পাঠযোগ্যতা সেটিংস" aria-expanded="false" title="পাঠযোগ্যতা সেটিংস">Aa</button>
+ <div id="brn-accessibility-panel" role="group" aria-label="পাঠযোগ্যতা সেটিংস">
+  <strong>পাঠযোগ্যতা সেটিংস</strong>
+  <div class="brn-access-row"><button type="button" id="brn-text-size">বড় লেখা</button><button type="button" id="brn-text-reset">স্বাভাবিক</button></div>
+  <div class="brn-access-row"><button type="button" id="brn-dark-toggle" aria-pressed="false">ডার্ক মোড</button></div>
+  <small>সেটিংস এই ডিভাইসে সংরক্ষিত থাকবে।</small>
+ </div>
+</div>
+<script id="brn-accessibility-script">
+(()=> {
+ const body=document.body,wrap=document.getElementById('brn-accessibility'),toggle=document.getElementById('brn-accessibility-toggle'),panel=document.getElementById('brn-accessibility-panel'),dark=document.getElementById('brn-dark-toggle'),large=document.getElementById('brn-text-size');
+ if(!wrap||!toggle||!panel)return;
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const apply=()=>{body.classList.toggle('brn-dark',get('brn_theme')==='dark');body.classList.toggle('brn-large-text',get('brn_text')==='large');dark.setAttribute('aria-pressed',String(body.classList.contains('brn-dark')));large.setAttribute('aria-pressed',String(body.classList.contains('brn-large-text')));};
+ apply();
+ toggle.addEventListener('click',()=>{const open=panel.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+ dark.addEventListener('click',()=>{set('brn_theme',body.classList.contains('brn-dark')?'light':'dark');apply();});
+ large.addEventListener('click',()=>{set('brn_text',body.classList.contains('brn-large-text')?'normal':'large');apply();});
+ document.getElementById('brn-text-reset').addEventListener('click',()=>{set('brn_text','normal');apply();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+})();
+</script>
+
 </body></html>
