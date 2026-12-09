@@ -40,17 +40,26 @@ async function initReporters(){
 function initJournalistApplication(){
  const form=$('journalistApplicationForm');if(!form)return;
  const status=$('journalistApplicationStatus'),button=form.querySelector('button[type="submit"]');
+ const photoInput=$('jrPhotoFile'),preview=$('jrPhotoPreview');
+ if(photoInput)photoInput.addEventListener('change',()=>{
+  const file=photoInput.files&&photoInput.files[0];if(!file){preview.textContent='';return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>700*1024){photoInput.value='';preview.textContent='সঠিক ছবি দিন: JPG, PNG বা WebP; সর্বোচ্চ ৭০০ KB।';return;}
+  preview.textContent='নির্বাচিত ছবি: '+file.name;
+ });
  form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const name=$('jrName').value.trim(),phone=$('jrPhone').value.trim(),area=$('jrArea').value.trim(),experience=$('jrExperience').value.trim(),photo=$('jrPhoto').value.trim();
+  const name=$('jrName').value.trim(),phone=$('jrPhone').value.trim(),area=$('jrArea').value.trim(),experience=$('jrExperience').value.trim();
+  const file=photoInput&&photoInput.files&&photoInput.files[0];
   if(!name||!phone||!area||!$('jrConsent').checked){status.textContent='নাম, মোবাইল, কর্মএলাকা ও সম্মতি পূরণ করুন।';return;}
-  if(photo){try{const u=new URL(photo);if(!['http:','https:'].includes(u.protocol))throw 0;}catch(err){status.textContent='ছবির লিংকটি সঠিক নয়।';return;}}
+  if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>700*1024)){status.textContent='JPG, PNG বা WebP ছবি দিন; সর্বোচ্চ ৭০০ KB।';return;}
   button.disabled=true;status.textContent='আপনার আবেদন জমা হচ্ছে…';
   try{
    if(!db)throw new Error('Firebase সংযোগ পাওয়া যায়নি');
-   await db.ref('journalistApplications').push({name:name.slice(0,80),phone:phone.slice(0,20),area:area.slice(0,100),experience:experience.slice(0,600),photo:photo.slice(0,500),createdAt:Date.now(),status:'pending'});
-   form.reset();status.textContent='আবেদন সফলভাবে জমা হয়েছে। সম্পাদকীয় যাচাই শেষে আপনার সঙ্গে যোগাযোগ করা হবে।';
-  }catch(err){status.textContent='আবেদন জমা হয়নি। Firebase Database Rules-এ journalistApplications লেখার অনুমতি আছে কি না পরীক্ষা করুন।';console.warn('Journalist application failed',err);}
+   let photo='';
+   if(file)photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('ছবি পড়া যায়নি'));reader.readAsDataURL(file);});
+   await db.ref('journalistApplications').push({name:name.slice(0,80),phone:phone.slice(0,20),area:area.slice(0,100),experience:experience.slice(0,600),photo,photoName:file?file.name.slice(0,120):'',createdAt:Date.now(),status:'pending'});
+   form.reset();if(preview)preview.textContent='';status.textContent='আবেদন ও ছবি সফলভাবে জমা হয়েছে। সম্পাদকীয় যাচাই শেষে আপনার সঙ্গে যোগাযোগ করা হবে।';
+  }catch(err){status.textContent='আবেদন জমা হয়নি। Firebase Database Rules/সংযোগ পরীক্ষা করুন।';console.warn('Journalist application failed',err);}
   finally{button.disabled=false;}
  });
 }
