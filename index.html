@@ -178,6 +178,85 @@ button,a{-webkit-tap-highlight-color:transparent}
 .victory-month p{margin:6px 0 0;font-size:14px;font-weight:600;color:#fff}
 @media(max-width:520px){.victory-month{padding:17px 12px}.victory-month-inner{gap:11px}.victory-month-flag{width:46px;height:30px}.victory-month-flag:after{width:15px;height:15px}.victory-month p{font-size:12px}.victory-month-kicker{font-size:10px;letter-spacing:1.5px}}
 
+
+/* BD Barguna News — contemporary editorial redesign */
+:root{
+ --red:#b5122b;--red2:#850d22;--ink:#142033;--muted:#687386;
+ --bg:#f5f6f8;--line:#e5e8ee;--paper:#fff;
+ --shadow:0 12px 34px rgba(20,32,51,.075);
+}
+html{scroll-padding-top:70px}
+body{background:#f5f6f8;color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif}
+.topbar{background:#111b2b;color:#e8edf5;padding:8px 0}
+header{background:#fff;border-bottom:1px solid #e8ebf0}
+.head{max-width:1240px;min-height:108px}
+.brand{color:#a70f29;font-weight:950;letter-spacing:-.8px}
+.brand img{width:68px;height:68px;border-radius:14px;padding:4px;background:#fff;border:1px solid #edf0f4;box-shadow:0 5px 18px #14203312}
+.tagline{color:#657187;font-size:13px;font-weight:600}
+.search{max-width:420px}
+.search input{background:#f7f8fa;border:1px solid #e2e6ed;border-radius:9px;padding:12px 15px}
+.search button,.primary{background:#b5122b;border-radius:9px;box-shadow:none}
+nav{background:#a90f29;box-shadow:0 4px 14px #17212b20}
+.nav{max-width:1240px;margin:auto}
+.nav a{font-weight:800;padding:13px 16px}
+.nav a:hover,.nav a:focus{background:#79091c}
+.subnav{background:#fff}
+.subnav-inner{max-width:1240px;margin:auto}
+.subnav-inner strong{font-size:12px;letter-spacing:.3px}
+.subnav-inner a{font-size:13px;padding:10px 12px}
+.wrap{max-width:1240px}
+main{padding-top:24px}
+.ticker{border:1px solid #f0d4d9;border-radius:10px;background:#fff;padding:10px 13px;box-shadow:0 4px 16px #14203308}
+.ticker>b{background:#b5122b;border-radius:6px}
+.section-head{margin-bottom:15px}
+.section-title{font-size:22px;font-weight:900;border-left:4px solid #b5122b;padding-left:12px}
+.hero,.side-card,.news-card,.video-card,.popular{border:1px solid #e7eaf0;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(20,32,51,.045)}
+.hero-image{height:360px;background:linear-gradient(135deg,#18283c,#a90f29)}
+.hero-body{padding:22px}
+.hero h1{font-size:clamp(22px,3vw,31px);line-height:1.42;font-weight:900}
+.hero-body .hero-read{background:#b5122b;border-radius:7px}
+.category{background:#fff0f2;color:#a90f29;border-radius:4px;padding:3px 8px;font-weight:900}
+.side-card{padding:15px}
+.side-card h3{font-size:16px;font-weight:800}
+.cards{gap:18px}
+.news-card,.video-card{overflow:hidden}
+.card-image{height:185px;background:#e8ebf0}
+.card-body{padding:16px}
+.card-body h3,.video-body h3{font-size:17px;line-height:1.5;font-weight:850}
+.card-body p{line-height:1.7}
+.readmore{color:#a90f29;font-weight:850}
+.share-btn,.download-card-btn{border-radius:6px}
+.live-section{border:1px solid #efc4cc;border-top:4px solid #b5122b;border-radius:12px}
+.live-head{background:#fff5f6}
+.video-grid{gap:18px}
+.video-card:hover,.news-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #14203316}
+.video-play-btn{border-radius:50%}
+.columns{gap:24px}
+.list-story{border:1px solid #e8ebf0;border-radius:10px;background:#fff}
+.popular{padding:17px}
+.editor-profile{border:1px solid #e7eaf0;border-radius:12px;background:#fff}
+.resource-grid a{border:1px solid #e7eaf0;border-radius:10px;background:#fff}
+footer{background:#111b2b;border-top:4px solid #b5122b;padding:34px 0}
+.footer-brand{letter-spacing:.2px}
+.ad-slot{border-radius:10px;background:#fff}
+@media(max-width:760px){
+ .head{min-height:auto}
+ .brand img{width:54px;height:54px}
+ .hero-image{height:245px}
+ .cards,.video-grid{gap:13px}
+ .section-title{font-size:20px}
+}
+@media(max-width:520px){
+ .hero-image{height:205px}
+ .card-image{height:190px}
+ .hero-body{padding:15px}
+ .section-title{font-size:19px}
+ .nav a{padding:11px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"BD Barguna News","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","description":"বরগুনা ও দেশের সর্বশেষ সংবাদ, ছবি ও ভিডিও খবর।","inLanguage":"bn-BD"}</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
