@@ -471,10 +471,20 @@ footer{background:#18232d!important;padding:35px 0;border-top:4px solid var(--re
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="reader-news-tip-feature">
+.news-tip-float{position:fixed;z-index:30;right:22px;bottom:24px;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 11px;background:#168b49;color:#fff;border:2px solid #fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);text-decoration:none;transition:transform .18s,box-shadow .18s}
+.news-tip-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.news-tip-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff25;font-size:21px}
+.news-tip-float strong,.news-tip-float small{display:block;line-height:1.35}
+.news-tip-float strong{font-size:14px}.news-tip-float small{font-size:10px;opacity:.9}
+@media(max-width:600px){.news-tip-float{right:12px;bottom:14px;padding:8px 13px 8px 9px;gap:8px}.news-tip-icon{width:32px;height:32px}.news-tip-float strong{font-size:13px}}
+</style>
 </head>
 <body>
 <div id="readingProgress" aria-hidden="true"></div>
 <button id="backToTop" type="button" aria-label="পাতার উপরে যান" title="উপরে যান">↑</button>
+<a class="news-tip-float" href="https://wa.me/8801609320308?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20BD%20Barguna%20News-%E0%A6%8F%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%2F%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%5Cn%5Cn%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%B7%E0%A7%9F%3A%20%5Cn%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%3A%20%5Cn%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%3A%20" target="_blank" rel="noopener" aria-label="আপনার এলাকার সংবাদ, ছবি বা ভিডিও পাঠান"><span class="news-tip-icon" aria-hidden="true">✉</span><span><strong>খবর পাঠান</strong><small>ছবি ও ভিডিওসহ</small></span></a>
 <div class="topbar"><div class="wrap"><span id="today">আজকের সংবাদ</span><span>বরগুনা, বাংলাদেশ</span></div></div>
 
 <section class="victory-month" id="victoryMonthBanner" aria-label="বিজয় মাস">
