@@ -53,45 +53,50 @@ function dots(ctx,y,h){
 }
 async function create(data){
  if(document.fonts&&document.fonts.ready)try{await document.fonts.ready;}catch(e){}
- const title=String(data.title||'সর্বশেষ সংবাদ').replace(/\s+/g,' ').trim();
+ const title=String(data.title||'সর্বশেষ সংবাদ').replace(/\\s+/g,' ').trim();
  const category=String(data.category||'সর্বশেষ সংবাদ').trim();
- const date=String(data.date||new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^📅\s*প্রকাশিত:\s*/,'').trim();
+ const date=String(data.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^📅\\s*প্রকাশিত:\\s*/,'').trim();
  const logo=await load(data.logo||'images/bd-barguna-logo.webp');
- const raw=Array.isArray(data.images)?data.images.filter(Boolean).slice(0,2):[];
+ const raw=Array.isArray(data.images)?data.images.filter(Boolean).slice(0,1):[];
  if(!raw.length&&data.image)raw.push({url:data.image});
- const loaded=await Promise.all(raw.map(item=>load(typeof item==='string'?item:item.url)));
- const photos=loaded.filter(Boolean);
- const c=document.createElement('canvas');c.width=W;c.height=H;
+ const photos=await Promise.all(raw.map(item=>load(typeof item==='string'?item:item.url)));
+ const photo=photos.find(Boolean);
+ const W=1200,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');if(!x)throw new Error('আপনার ব্রাউজারে ফটোকার্ড তৈরি সমর্থিত নয়।');
- // Broadcast blue masthead
- const head=x.createLinearGradient(0,0,W,0);head.addColorStop(0,'#8f0d22');head.addColorStop(.55,'#c91435');head.addColorStop(1,'#76091d');
- x.fillStyle=head;x.fillRect(0,0,W,190);dots(x,5,175);
- if(logo){x.save();x.fillStyle='#fff';x.beginPath();x.arc(96,95,73,0,Math.PI*2);x.fill();x.lineWidth=7;x.strokeStyle='#ed1735';x.stroke();const sc=Math.min(126/(logo.naturalWidth||logo.width),126/(logo.naturalHeight||logo.height));x.drawImage(logo,96-(logo.naturalWidth||logo.width)*sc/2,95-(logo.naturalHeight||logo.height)*sc/2,(logo.naturalWidth||logo.width)*sc,(logo.naturalHeight||logo.height)*sc);x.restore();}
- x.fillStyle='#fff';x.beginPath();x.moveTo(850,28);x.lineTo(1172,28);x.lineTo(1172,146);x.lineTo(790,146);x.closePath();x.fill();
- x.fillStyle='#a90e27';x.textAlign='center';x.font='bold 44px '+FONT;x.fillText('সর্বশেষ সংবাদ',985,102);
- // Main photo panel
- const photoY=190,photoH=700;
- if(photos.length>=2){const split=8,pw=(W-split)/2;cover(x,photos[0],0,photoY,pw,photoH);x.fillStyle='#fff';x.fillRect(pw,photoY,split,photoH);cover(x,photos[1],pw+split,photoY,pw,photoH);}
- else if(photos.length===1)cover(x,photos[0],0,photoY,W,photoH);
- else{const pg=x.createLinearGradient(0,photoY,W,photoY+photoH);pg.addColorStop(0,'#174eac');pg.addColorStop(1,'#061947');x.fillStyle=pg;x.fillRect(0,photoY,W,photoH);x.fillStyle='#fff';x.font='bold 64px Arial';x.textAlign='center';x.fillText('BD BARGUNA NEWS',W/2,photoY+photoH/2);}
- const shade=x.createLinearGradient(0,photoY,0,photoY+photoH);shade.addColorStop(0,'rgba(0,0,0,.06)');shade.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=shade;x.fillRect(0,photoY,W,photoH);
- // Date ribbon
- const dateY=890,dateH=94;const dg=x.createLinearGradient(0,dateY,W,dateY);dg.addColorStop(0,'#a90e27');dg.addColorStop(.55,'#c51d39');dg.addColorStop(1,'#79091c');x.fillStyle=dg;x.fillRect(0,dateY,W,dateH);
- x.fillStyle='#fff';x.textAlign='center';x.font='bold 42px '+FONT;x.fillText(date,W/2,dateY+61);
- // Category tab and headline white panel
- const panelY=984,panelH=430;x.fillStyle='#f7f8fb';x.fillRect(0,panelY,W,panelH);
- x.fillStyle='#d80e2d';x.beginPath();x.moveTo(28,panelY);x.lineTo(365,panelY);x.lineTo(405,panelY+74);x.lineTo(28,panelY+74);x.closePath();x.fill();
- x.fillStyle='#fff';x.textAlign='left';x.font='bold 39px '+FONT;x.fillText(category.slice(0,16),82,panelY+51);
- const layout=fitLines(x,title,1080,9,40,20),lineH=Math.round(layout.size*1.24);x.font='bold '+layout.size+'px '+FONT;x.textAlign='center';x.textBaseline='middle';
- const total=layout.lines.length*lineH;let yy=panelY+100+(panelH-115-total)/2+lineH/2;
- layout.lines.forEach(line=>{x.fillStyle='#080b12';x.fillText(line,W/2,yy);yy+=lineH;});
- // Navy world-news footer
- const fy=1414,fh=186;const fg=x.createLinearGradient(0,fy,W,fy+fh);fg.addColorStop(0,'#78091e');fg.addColorStop(.5,'#b5122b');fg.addColorStop(1,'#78091e');x.fillStyle=fg;x.fillRect(0,fy,W,fh);dots(x,fy+8,fh-10);
- x.fillStyle='#e31331';x.fillRect(0,fy,W,8);x.fillStyle='#fff';x.fillRect(0,fy+8,W,4);
- x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#fff';x.font='bold 32px Arial';x.fillText('BD BARGUNA NEWS',40,fy+76);
- x.fillStyle='#dceaff';x.font='27px '+FONT;x.fillText('সত্যের সন্ধানে, মানুষের পাশে।',40,fy+126);
- x.textAlign='right';x.fillStyle='#ffeb24';x.font='bold 27px '+FONT;x.fillText('বিস্তারিত পড়ুন ওয়েবসাইটে',1160,fy+76);
- x.fillStyle='#fff';x.font='23px Arial';x.fillText('mdsaimoon518-ship-it.github.io/BD-Barguna-News',1160,fy+126);
+ // Reference-style square card: pale blush header, large rounded photo, solid red lower panel.
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ x.fillStyle='#f9e8e8';x.fillRect(55,35,1090,1130);
+ // Red corner folds
+ x.fillStyle='#b70d12';x.beginPath();x.moveTo(55,35);x.lineTo(160,35);x.lineTo(55,140);x.closePath();x.fill();
+ x.beginPath();x.moveTo(1145,35);x.lineTo(1040,35);x.lineTo(1145,140);x.closePath();x.fill();
+ // Header logo and date
+ if(logo){x.save();const sc=Math.min(260/(logo.naturalWidth||logo.width),105/(logo.naturalHeight||logo.height));x.drawImage(logo,185,72,(logo.naturalWidth||logo.width)*sc,(logo.naturalHeight||logo.height)*sc);x.restore();}
+ x.fillStyle='#873d43';x.textAlign='right';x.textBaseline='alphabetic';x.font='bold 36px '+FONT;
+ x.fillText(date,1090,125);
+ // Main image with white rounded frame
+ const px=145,py=175,pw=910,ph=520;
+ x.save();x.fillStyle='#fff';rounded(x,px-10,py-10,pw+20,ph+20,42);
+ x.beginPath();if(x.roundRect)x.roundRect(px,py,pw,ph,34);else{x.rect(px,py,pw,ph);}x.clip();
+ if(photo)cover(x,photo,px,py,pw,ph);
+ else{x.fillStyle='#e6d6d6';x.fillRect(px,py,pw,ph);x.fillStyle='#7a252b';x.textAlign='center';x.font='bold 42px '+FONT;x.fillText('BD BARGUNA NEWS',W/2,py+ph/2);}
+ x.restore();
+ // Lower red panel
+ x.fillStyle='#b80e12';x.fillRect(55,705,1090,460);
+ // Headline dark-red rounded rectangle
+ x.fillStyle='#97090d';rounded(x,170,750,860,175,24);
+ const layout=fitLines(x,title,800,4,43,26),lineH=Math.round(layout.size*1.28);
+ x.font='bold '+layout.size+'px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';
+ const total=layout.lines.length*lineH;let yy=750+(175-total)/2+lineH/2;
+ layout.lines.forEach(line=>{x.fillText(line,W/2,yy);yy+=lineH;});
+ // Link strip, QR positioned to the right
+ x.fillStyle='#c51e26';rounded(x,270,965,660,82,18);
+ x.fillStyle='#fff';x.font='bold 32px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillText('নিউজ লিংক কমেন্টে',600,1006);
+ // QR code for the article URL. Use a CORS-enabled image source when available.
+ const target=String(data.url||location.href);
+ try{
+  const qr=await load('https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(target));
+  if(qr){x.fillStyle='#fff';rounded(x,930,940,145,145,13);x.drawImage(qr,943,953,119,119);}
+ }catch(e){}
  return c;
 }
 window.downloadNewsPhotoCard=async function(){
