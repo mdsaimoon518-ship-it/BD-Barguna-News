@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>বিজ্ঞাপন পরিচালনা | BD Barguna News</title><!-- upload-fix-2026-12-09 -->
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#b5122b"><link rel="manifest" href="./admin-manifest.webmanifest"><title>বিজ্ঞাপন পরিচালনা | BD Barguna News</title><!-- upload-fix-2026-12-09 -->
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#17212b;font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.6}.wrap{max-width:850px;margin:28px auto;padding:0 15px}.panel{background:#fff;border:1px solid #e5e8ef;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 5px 22px #1420330b}h1{font-size:24px;color:#b5122b;margin:0 0 5px}h2{font-size:19px;margin:0 0 14px}.muted{color:#667085;font-size:14px}label{display:block;font-weight:700;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cfd5df;border-radius:8px;font:inherit;background:#fff}button,.btn{border:0;border-radius:8px;padding:11px 16px;background:#b5122b;color:#fff;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#475467}button.danger{background:#b42318}button:disabled{opacity:.6}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}.hidden{display:none!important}.msg{padding:10px;border-radius:8px;background:#f2f4f7;margin:12px 0;white-space:pre-wrap}.aditem{border:1px solid #e4e7ec;border-radius:10px;padding:14px;margin:10px 0}.aditem img{max-width:160px;max-height:85px;object-fit:contain;display:block;margin:8px 0}.aditem strong{display:block}.toplink{display:inline-block;margin:10px 0;color:#b5122b;font-weight:700}small{color:#667085}@media(max-width:560px){.panel{padding:16px}.row>*{min-width:100%}}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#17212b;font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.6}.wrap{max-width:850px;margin:28px auto;padding:0 15px}.panel{background:#fff;border:1px solid #e5e8ef;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 5px 22px #1420330b}h1{font-size:24px;color:#b5122b;margin:0 0 5px}h2{font-size:19px;margin:0 0 14px}.muted{color:#667085;font-size:14px}label{display:block;font-weight:700;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cfd5df;border-radius:8px;font:inherit;background:#fff}button,.btn{border:0;border-radius:8px;padding:11px 16px;background:#b5122b;color:#fff;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#475467}button.danger{background:#b42318}button:disabled{opacity:.6}.installbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.installbox button{background:#167347}.installhelp{font-size:13px;color:#667085;margin:8px 0 0}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}.hidden{display:none!important}.msg{padding:10px;border-radius:8px;background:#f2f4f7;margin:12px 0;white-space:pre-wrap}.aditem{border:1px solid #e4e7ec;border-radius:10px;padding:14px;margin:10px 0}.aditem img{max-width:160px;max-height:85px;object-fit:contain;display:block;margin:8px 0}.aditem strong{display:block}.toplink{display:inline-block;margin:10px 0;color:#b5122b;font-weight:700}small{color:#667085}@media(max-width:560px){.panel{padding:16px}.row>*{min-width:100%}}
 </style></head><body><main class="wrap">
 <a class="toplink" href="./">← ওয়েবসাইটে ফিরে যান</a>
-<header class="panel"><h1>BD Barguna News</h1><div class="muted">বিজ্ঞাপন পরিচালনা প্যানেল</div></header>
+<header class="panel"><h1>BD Barguna News</h1><div class="muted">বিজ্ঞাপন পরিচালনা প্যানেল</div><div class="installbox" style="margin-top:14px"><div><strong>মোবাইলের হোম স্ক্রিনে রাখুন</strong><div class="installhelp">এক চাপেই অ্যাডমিন প্যানেল খুলতে পারবেন।</div></div><button type="button" id="installBtn">হোম স্ক্রিনে যোগ করুন</button></div><div class="installhelp" id="installMsg" role="status"></div></header>
 <section class="panel" id="loginPanel"><h2>অ্যাডমিন লগইন</h2><p class="muted">অনুমোদিত ইমেইল: mdsaimoon518@gmail.com</p>
 <label for="email">ইমেইল</label><input id="email" type="email" autocomplete="username" value="mdsaimoon518@gmail.com">
 <label for="password">পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
@@ -21,6 +21,23 @@
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
+
+// অ্যাডমিন প্যানেল হোম স্ক্রিনে ইনস্টল
+let installPrompt=null;
+const installBtn=document.getElementById("installBtn"),installMsg=document.getElementById("installMsg");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.textContent="হোম স্ক্রিনে যোগ করুন";});
+installBtn.addEventListener("click",async()=>{
+ if(installPrompt){
+  installPrompt.prompt();
+  const choice=await installPrompt.userChoice;
+  installMsg.textContent=choice.outcome==="accepted"?"হোম স্ক্রিনে যোগ করা হয়েছে।":"ইনস্টল বাতিল হয়েছে।";
+  installPrompt=null;
+ }else{
+  installMsg.textContent="Chrome-এর উপরের ⋮ মেনু চাপুন → Add to Home screen / হোম স্ক্রিনে যোগ করুন → Add চাপুন।";
+ }
+});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+
 (function(){
 const cfg={apiKey:"AIzaSyAmAyhVJfCRs4AzW_Hs-MxI5ydJzvxRE74",authDomain:"bd-barguna-news.firebaseapp.com",databaseURL:"https://bd-barguna-news-default-rtdb.firebaseio.com",projectId:"bd-barguna-news",storageBucket:"bd-barguna-news.firebasestorage.app",messagingSenderId:"468693004369",appId:"1:468693004369:web:e07e7bb422ec286a53c870"};
 const ADMIN="mdsaimoon518@gmail.com";
