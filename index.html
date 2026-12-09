@@ -922,7 +922,7 @@ body.brn-large-text main .card-body h3,body.brn-large-text main .hero h1,body.br
     const raw=String(n.image||n.imageUrl||'');const image=(raw.startsWith('https://')||raw.startsWith('http://')||raw.startsWith('images/'))?raw:'images/news-placeholder.svg';
     const summary=String(n.summary||n.details||n.body||'').trim().slice(0,180);
     const date=n.date||n.publishedAt||n.createdAt||'';
-    return '<article class="news-card"><div class="card-image"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(n.title)+'" onerror="this.onerror=null;this.src=\'images/news-placeholder.svg\'"></div><div class="card-body"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(summary)+'</p><div class="meta">'+esc(date)+'</div><a class="readmore" href="news.html?index='+i+'">বিস্তারিত পড়ুন →</a></div></article>';
+    return '<article class="news-card"><div class="card-image"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(n.title)+'" onerror="this.onerror=null;this.src=\'images/news-placeholder.svg\'"></div><div class="card-body"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(summary)+'</p><div class="meta">'+esc(date)+'</div><a class="readmore" href="news.html?slug='+encodeURIComponent(n.slug||n.title||'')+'&index='+i+'">বিস্তারিত পড়ুন →</a></div></article>';
    }).join('');
    const more=document.getElementById('moreNews');if(more)more.innerHTML='';
   }catch(error){console.error('BD Barguna News loader failed:',error);}
