@@ -668,6 +668,32 @@ status.textContent=error.code==='PERMISSION_DENIED'?'ভোট গ্রহণ �
 }
 async function fetchLatestNews(){let lastError;for(let attempt=0;attempt<4;attempt++){try{const response=await fetch(siteBase+'news.json?v='+Date.now()+'-'+attempt,{cache:'no-store',headers:{'Cache-Control':'no-cache'}});if(!response.ok)throw new Error('news.json: '+response.status);const data=await response.json();if(!Array.isArray(data))throw new Error('সংবাদের তালিকার ফরম্যাট সঠিক নয়');return data;}catch(error){lastError=error;if(attempt<3)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));}}throw lastError;}
 fetchLatestNews().then(news=>Promise.all([Promise.resolve(news),fetch(siteBase+'videos.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch(siteBase+'poll.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch(siteBase+'live.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([news,videos,polls,live])=>{allNews=news;allVideos=videos;showBreaking(news);updateFeaturedNews(news);showSpecialNews(news);showNews(allNews,activeCategory);showVideos(allVideos);showLive(live);showPoll(polls);database?database.ref('articleViews').once('value').then(snapshot=>{viewCounts=snapshot.val()||{};showPopular(allNews)}).catch(()=>showPopular(allNews)):showPopular(allNews)}).catch(err=>{document.getElementById('newsCards').innerHTML='<div class="empty"><strong>সংবাদ লোড করা যায়নি</strong>পেজটি আবার রিফ্রেশ করুন। ('+esc(err.message)+')</div>';document.getElementById('moreNews').innerHTML=''}));
+/* Working Bengali news reader and copy-link actions */
+let activeNewsSpeechButton=null;
+function showNewsAudioStatus(message){let box=document.getElementById('newsAudioStatus');if(!box){box=document.createElement('div');box.id='newsAudioStatus';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box);}box.textContent=message;box.classList.add('visible');}
+document.addEventListener('click',async e=>{
+ const listen=e.target.closest('.listen-news-btn');
+ if(listen){
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){showNewsAudioStatus('এই ব্রাউজারে সংবাদ শোনার সুবিধা নেই। Chrome ব্রাউজারে চেষ্টা করুন।');return;}
+  const synth=window.speechSynthesis;
+  if(activeNewsSpeechButton===listen&&synth.speaking&&!synth.paused){synth.cancel();listen.setAttribute('aria-pressed','false');listen.textContent='🔊 সংবাদ শুনুন';activeNewsSpeechButton=null;showNewsAudioStatus('সংবাদ পড়া বন্ধ হয়েছে।');return;}
+  synth.cancel();
+  if(activeNewsSpeechButton){activeNewsSpeechButton.setAttribute('aria-pressed','false');activeNewsSpeechButton.textContent='🔊 সংবাদ শুনুন';}
+  const title=listen.dataset.speakTitle||'সংবাদ';
+  const summary=listen.dataset.speakSummary||'';
+  const utterance=new SpeechSynthesisUtterance(title+(summary?'। '+summary:''));
+  utterance.lang='bn-BD';utterance.rate=0.88;utterance.pitch=1;utterance.volume=1;
+  const voices=synth.getVoices();const bengaliVoice=voices.find(v=>/^bn(-|_)/i.test(v.lang));if(bengaliVoice)utterance.voice=bengaliVoice;
+  utterance.onstart=()=>showNewsAudioStatus('সংবাদ শোনা শুরু হয়েছে…');
+  utterance.onend=()=>{listen.setAttribute('aria-pressed','false');listen.textContent='🔊 সংবাদ শুনুন';if(activeNewsSpeechButton===listen)activeNewsSpeechButton=null;showNewsAudioStatus('সংবাদ পড়া শেষ।');};
+  utterance.onerror=()=>{listen.setAttribute('aria-pressed','false');listen.textContent='🔊 সংবাদ শুনুন';if(activeNewsSpeechButton===listen)activeNewsSpeechButton=null;showNewsAudioStatus('শব্দ শোনা যাচ্ছে না। ফোনের Text-to-speech সেটিংসে বাংলা ভয়েস চালু করুন।');};
+  activeNewsSpeechButton=listen;listen.setAttribute('aria-pressed','true');listen.textContent='⏸ পড়া হচ্ছে…';
+  try{synth.resume();synth.speak(utterance);}catch(error){listen.setAttribute('aria-pressed','false');listen.textContent='🔊 সংবাদ শুনুন';activeNewsSpeechButton=null;showNewsAudioStatus('সংবাদ চালু করা যায়নি। Chrome-এ আবার চেষ্টা করুন।');}
+  return;
+ }
+ const copy=e.target.closest('.copy-news-link');
+ if(copy){const url=copy.dataset.copyUrl||location.href;try{await navigator.clipboard.writeText(url);showNewsAudioStatus('সংবাদের লিংক কপি হয়েছে।');}catch(error){const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();showNewsAudioStatus(ok?'সংবাদের লিংক কপি হয়েছে।':'লিংক কপি করা যায়নি।');}return;}
+});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('.download-card-btn');if(!b)return;
  const src=b.dataset.cardImage||'',title=b.dataset.cardTitle||'সর্বশেষ সংবাদ',date=b.dataset.cardDate||'',url=b.dataset.cardUrl||location.href;
