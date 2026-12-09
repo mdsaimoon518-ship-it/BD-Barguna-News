@@ -1,0 +1,20 @@
+{
+  "id": "/BD-Barguna-News/admin.html",
+  "name": "BD Barguna News Admin",
+  "short_name": "BD News Admin",
+  "description": "BD Barguna News বিজ্ঞাপন পরিচালনা প্যানেল",
+  "start_url": "/BD-Barguna-News/admin.html",
+  "scope": "/BD-Barguna-News/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b5122b",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/BD-Barguna-News/images/bd-barguna-logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
