@@ -491,6 +491,10 @@ footer{background:#18232d!important;padding:35px 0;border-top:4px solid var(--re
 </head>
 <body>
 <div id="readingProgress" aria-hidden="true"></div>
+<div class="brn-quick-actions" aria-label="দ্রুত যোগাযোগ">
+ <a class="brn-quick-news" href="https://wa.me/8801609320308?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20BD%20Barguna%20News-%E0%A6%8F%20%E0%A6%8%95%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে সংবাদ পাঠান">📰 সংবাদ পাঠান</a>
+ <button class="brn-quick-share" id="shareWebsiteButton" type="button">↗ ওয়েবসাইট শেয়ার</button>
+</div>
 <button id="backToTop" type="button" aria-label="পাতার উপরে যান" title="উপরে যান">↑</button>
 <a class="news-tip-float" href="https://wa.me/8801609320308?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20BD%20Barguna%20News-%E0%A6%8F%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%2F%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%5Cn%5Cn%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%B7%E0%A7%9F%3A%20%5Cn%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%3A%20%5Cn%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%3A%20" target="_blank" rel="noopener" aria-label="আপনার এলাকার সংবাদ, ছবি বা ভিডিও পাঠান"><span class="news-tip-icon" aria-hidden="true">✉</span><span><strong>খবর পাঠান</strong><small>ছবি ও ভিডিওসহ</small></span></a>
 <div class="topbar"><div class="wrap"><span id="today">আজকের সংবাদ</span><span>বরগুনা, বাংলাদেশ</span></div></div>
@@ -811,4 +815,16 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 })();
 </script>
 <script src="reader-features.js?v=1" defer></script>
+<style>
+.brn-quick-actions{position:fixed;left:14px;bottom:18px;z-index:998;display:flex;gap:8px;align-items:center}
+.brn-quick-actions a,.brn-quick-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:11px 15px;font:700 13px Arial,"Noto Sans Bengali",sans-serif;text-decoration:none;box-shadow:0 5px 18px #17212b25;cursor:pointer}
+.brn-quick-news{background:#168b49;color:#fff}
+.brn-quick-share{background:#18212b;color:#fff}
+.brn-quick-actions a:hover,.brn-quick-actions button:hover{filter:brightness(1.08)}
+@media(max-width:520px){.brn-quick-actions{left:9px;bottom:12px;gap:6px}.brn-quick-actions a,.brn-quick-actions button{padding:10px 11px;font-size:11px}}
+@media print{.brn-quick-actions,#backToTop,#readingProgress{display:none!important}}
+</style>
+<script>
+(()=>{const button=document.getElementById('shareWebsiteButton');if(!button)return;button.addEventListener('click',async()=>{const data={title:'BD Barguna News',text:'বরগুনা ও দেশের সর্বশেষ সংবাদ পড়ুন BD Barguna News-এ',url:location.href};try{if(navigator.share){await navigator.share(data);}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(data.url);button.textContent='✓ লিংক কপি হয়েছে';setTimeout(()=>button.textContent='↗ ওয়েবসাইট শেয়ার',2500);}else{window.prompt('ওয়েবসাইটের লিংক কপি করুন:',data.url);}}catch(error){if(error.name!=='AbortError')alert('শেয়ার করা যায়নি। আবার চেষ্টা করুন।');}});})();
+</script>
 </body></html>
