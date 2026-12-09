@@ -704,45 +704,63 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 </script>
 
 <script>
-/* Directly bound Bengali news audio control. */
+/* Bengali news audio: try two Google TTS endpoints, then device speech. */
 (function(){
- let player=null,queue=[],index=0,active=null;
+ let player=null,queue=[],part=0,endpoint=0,active=null,utterance=null;
+ const endpoints=[
+  'https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=bn&dt=t&q=',
+  'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=bn&q='
+ ];
  function status(message){
   let box=document.getElementById('newsAudioStatus');
   if(!box){box=document.createElement('div');box.id='newsAudioStatus';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box);}
   box.textContent=message;box.classList.add('visible');
  }
- function stop(message){
+ function reset(message){
   if(player){player.pause();player.removeAttribute('src');player.load();}
-  queue=[];index=0;
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  queue=[];part=0;endpoint=0;utterance=null;
   if(active){active.setAttribute('aria-pressed','false');active.textContent='🔊 সংবাদ শুনুন';}
   active=null;if(message)status(message);
  }
- function makeChunks(value){
-  const text=String(value||'').replace(/\\s+/g,' ').trim(),out=[];let rest=text;
-  while(rest.length){if(rest.length<=150){out.push(rest);break;}let cut=rest.lastIndexOf(' ',150);if(cut<50)cut=150;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim();}
+ function chunks(value){
+  const t=String(value||'').replace(/\s+/g,' ').trim(),out=[];let rest=t;
+  while(rest.length){if(rest.length<=145){out.push(rest);break;}let cut=rest.lastIndexOf(' ',145);if(cut<45)cut=145;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim();}
   return out;
  }
- function next(){
-  if(index>=queue.length){stop('সংবাদ পড়া শেষ।');return;}
-  const url='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=bn&q='+encodeURIComponent(queue[index++]);
-  player.src=url;
+ function finishPart(){endpoint=0;part++;playPart();}
+ function deviceSpeech(){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){reset('এই ফোনে বাংলা অডিও সেবা পাওয়া যাচ্ছে না। ইন্টারনেট চালু রেখে আবার চেষ্টা করুন।');return;}
+  try{
+   utterance=new SpeechSynthesisUtterance(queue.slice(part).join('। '));
+   utterance.lang='bn-BD';utterance.rate=0.9;
+   utterance.onend=function(){reset('সংবাদ পড়া শেষ।');};
+   utterance.onerror=function(){reset('ফোনে বাংলা ভয়েস নেই। অডিও সার্ভারও চালু হয়নি।');};
+   window.speechSynthesis.speak(utterance);
+   status('ফোনের বাংলা ভয়েস দিয়ে পড়ার চেষ্টা চলছে…');
+  }catch(e){reset('বাংলা অডিও চালু করা যায়নি।');}
+ }
+ function playPart(){
+  if(part>=queue.length){reset('সংবাদ পড়া শেষ।');return;}
+  if(!player)player=new Audio();
+  if(endpoint>=endpoints.length){deviceSpeech();return;}
+  player.onended=finishPart;
+  player.onerror=function(){endpoint++;playPart();};
+  player.src=endpoints[endpoint]+encodeURIComponent(queue[part]);
   const p=player.play();
-  if(p&&p.catch)p.catch(()=>stop('অডিও চালু হয়নি। ইন্টারনেট সংযোগ বা অডিও সার্ভার পরীক্ষা করুন।'));
+  if(p&&p.catch)p.catch(function(){endpoint++;playPart();});
  }
  window.BDNewsSpeak=function(button){
   if(!button)return false;
-  if(active===button){stop('সংবাদ পড়া বন্ধ হয়েছে।');return false;}
-  stop();queue=makeChunks((button.dataset.speakTitle||'সংবাদ')+'। '+(button.dataset.speakSummary||''));index=0;
+  if(active===button){reset('সংবাদ পড়া বন্ধ হয়েছে।');return false;}
+  reset();queue=chunks((button.dataset.speakTitle||'সংবাদ')+'। '+(button.dataset.speakSummary||''));part=0;
   if(!queue.length){status('শোনার মতো সংবাদ পাওয়া যায়নি।');return false;}
-  player=new Audio();player.preload='none';player.onended=next;player.onerror=function(){stop('অডিও সার্ভার থেকে শব্দ পাওয়া যাচ্ছে না।');};
-  active=button;button.setAttribute('aria-pressed','true');button.textContent='⏸ শোনা বন্ধ করুন';
-  status('বাংলা অডিও চালু হচ্ছে…');next();return false;
+  active=button;button.setAttribute('aria-pressed','true');button.textContent='⏹ শোনা বন্ধ করুন';
+  status('বাংলা সংবাদ অডিও চালু হচ্ছে…');playPart();return false;
  };
  document.addEventListener('click',function(event){
   const copy=event.target.closest&&event.target.closest('.copy-news-link');
-  if(copy){
-   const url=copy.dataset.copyUrl||location.href;
+  if(copy){const url=copy.dataset.copyUrl||location.href;
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>status('সংবাদের লিংক কপি হয়েছে।')).catch(()=>status('লিংক কপি করা যায়নি।'));
    else status('এই ব্রাউজারে লিংক কপি সুবিধা নেই।');
   }
