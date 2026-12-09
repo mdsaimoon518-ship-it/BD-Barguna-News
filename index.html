@@ -779,7 +779,7 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
   if(!firebase.apps.length)firebase.initializeApp(cfg);
   const db=firebase.database();
   const slots={top:document.getElementById("ads-top"),middle:document.getElementById("ads-middle"),footer:document.getElementById("ads-footer")};
-  const cleanUrl=(v)=>{try{const u=new URL(v,location.href);return ["http:","https:"].includes(u.protocol)?u.href:"#";}catch(e){return "#";}};
+  const cleanUrl=(v)=>{if(typeof v==="string"&&/^data:image\/(jpeg|png|webp);base64,/i.test(v))return v;try{const u=new URL(v,location.href);return ["http:","https:"].includes(u.protocol)?u.href:"#";}catch(e){return "#";}};
   function show(data){
    Object.values(slots).forEach(el=>{if(el)el.replaceChildren();});
    const ads=Object.values(data||{}).filter(a=>a&&a.enabled!==false&&slots[a.position]).sort((a,b)=>(a.updatedAt||0)-(b.updatedAt||0));
