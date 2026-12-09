@@ -554,38 +554,19 @@ $("videoForm").addEventListener("submit",async e=>{
   show("videoStatus","ভিডিও নিউজ প্রকাশ হয়েছে");
   await loadVideos();
  }catch(err){show("videoStatus",err.message,true)}
- finally{b(function newsAdminInstallHandler(){
- window.__bdInstallPrompt=null;
- window.addEventListener('beforeinstallprompt',function(event){
-  event.preventDefault();
-  window.__bdInstallPrompt=event;
+ finally{btn.disabled=false}
  });
+
+(function newsAdminInstallHandler(){
+ window.__bdInstallPrompt=null;
+ window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();window.__bdInstallPrompt=event;});
  window.__bdInstallNewsAdmin=async function(){
   const promptEvent=window.__bdInstallPrompt;
-  if(promptEvent){
-   try{
-    promptEvent.prompt();
-    await promptEvent.userChoice;
-    window.__bdInstallPrompt=null;
-   }catch(error){
-    alert('ইনস্টল করা যায়নি। Chrome-এর ⋮ মেনু থেকে Install app নির্বাচন করুন।');
-   }
-  }else{
-   alert('হোম স্ক্রিনে যোগ করতে: Chrome-এর উপরের ডান পাশে ⋮ চাপুন → “Install app” অথবা “Add to Home screen” চাপুন → Add/Install দিন।');
-  }
+  if(promptEvent){try{promptEvent.prompt();await promptEvent.userChoice;window.__bdInstallPrompt=null;}catch(error){alert('ইনস্টল করা যায়নি। Chrome-এর ⋮ মেনু থেকে Install app নির্বাচন করুন।');}}
+  else{alert('হোম স্ক্রিনে যোগ করতে: Chrome-এর উপরের ডান পাশে ⋮ চাপুন → “Install app” অথবা “Add to Home screen” চাপুন → Add/Install দিন।');}
  };
- window.addEventListener('appinstalled',function(){
-  const button=document.getElementById('installNewsAdmin');
-  if(button)button.textContent='✓ হোম স্ক্রিনে যোগ হয়েছে';
- });
- if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){
-   navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/'}).catch(function(error){console.log('Service worker registration failed',error);});
-  });
- }
-})();sole.log('Service worker registration failed',error);});
-  });
- }
+ window.addEventListener('appinstalled',function(){const button=document.getElementById('installNewsAdmin');if(button)button.textContent='✓ হোম স্ক্রিনে যোগ হয়েছে';});
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/'}).catch(function(error){console.log('Service worker registration failed',error);});});}
 })();
 </script>
 </body>
