@@ -919,8 +919,8 @@ body.brn-large-text main .card-body h3,body.brn-large-text main .hero h1,body.br
    const count=document.getElementById('newsCount');if(count)count.textContent=items.length+'টি সংবাদ';
    const heading=document.getElementById('newsHeading');if(heading)heading.textContent='সর্বশেষ সংবাদ';
    root.innerHTML=items.slice(0,18).map((n,i)=>{
-    const raw=String(n.image||n.imageUrl||'');const image=/^(https?:\\/\\/|images\\/)/i.test(raw)?raw:'images/news-placeholder.svg';
-    const summary=String(n.summary||n.details||n.body||'').replace(/\\s+/g,' ').trim().slice(0,180);
+    const raw=String(n.image||n.imageUrl||'');const image=(raw.startsWith('https://')||raw.startsWith('http://')||raw.startsWith('images/'))?raw:'images/news-placeholder.svg';
+    const summary=String(n.summary||n.details||n.body||'').trim().slice(0,180);
     const date=n.date||n.publishedAt||n.createdAt||'';
     return '<article class="news-card"><div class="card-image"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(n.title)+'" onerror="this.onerror=null;this.src=\'images/news-placeholder.svg\'"></div><div class="card-body"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(summary)+'</p><div class="meta">'+esc(date)+'</div><a class="readmore" href="news.html?index='+i+'">বিস্তারিত পড়ুন →</a></div></article>';
    }).join('');
