@@ -612,7 +612,7 @@ function updateFeaturedNews(items){
  const hero=document.querySelector('.hero');if(!hero)return;
  const n=Array.isArray(items)?items.find(x=>x&&x.title):null;if(!n)return;
  const image=safeUrl(n.image||n.imageUrl||'');
- const detail=n.slug?'articles/'+encodeURIComponent(n.slug)+'.html':'news.html?index='+items.indexOf(n);
+ const detail='news.html?index='+items.indexOf(n);
  const imageBox=hero.querySelector('.hero-image');
  if(imageBox){imageBox.innerHTML=image?'<img src="'+esc(image)+'" alt="'+esc(n.title)+'" fetchpriority="high">':'<img src="images/home-news-cover.svg" alt="BD Barguna News প্রধান সংবাদ">';}
  const body=hero.querySelector('.hero-body');
