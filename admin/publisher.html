@@ -399,39 +399,7 @@ window.printNewsPaper=async function(){
  }catch(e){window.print();}
 };
 window.printNewsPhotoCard=async function(){
- try{const canvas=await window.buildNewsPhotoCard(),url=canvas.toDataURL('image/png'),w=window.open('','_blank');if(!w){alert('প্রিন্টের জন্য নতুন উইন্ডো খুলতে অনুমতি দিন।');return;}w.document.write('<!doctype html><html><head><title>BD Barguna News Photo Card</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh}img{width:min(100vw,100vh);height:auto}@media print{img{width:100%;max-height:100vh;object-fit:contain}}</style></head><body><img src="'+url+'" onload="set(function newsAdminInstallHandler(){
- window.__bdInstallPrompt=null;
- window.addEventListener('beforeinstallprompt',function(event){
-  event.preventDefault();
-  window.__bdInstallPrompt=event;
- });
- window.__bdInstallNewsAdmin=async function(){
-  const promptEvent=window.__bdInstallPrompt;
-  if(promptEvent){
-   try{
-    promptEvent.prompt();
-    await promptEvent.userChoice;
-    window.__bdInstallPrompt=null;
-   }catch(error){
-    alert('ইনস্টল করা যায়নি। Chrome-এর ⋮ মেনু থেকে Install app নির্বাচন করুন।');
-   }
-  }else{
-   alert('হোম স্ক্রিনে যোগ করতে: Chrome-এর উপরের ডান পাশে ⋮ চাপুন → “Install app” অথবা “Add to Home screen” চাপুন → Add/Install দিন।');
-  }
- };
- window.addEventListener('appinstalled',function(){
-  const button=document.getElementById('installNewsAdmin');
-  if(button)button.textContent='✓ হোম স্ক্রিনে যোগ হয়েছে';
- });
- if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){
-   navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/'}).catch(function(error){console.log('Service worker registration failed',error);});
-  });
- }
-})();sole.log('Service worker registration failed',error);});
-  });
- }
-})();
+ try{const canvas=await window.buildNewsPhotoCard(),url=canvas.toDataURL('image/png'),w=window.open('','_blank');if(!w){alert('প্রিন্টের জন্য নতুন উইন্ডো খুলতে অনুমতি দিন।');return;}w.document.write('<!doctype html><html><head><title>BD Barguna News Photo Card</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh}img{width:min(100vw,100vh);height:auto}@media print{img{width:100%;max-height:100vh;object-fit:contain}}</style></head><body><img src="'+url+'" onload="window.focus();window.print()"
 </script>
 </body></html>');w.document.close();}
  catch(e){alert(e.message||'প্রিন্ট করা যায়নি।');}
@@ -1065,6 +1033,31 @@ $("videoForm").addEventListener("submit",async e=>{
  }catch(err){show("videoStatus",err.message,true)}
  finally{btn.disabled=false}
 });
+(function newsAdminInstallHandler(){
+ window.__bdInstallPrompt=null;
+ window.addEventListener('beforeinstallprompt',function(event){
+  event.preventDefault();
+  window.__bdInstallPrompt=event;
+ });
+ window.__bdInstallNewsAdmin=async function(){
+  const promptEvent=window.__bdInstallPrompt;
+  if(promptEvent){
+   try{promptEvent.prompt();await promptEvent.userChoice;window.__bdInstallPrompt=null;}
+   catch(error){alert('ইনস্টল করা যায়নি। Chrome-এর ⋮ মেনু থেকে Install app নির্বাচন করুন।');}
+  }else{
+   alert('হোম স্ক্রিনে যোগ করতে: Chrome-এর উপরের ডান পাশে ⋮ চাপুন → “Install app” অথবা “Add to Home screen” চাপুন → Add/Install দিন।');
+  }
+ };
+ window.addEventListener('appinstalled',function(){
+  const button=document.getElementById('installNewsAdmin');
+  if(button)button.textContent='✓ হোম স্ক্রিনে যোগ হয়েছে';
+ });
+ if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+   navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/'}).catch(function(error){console.log('Service worker registration failed',error);});
+  });
+ }
+})();
 </script>
 </body>
 </html>
