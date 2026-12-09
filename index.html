@@ -257,6 +257,98 @@ footer{background:#111b2b;border-top:4px solid #b5122b;padding:34px 0}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+
+/* MK Protidin-inspired newspaper portal layout — adapted for BD Barguna News */
+:root{
+ --red:#bd1e32;--red2:#941528;--ink:#202a38;--muted:#737d8b;
+ --bg:#f3f4f6;--line:#e4e7eb;--paper:#fff;--shadow:0 3px 14px rgba(22,34,49,.055)
+}
+body{background:#f4f5f7;color:#252d39;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;line-height:1.65}
+.topbar{background:#202a36;color:#e9edf2;padding:6px 0;font-size:12px}
+header{background:#fff;border-bottom:1px solid #e6e8ec;box-shadow:none}
+.head{min-height:112px;padding-top:17px;padding-bottom:17px}
+.brand{font-size:clamp(25px,3.8vw,36px);font-weight:900;color:#a9152b;letter-spacing:-.7px}
+.brand img{width:70px;height:70px;border-radius:4px;padding:2px;box-shadow:none;border:0}
+.tagline{font-size:13px;color:#747d89;font-weight:500}
+.search{max-width:350px;gap:0}
+.search input{border:1px solid #dfe3e8;border-radius:4px 0 0 4px;background:#fff;padding:11px 13px}
+.search button{border-radius:0 4px 4px 0;background:#b51b30;padding:10px 18px;box-shadow:none}
+nav{background:#242d39;box-shadow:none;position:sticky;top:0}
+.nav{gap:0}
+.nav a{font-size:13px;padding:12px 13px;font-weight:700}
+.nav a:hover,.nav a:focus{background:#b51b30}
+.more-menu summary{font-size:23px;padding:5px 14px}
+.subnav{background:#fff;border-bottom:1px solid #e5e8ed}
+.subnav-inner a{font-size:12px;color:#555f6d;padding:9px 10px}
+.subnav-inner strong{color:#b51b30;font-size:12px}
+main{padding-top:18px}
+.ad-slot{border-radius:2px;border:1px dashed #d7dbe1;background:#fafafa;box-shadow:none}
+.ticker{border:0;border-radius:2px;background:#fff;padding:8px 0;margin:0 0 20px;box-shadow:none;border-bottom:1px solid #e5e8ed}
+.ticker b{border-radius:0;background:#b51b30;padding:7px 13px;font-size:12px}
+.ticker-track a{font-size:13px}
+.lead-grid{grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:15px;margin-bottom:24px}
+.hero,.side-card,.news-card,.video-card,.popular{border-radius:3px;box-shadow:var(--shadow);border:1px solid #e5e7eb}
+.hero-image{height:350px;background:#e7e9ed}
+.hero-body{padding:17px 19px}
+.hero:before{top:12px;left:12px;border-radius:2px;background:#b51b30;font-size:11px}
+.hero h1{font-size:clamp(21px,2.7vw,29px);font-weight:850;line-height:1.48}
+.hero-body .hero-read{border-radius:3px;background:#b51b30}
+.category{background:transparent;color:#b51b30;padding:0;border-radius:0;font-size:12px;font-weight:800}
+.side{gap:10px}
+.side-card{padding:12px;border-radius:3px}
+.side-card h3{font-size:15px;font-weight:750}
+.side-card img{border-radius:2px;height:86px}
+.section-head{border-bottom:1px solid #e1e4e9;padding-bottom:8px;margin-bottom:14px}
+.section-title{font-size:20px;font-weight:850;border-left:4px solid #b51b30;padding-left:10px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.news-card,.video-card{border-radius:3px;box-shadow:0 2px 10px rgba(20,32,51,.045)}
+.news-card:hover,.video-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,32,51,.1)}
+.card-image{height:170px;background:#e9ebef}
+.card-body{padding:12px 13px}
+.card-body h3,.video-body h3{font-size:16px;line-height:1.5;font-weight:800}
+.card-body p{font-size:13px;line-height:1.65}
+.readmore{color:#b51b30}
+.share-btn,.download-card-btn{border-radius:3px}
+.live-section{border-radius:3px;border-width:1px;border-top:4px solid #b51b30}
+.live-head{background:#f7f7f8}
+.video-grid{gap:14px}
+.video-play-btn{border-radius:50%}
+.columns{grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:18px}
+.list-story{border-radius:3px;box-shadow:0 2px 9px rgba(20,32,51,.04);padding:11px}
+.mini{border-radius:2px}
+.popular{border-radius:3px;padding:14px}
+.popular li{font-size:13px}
+.resource-grid a{border-radius:3px;box-shadow:none}
+.editor-profile{border-radius:3px;box-shadow:none}
+footer{background:#202a36;border-top:3px solid #b51b30;padding:30px 0}
+.footer-brand{font-size:22px}
+#backToTop{border-radius:3px}
+@media(max-width:760px){
+ .head{min-height:auto;gap:12px}
+ .brand img{width:54px;height:54px}
+ .lead-grid{grid-template-columns:1fr}
+ .hero-image{height:245px}
+ .side{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .side-card{min-width:0}
+ .side-card img{height:75px}
+ .side-card h3{font-size:13px}
+ .cards,.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .wrap{padding-left:12px;padding-right:12px}
+ .side{grid-template-columns:1fr}
+ .side-card{display:grid;grid-template-columns:92px 1fr;column-gap:10px;align-items:center}
+ .side-card img{grid-row:1/4;width:92px;height:72px;margin:5px 0}
+ .cards,.video-grid{grid-template-columns:1fr}
+ .card-image{height:190px}
+ .hero-image{height:205px}
+ .hero-body{padding:14px}
+ .ticker{gap:8px}
+ .ticker b{padding:6px 9px}
+ .section-title{font-size:18px}
+ .search{max-width:none}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"BD Barguna News","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","description":"বরগুনা ও দেশের সর্বশেষ সংবাদ, ছবি ও ভিডিও খবর।","inLanguage":"bn-BD"}</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
