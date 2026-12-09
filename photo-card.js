@@ -44,7 +44,7 @@ function rounded(ctx,x,y,w,h,r){
  ctx.closePath();ctx.fill();
 }
 function dots(ctx,y,h){
- ctx.save();ctx.fillStyle='rgba(66,160,255,.23)';
+ ctx.save();ctx.fillStyle='rgba(255,255,255,.20)';
  for(let row=0;row<7;row++)for(let col=0;col<45;col++){
   const xx=col*29+((row%2)*9),yy=y+row*22+8;
   ctx.beginPath();ctx.arc(xx,yy,3.5,0,Math.PI*2);ctx.fill();
@@ -64,11 +64,11 @@ async function create(data){
  const c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');if(!x)throw new Error('আপনার ব্রাউজারে ফটোকার্ড তৈরি সমর্থিত নয়।');
  // Broadcast blue masthead
- const head=x.createLinearGradient(0,0,W,0);head.addColorStop(0,'#002b83');head.addColorStop(.55,'#0649bd');head.addColorStop(1,'#001b63');
+ const head=x.createLinearGradient(0,0,W,0);head.addColorStop(0,'#8f0d22');head.addColorStop(.55,'#c91435');head.addColorStop(1,'#76091d');
  x.fillStyle=head;x.fillRect(0,0,W,190);dots(x,5,175);
  if(logo){x.save();x.fillStyle='#fff';x.beginPath();x.arc(96,95,73,0,Math.PI*2);x.fill();x.lineWidth=7;x.strokeStyle='#ed1735';x.stroke();const sc=Math.min(126/(logo.naturalWidth||logo.width),126/(logo.naturalHeight||logo.height));x.drawImage(logo,96-(logo.naturalWidth||logo.width)*sc/2,95-(logo.naturalHeight||logo.height)*sc/2,(logo.naturalWidth||logo.width)*sc,(logo.naturalHeight||logo.height)*sc);x.restore();}
- x.fillStyle='#df102b';x.beginPath();x.moveTo(850,28);x.lineTo(1172,28);x.lineTo(1172,146);x.lineTo(790,146);x.closePath();x.fill();
- x.fillStyle='#fff';x.textAlign='center';x.font='bold 44px '+FONT;x.fillText('সর্বশেষ সংবাদ',985,102);
+ x.fillStyle='#fff';x.beginPath();x.moveTo(850,28);x.lineTo(1172,28);x.lineTo(1172,146);x.lineTo(790,146);x.closePath();x.fill();
+ x.fillStyle='#a90e27';x.textAlign='center';x.font='bold 44px '+FONT;x.fillText('সর্বশেষ সংবাদ',985,102);
  // Main photo panel
  const photoY=190,photoH=700;
  if(photos.length>=2){const split=8,pw=(W-split)/2;cover(x,photos[0],0,photoY,pw,photoH);x.fillStyle='#fff';x.fillRect(pw,photoY,split,photoH);cover(x,photos[1],pw+split,photoY,pw,photoH);}
@@ -76,7 +76,7 @@ async function create(data){
  else{const pg=x.createLinearGradient(0,photoY,W,photoY+photoH);pg.addColorStop(0,'#174eac');pg.addColorStop(1,'#061947');x.fillStyle=pg;x.fillRect(0,photoY,W,photoH);x.fillStyle='#fff';x.font='bold 64px Arial';x.textAlign='center';x.fillText('BD BARGUNA NEWS',W/2,photoY+photoH/2);}
  const shade=x.createLinearGradient(0,photoY,0,photoY+photoH);shade.addColorStop(0,'rgba(0,0,0,.06)');shade.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=shade;x.fillRect(0,photoY,W,photoH);
  // Date ribbon
- const dateY=890,dateH=94;const dg=x.createLinearGradient(0,dateY,W,dateY);dg.addColorStop(0,'#e91532');dg.addColorStop(.55,'#b20b2c');dg.addColorStop(1,'#0749b5');x.fillStyle=dg;x.fillRect(0,dateY,W,dateH);
+ const dateY=890,dateH=94;const dg=x.createLinearGradient(0,dateY,W,dateY);dg.addColorStop(0,'#a90e27');dg.addColorStop(.55,'#c51d39');dg.addColorStop(1,'#79091c');x.fillStyle=dg;x.fillRect(0,dateY,W,dateH);
  x.fillStyle='#fff';x.textAlign='center';x.font='bold 42px '+FONT;x.fillText(date,W/2,dateY+61);
  // Category tab and headline white panel
  const panelY=984,panelH=430;x.fillStyle='#f7f8fb';x.fillRect(0,panelY,W,panelH);
@@ -86,8 +86,8 @@ async function create(data){
  const total=layout.lines.length*lineH;let yy=panelY+100+(panelH-115-total)/2+lineH/2;
  layout.lines.forEach(line=>{x.fillStyle='#080b12';x.fillText(line,W/2,yy);yy+=lineH;});
  // Navy world-news footer
- const fy=1414,fh=186;const fg=x.createLinearGradient(0,fy,W,fy+fh);fg.addColorStop(0,'#00164d');fg.addColorStop(.5,'#063c9c');fg.addColorStop(1,'#00164d');x.fillStyle=fg;x.fillRect(0,fy,W,fh);dots(x,fy+8,fh-10);
- x.fillStyle='#e31331';x.fillRect(0,fy,W,8);x.fillStyle='#1b9aff';x.fillRect(0,fy+8,W,4);
+ const fy=1414,fh=186;const fg=x.createLinearGradient(0,fy,W,fy+fh);fg.addColorStop(0,'#78091e');fg.addColorStop(.5,'#b5122b');fg.addColorStop(1,'#78091e');x.fillStyle=fg;x.fillRect(0,fy,W,fh);dots(x,fy+8,fh-10);
+ x.fillStyle='#e31331';x.fillRect(0,fy,W,8);x.fillStyle='#fff';x.fillRect(0,fy+8,W,4);
  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#fff';x.font='bold 32px Arial';x.fillText('BD BARGUNA NEWS',40,fy+76);
  x.fillStyle='#dceaff';x.font='27px '+FONT;x.fillText('সত্যের সন্ধানে, মানুষের পাশে।',40,fy+126);
  x.textAlign='right';x.fillStyle='#ffeb24';x.font='bold 27px '+FONT;x.fillText('বিস্তারিত পড়ুন ওয়েবসাইটে',1160,fy+76);
