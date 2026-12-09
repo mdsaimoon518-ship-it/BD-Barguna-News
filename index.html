@@ -540,6 +540,17 @@ footer{background:#18232d!important;padding:35px 0;border-top:4px solid var(--re
   <article class="brn-feature"><div class="brn-icon">💬</div><h3>পাঠকের মতামত</h3><p class="brn-note">সংবাদ নিয়ে আপনার মতামত বা পরামর্শ পাঠাতে নিচের ফর্ম ব্যবহার করুন।</p><a class="brn-btn" href="#readerOpinionForm" style="display:inline-block;text-decoration:none">মতামত লিখুন</a></article>
   <article class="brn-feature"><div class="brn-icon">🔔</div><h3>নিউজ নোটিফিকেশন</h3><p class="brn-note">নতুন খবরের নোটিফিকেশন পেতে অনুমতি দিন।</p><button class="brn-btn" id="enableNewsAlerts" type="button">নোটিফিকেশন চালু করুন</button><p class="brn-note" id="alertStatus" role="status">এই সুবিধা চালু রাখতে ওয়েবসাইট খোলা রাখুন।</p></article>
   <article class="brn-feature"><div class="brn-icon">🎙️</div><h3>আমাদের সাংবাদিক</h3><p class="brn-note">BD Barguna News-এর সংবাদকর্মীদের পরিচিতি।</p><div id="reporterDirectory"><p class="brn-note">তথ্য লোড হচ্ছে…</p></div></article>
+  <article class="brn-feature" id="journalist-registration"><div class="brn-icon">📝</div><h3>সাংবাদিক হতে আবেদন</h3><p class="brn-note">BD Barguna News-এর সংবাদকর্মী হিসেবে যুক্ত হতে আবেদন করুন। যাচাই শেষে নির্বাচিত প্রোফাইল প্রকাশ করা হবে।</p>
+   <form id="journalistApplicationForm">
+    <label for="jrName">পূর্ণ নাম *</label><input id="jrName" name="name" required maxlength="80" autocomplete="name" placeholder="আপনার নাম">
+    <label for="jrPhone">মোবাইল নম্বর *</label><input id="jrPhone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX">
+    <label for="jrArea">কর্মএলাকা *</label><input id="jrArea" name="area" required maxlength="100" placeholder="যেমন: বরগুনা সদর">
+    <label for="jrExperience">সাংবাদিকতার অভিজ্ঞতা</label><textarea id="jrExperience" name="experience" maxlength="600" placeholder="অভিজ্ঞতা বা আগ্রহ সংক্ষেপে লিখুন"></textarea>
+    <label for="jrPhoto">ছবির লিংক (ঐচ্ছিক)</label><input id="jrPhoto" name="photo" type="url" maxlength="500" placeholder="https://...">
+    <label class="brn-choice"><input type="checkbox" id="jrConsent" required> আমার দেওয়া তথ্য যাচাই ও যোগাযোগের জন্য ব্যবহার করতে সম্মতি দিচ্ছি।</label>
+    <button class="brn-btn" type="submit">আবেদন জমা দিন</button><p class="brn-note" id="journalistApplicationStatus" role="status" aria-live="polite">আবেদন জমা দিলে সম্পাদকীয় যাচাইয়ের অপেক্ষায় থাকবে।</p>
+   </form>
+  </article>
  </div>
 </section>
 <style>
