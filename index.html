@@ -902,4 +902,34 @@ body.brn-large-text main .card-body h3,body.brn-large-text main .hero h1,body.br
 })();
 </script>
 
+
+<script id="brn-last-resort-news-loader">
+(function(){
+ if(window.__brnLastResortLoader)return;window.__brnLastResortLoader=true;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function needsNews(){const r=document.getElementById('newsCards');return !!r&&!r.querySelector('article.news-card h3');}
+ async function load(){const root=document.getElementById('newsCards');if(!needsNews())return;
+  try{
+   const canonical=document.querySelector('link[rel="canonical"]');
+   const base=canonical?canonical.href:location.href;
+   const url=new URL('news.json?direct='+Date.now(),base);
+   const response=await fetch(url.href,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json();if(!Array.isArray(data))throw new Error('Invalid news data');
+   const items=data.filter(n=>n&&n.title);if(!items.length)throw new Error('No published stories');
+   const count=document.getElementById('newsCount');if(count)count.textContent=items.length+'টি সংবাদ';
+   const heading=document.getElementById('newsHeading');if(heading)heading.textContent='সর্বশেষ সংবাদ';
+   root.innerHTML=items.slice(0,18).map((n,i)=>{
+    const raw=String(n.image||n.imageUrl||'');const image=/^(https?:\\/\\/|images\\/)/i.test(raw)?raw:'images/news-placeholder.svg';
+    const summary=String(n.summary||n.details||n.body||'').replace(/\\s+/g,' ').trim().slice(0,180);
+    const date=n.date||n.publishedAt||n.createdAt||'';
+    return '<article class="news-card"><div class="card-image"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(n.title)+'" onerror="this.onerror=null;this.src=\'images/news-placeholder.svg\'"></div><div class="card-body"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(summary)+'</p><div class="meta">'+esc(date)+'</div><a class="readmore" href="news.html?index='+i+'">বিস্তারিত পড়ুন →</a></div></article>';
+   }).join('');
+   const more=document.getElementById('moreNews');if(more)more.innerHTML='';
+  }catch(error){console.error('BD Barguna News loader failed:',error);}
+ }
+ const run=()=>{load();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(run,1800);setTimeout(run,5500);setTimeout(run,11000);},{once:true});
+ else{setTimeout(run,1800);setTimeout(run,5500);setTimeout(run,11000);}
+})();
+</script>
 </body></html>
