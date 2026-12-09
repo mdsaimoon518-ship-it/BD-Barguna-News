@@ -68,7 +68,7 @@ function renderJournalistApplications(snapshot){
   const date=a.createdAt?new Date(a.createdAt).toLocaleString("bn-BD"):"তারিখ নেই";
   detail.textContent="মোবাইল: "+(a.phone||"—")+"\nকর্মএলাকা: "+(a.area||"—")+"\nঅভিজ্ঞতা: "+(a.experience||"উল্লেখ নেই")+"\nজমার সময়: "+date+"\nঅবস্থা: "+({pending:"অপেক্ষমাণ",approved:"অনুমোদিত",rejected:"বাতিল"}[a.status||"pending"]||a.status);
   box.appendChild(detail);
-  if(a.photo){const link=document.createElement("a");link.href=a.photo;link.target="_blank";link.rel="noopener noreferrer";link.textContent="ছবির লিংক দেখুন";link.style.display="inline-block";link.style.marginTop="8px";box.appendChild(link);}
+  if(a.photo){const im=document.createElement("img");im.src=a.photo;im.alt=(a.name||"আবেদনকারীর")+" ছবি";im.style.cssText="display:block;width:110px;height:110px;object-fit:cover;border-radius:10px;margin:10px 0;border:1px solid #e4e7ec";im.onerror=()=>im.remove();box.appendChild(im);const link=document.createElement("a");link.href=a.photo;link.target="_blank";link.rel="noopener noreferrer";link.textContent="ছবি বড় করে দেখুন";link.style.display="inline-block";link.style.marginTop="4px";box.appendChild(link);}
   if((a.status||"pending")==="pending"){
    const actions=document.createElement("div");actions.className="row";
    const approve=document.createElement("button");approve.textContent="অনুমোদন";approve.onclick=()=>updateApplication(id,"approved");
