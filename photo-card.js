@@ -49,7 +49,8 @@ async function create(data){
  const title=String(data.title||'সর্বশেষ সংবাদ').replace(/\s+/g,' ').trim();
  const category=String(data.category||'সারাদেশ').trim();
  const date=String(data.date||new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^📅\s*প্রকাশিত:\s*/,'').trim();
- const [logo,photo]=await Promise.all([loadImage(data.logo||'images/bd-barguna-logo.webp'),loadImage(data.image)]);
+ const photoSrc=data.image||(Array.isArray(data.images)&&data.images.length?(typeof data.images[0]==='string'?data.images[0]:data.images[0].url):'');
+ const [logo,photo]=await Promise.all([loadImage(data.logo||'images/bd-barguna-logo.webp'),loadImage(photoSrc)]);
  const c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');if(!x)throw new Error('ফটোকার্ড তৈরি করা যাচ্ছে না।');
  x.fillStyle='#f7f8fa';x.fillRect(0,0,W,H);
