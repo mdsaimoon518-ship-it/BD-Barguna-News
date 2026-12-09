@@ -37,6 +37,23 @@ async function initReporters(){
  root.innerHTML=items.map(x=>'<article class="brn-reporter">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" loading="lazy">':'<div class="brn-avatar">📰</div>')+'<div><strong>'+esc(x.name)+'</strong><span>'+esc(x.role||'সাংবাদিক')+'</span><small>'+esc(x.area||'')+'</small></div></article>').join('');
  }catch(e){root.innerHTML='<p class="brn-note">সাংবাদিকদের তথ্য যুক্ত হলে এখানে ছবি, নাম, পদবি ও কর্মএলাকা দেখা যাবে।</p>';}
 }
+function initJournalistApplication(){
+ const form=$('journalistApplicationForm');if(!form)return;
+ const status=$('journalistApplicationStatus'),button=form.querySelector('button[type="submit"]');
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('jrName').value.trim(),phone=$('jrPhone').value.trim(),area=$('jrArea').value.trim(),experience=$('jrExperience').value.trim(),photo=$('jrPhoto').value.trim();
+  if(!name||!phone||!area||!$('jrConsent').checked){status.textContent='নাম, মোবাইল, কর্মএলাকা ও সম্মতি পূরণ করুন।';return;}
+  if(photo){try{const u=new URL(photo);if(!['http:','https:'].includes(u.protocol))throw 0;}catch(err){status.textContent='ছবির লিংকটি সঠিক নয়।';return;}}
+  button.disabled=true;status.textContent='আপনার আবেদন জমা হচ্ছে…';
+  try{
+   if(!db)throw new Error('Firebase সংযোগ পাওয়া যায়নি');
+   await db.ref('journalistApplications').push({name:name.slice(0,80),phone:phone.slice(0,20),area:area.slice(0,100),experience:experience.slice(0,600),photo:photo.slice(0,500),createdAt:Date.now(),status:'pending'});
+   form.reset();status.textContent='আবেদন সফলভাবে জমা হয়েছে। সম্পাদকীয় যাচাই শেষে আপনার সঙ্গে যোগাযোগ করা হবে।';
+  }catch(err){status.textContent='আবেদন জমা হয়নি। Firebase Database Rules-এ journalistApplications লেখার অনুমতি আছে কি না পরীক্ষা করুন।';console.warn('Journalist application failed',err);}
+  finally{button.disabled=false;}
+ });
+}
 function initNotifications(){
  const btn=$('enableNewsAlerts'),status=$('alertStatus');if(!btn)return;
  if(!('Notification'in window)){btn.disabled=true;status.textContent='এই ব্রাউজারে নোটিফিকেশন সুবিধা নেই।';return;}
@@ -57,5 +74,5 @@ function initNotifications(){
  }
  check();setInterval(check,300000);
 }
-initQuiz();initReporters();initNotifications();
+initQuiz();initReporters();initJournalistApplication();initNotifications();
 })();
