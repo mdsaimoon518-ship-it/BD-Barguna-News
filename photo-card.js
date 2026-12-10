@@ -55,7 +55,7 @@ async function create(d){
  c.fillStyle='#b90d0d';c.fillRect(0,470,W,730);corner(c,true);corner(c,false);
  // top brand area
  if(logo){const s=Math.min(220/logo.width,105/logo.height);c.drawImage(logo,135,48,logo.width*s,logo.height*s);}
- else{c.fillStyle='#17633d';c.font='bold 42px '+F;c.textAlign='left';c.fillText('BD BARGUNA NEWS',135,110);}
+ else{c.fillStyle='#17633d';c.font='bold 42px '+F;c.textAlign='left';c.fillText('BARGUNA VOICE',135,110);}
  c.fillStyle='#8d3038';c.textAlign='right';c.textBaseline='middle';c.font='bold 37px '+F;c.fillText(date,1080,92);
  // framed main photo
  c.save();c.shadowColor='rgba(0,0,0,.12)';c.shadowBlur=15;c.shadowOffsetY=5;roundRect(c,85,160,1030,560,42);c.fillStyle='#fff';c.fill();c.restore();
