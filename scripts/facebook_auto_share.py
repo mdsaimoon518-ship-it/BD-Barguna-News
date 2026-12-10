@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -65,8 +66,26 @@ def main() -> int:
                 raise RuntimeError(f"Facebook API returned no post id: {result}")
             posted += 1
             print(f"Published to Facebook: {title} ({result['id']})")
+        except urllib.error.HTTPError as exc:
+            # Show Meta's diagnostic fields, but never print request data or access tokens.
+            try:
+                payload = json.loads(exc.read().decode("utf-8"))
+                error = payload.get("error", {}) if isinstance(payload, dict) else {}
+                details = {
+                    key: error.get(key)
+                    for key in ("message", "type", "code", "error_subcode", "fbtrace_id")
+                    if error.get(key) is not None
+                }
+                diagnostic = json.dumps(details, ensure_ascii=False) if details else "Meta returned no readable error details."
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                diagnostic = "Meta returned an unreadable error response."
+            print(f"Facebook publish failed for '{title}': HTTP {exc.code}; {diagnostic}", file=sys.stderr)
+            remaining.append(item)
+            remaining.extend(pending[index + 1:])
+            PENDING_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            return 1
         except Exception as exc:
-            print(f"Facebook publish failed for '{title}': {exc}", file=sys.stderr)
+            print(f"Facebook publish failed for '{title}': {type(exc).__name__}: {exc}", file=sys.stderr)
             remaining.append(item)
             remaining.extend(pending[index + 1:])
             PENDING_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
