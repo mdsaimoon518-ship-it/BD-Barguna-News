@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const W=1200,H=1200,F='"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif';
-function img(src){return new Promise(resolve=>{if(!src)return resolve(null);const i=new Image();try{const target=new URL(src,document.baseURI);if(target.origin!==location.origin)i.crossOrigin='anonymous';i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=target.href;}catch(e){i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=src;}});}
+function img(src){return new Promise(resolve=>{if(!src)return resolve(null);let target;try{target=new URL(src,document.baseURI);}catch(e){return resolve(null);}const load=(url,cors)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>resolve(i);i.onerror=()=>{if(target.origin!==location.origin&&url===target.href){const proxy='https://images.weserv.nl/?url='+encodeURIComponent(target.host+target.pathname+target.search);load(proxy,true);}else resolve(null);};i.src=url;};load(target.href,target.origin!==location.origin);});}
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function cover(c,i,x,y,w,h){const s=Math.max(w/i.width,h/i.height),dw=i.width*s,dh=i.height*s;c.save();c.beginPath();roundRect(c,x,y,w,h,34);c.clip();c.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore();}
 function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').trim().split(/\s+/)){const next=line?line+' '+word:word;if(c.measureText(next).width<=max){line=next;continue;}if(line)out.push(line);line='';for(const ch of Array.from(word)){if(c.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}}if(line)out.push(line);return out;}
@@ -42,17 +42,6 @@ async function create(d){
  return canvas;
 }
 function download(c){return new Promise((resolve,reject)=>c.toBlob(blob=>{if(!blob)return reject(new Error('PNG তৈরি হয়নি'));const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BD-Barguna-News-PhotoCard.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);resolve();},'image/png'));}
-
-function addPublisherFooter(){
- if(!/\/articles\//.test(location.pathname)||document.querySelector('.publisher-footer'))return;
- const main=document.querySelector('main.paper');if(!main)return;
- const footer=document.createElement('section');footer.className='publisher-footer';footer.setAttribute('aria-label','প্রকাশক ও সম্পাদকীয় তথ্য');
- footer.style.cssText="margin:26px 0 20px;padding:18px;background:#f8f5ef;border:1px solid #e7dfd2;border-left:4px solid #b5122b;border-radius:9px;color:#26323b;font-family:Arial,'Noto Sans Bengali',sans-serif;line-height:1.8";
- footer.innerHTML='<h2 style="font-size:19px;margin:0 0 10px;color:#18232d">প্রকাশক / সম্পাদকীয় তথ্য</h2><p><strong>প্রকাশক / সম্পাদক:</strong> মোঃ সাইমুন মিয়া</p><p><strong>প্রতিষ্ঠান:</strong> BD Barguna News</p><p><strong>অফিস ঠিকানা:</strong> শের-ই বাংলা সড়ক, বরগুনা, বাংলাদেশ</p><p><strong>মোবাইল:</strong> <a style="color:#b5122b;font-weight:700" href="tel:+8801609320308">০১৬০৯৩২০৩০৮</a></p><p><strong>ইমেইল:</strong> <a style="color:#b5122b;font-weight:700" href="mailto:mdsaimoon518@gmail.com">mdsaimoon518@gmail.com</a></p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px"><a style="background:#1877f2;color:#fff;padding:7px 11px;border-radius:5px;text-decoration:none" href="https://www.facebook.com/share/1DVoeWxfGG/" target="_blank" rel="noopener">Facebook পেজ</a><a style="background:#d71920;color:#fff;padding:7px 11px;border-radius:5px;text-decoration:none" href="https://www.youtube.com/@mdSaimoon-e5d" target="_blank" rel="noopener">YouTube চ্যানেল</a></div>';
- const anchor=main.querySelector('.bd-article-actions,.home')||main.lastElementChild;
- if(anchor)main.insertBefore(footer,anchor);else main.appendChild(footer);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addPublisherFooter,{once:true});else addPublisherFooter();
 
 window.BDPhotoCard={create,download:async d=>download(await create(d))};
 })();
