@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<script src="photo-card.js?v=13"></script>
+<script src="photo-card.js?v=14"></script>
 <meta charset="UTF-8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1816426000436287" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -719,9 +719,9 @@ async function fetchLatestNews(){let lastError;for(let attempt=0;attempt<4;attem
 fetchLatestNews().then(news=>Promise.all([Promise.resolve(news),fetch(siteBase+'videos.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch(siteBase+'poll.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch(siteBase+'live.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([news,videos,polls,live])=>{allNews=news;allVideos=videos;showBreaking(news);updateFeaturedNews(news);showSpecialNews(news);showNews(allNews,activeCategory);showVideos(allVideos);showLive(live);showPoll(polls);database?database.ref('articleViews').once('value').then(snapshot=>{viewCounts=snapshot.val()||{};showPopular(allNews)}).catch(()=>showPopular(allNews)):showPopular(allNews)}).catch(err=>{document.getElementById('newsCards').innerHTML='<div class="empty"><strong>সংবাদ লোড করা যায়নি</strong>পেজটি আবার রিফ্রেশ করুন। ('+esc(err.message)+')</div>';document.getElementById('moreNews').innerHTML=''}));
 document.addEventListener('click',async e=>{
  const b=e.target.closest('.download-card-btn');if(!b)return;
- const src=b.dataset.cardImage||'',title=b.dataset.cardTitle||'সর্বশেষ সংবাদ',date=b.dataset.cardDate||'',url=b.dataset.cardUrl||location.href;
+ const card=b.closest('.news-card');const imageEl=card?.querySelector('.card-image img');const src=(imageEl&&(imageEl.currentSrc||imageEl.src))||b.dataset.cardImage||'',title=b.dataset.cardTitle||'সর্বশেষ সংবাদ',date=b.dataset.cardDate||'',url=b.dataset.cardUrl||location.href;
  const old=b.textContent;b.disabled=true;b.textContent='ফটোকার্ড তৈরি হচ্ছে…';
- try{await window.BDPhotoCard.download({title,category:b.dataset.cardCategory||'সংবাদ',date,url,images:src?[src]:[],logo:'images/bd-barguna-logo.webp?v=20261118'});}
+ try{await window.BDPhotoCard.download({title,category:b.dataset.cardCategory||'সংবাদ',date,url,image:src,sourceImage:imageEl,logo:'images/bd-barguna-logo.webp?v=20261118'});}
  catch(err){alert('ফটোকার্ড তৈরি হয়নি: '+(err.message||err));}
  finally{b.disabled=false;b.textContent=old;}
 });
