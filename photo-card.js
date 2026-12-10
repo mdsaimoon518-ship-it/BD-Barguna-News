@@ -1,7 +1,28 @@
 (function(){
 'use strict';
 const W=1200,H=1200,F='"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif';
-function img(src){return new Promise(resolve=>{if(!src)return resolve(null);let target;try{target=new URL(src,document.baseURI);}catch(e){return resolve(null);}const load=(url,cors)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>resolve(i);i.onerror=()=>{if(target.origin!==location.origin&&url===target.href){const proxy='https://images.weserv.nl/?url='+encodeURIComponent(target.host+target.pathname+target.search);load(proxy,true);}else resolve(null);};i.src=url;};load(target.href,target.origin!==location.origin);});}
+function img(src){
+ return new Promise(resolve=>{
+  if(!src)return resolve(null);
+  let target;try{target=new URL(src,document.baseURI);}catch(e){return resolve(null);}
+  const attempts=[{url:target.href,cors:target.origin!==location.origin}];
+  if(target.origin!==location.origin){
+   const remote=target.host+target.pathname+target.search;
+   attempts.push({url:'https://images.weserv.nl/?url='+encodeURIComponent(remote),cors:true});
+   attempts.push({url:'https://wsrv.nl/?url='+encodeURIComponent(remote),cors:true});
+  }
+  let at=0;
+  const next=()=>{
+   if(at>=attempts.length)return resolve(null);
+   const option=attempts[at++],im=new Image();
+   if(option.cors)im.crossOrigin='anonymous';
+   im.onload=()=>resolve(im);
+   im.onerror=next;
+   im.src=option.url;
+  };
+  next();
+ });
+}
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function cover(c,i,x,y,w,h){const s=Math.max(w/i.width,h/i.height),dw=i.width*s,dh=i.height*s;c.save();c.beginPath();roundRect(c,x,y,w,h,34);c.clip();c.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore();}
 function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').trim().split(/\s+/)){const next=line?line+' '+word:word;if(c.measureText(next).width<=max){line=next;continue;}if(line)out.push(line);line='';for(const ch of Array.from(word)){if(c.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}}if(line)out.push(line);return out;}
