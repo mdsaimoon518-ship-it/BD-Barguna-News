@@ -36,6 +36,7 @@ jobs:
         run: python scripts/auto_news.py
 
       - name: Share newly imported news to Facebook Page
+        continue-on-error: true
         env:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
