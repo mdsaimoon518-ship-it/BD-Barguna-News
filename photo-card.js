@@ -31,10 +31,13 @@ async function create(d){
  if(document.fonts&&document.fonts.ready)try{await document.fonts.ready;}catch(e){}
  const title=String(d.title||'সর্বশেষ সংবাদ').replace(/\s+/g,' ').trim();
  const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
- const photoSrc=d.image||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
+ const source=d.sourceImage;
+ const photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
  const logoSrc=d.logo||'images/bd-barguna-logo.webp';
  const qrSrc='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(d.url||location.href);
- const existing=d.sourceImage&&d.sourceImage.complete&&d.sourceImage.naturalWidth>0?d.sourceImage:null;const [logo,loadedPhoto,qr]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),existing?Promise.resolve(existing):img(photoSrc),img(qrSrc)]);const photo=loadedPhoto;
+ // Always reload the article photo with CORS enabled. Reusing a previously displayed
+ // cross-origin <img> can taint the canvas and prevent PNG download on many stories.
+ const [logo,loadedPhoto,qr]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),img(photoSrc),img(qrSrc)]);const photo=loadedPhoto;
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');
  // pale top and red lower field, like the supplied reference
  c.fillStyle='#f8e5e2';c.fillRect(0,0,W,470);
