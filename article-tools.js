@@ -5,12 +5,12 @@ function start(){
  if(root.dataset.bdToolsReady==='1')return;root.dataset.bdToolsReady='1';
  const title=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||document.title;
  const category=(root.querySelector('.category,.cat')?.textContent||'সংবাদ').trim();
- const dateNode=root.querySelector('.date:not(#articleViewCount)');
+ const dateNode=root.querySelector('.date:not(#articleViewCount),.meta:not(#articleViewCount)');
  const dateText=(dateNode?.textContent||'').replace(/^📅\s*প্রকাশিত:\s*/,'').trim()||new Date().toLocaleDateString('bn-BD');
- const article=root.querySelector('.article,.body,.content')||root.querySelector('article');
- const photo=root.querySelector('.photo-card img,.article-image,figure img,.featured-image');
+ const article=root.querySelector('.body,.content')||root.querySelector('.article')||root.querySelector('article');
+ const photo=root.querySelector('.photo-card img,.article-image,.photo,figure img,.featured-image');
  const imgUrl=photo?.currentSrc||photo?.src||'';
- const logoUrl=new URL('../images/bd-barguna-logo.webp?v=20261115',location.href).href;
+ const logoUrl=new URL('/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261210',location.origin).href;
  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1200;
  const ctx=canvas.getContext('2d');
  if(!ctx)return;
@@ -19,7 +19,8 @@ function start(){
  const heading=document.createElement('h2');heading.textContent='সংবাদের ফটোকার্ড';heading.style.cssText='margin:0 0 12px;color:#b5122b;font-size:20px;text-align:left';
  const preview=document.createElement('img');preview.alt='BD Barguna News ফটোকার্ড';preview.style.cssText='display:block;width:100%;max-width:560px;margin:auto;border-radius:10px;box-shadow:0 5px 20px #0002';
  card.append(heading,preview);
- const insertion=article||root.querySelector('footer')||null;
+ const articleContainer=article?.closest('.article')||article?.closest('article')||article;
+ const insertion=articleContainer?.parentElement===root?articleContainer:(root.querySelector('.article')||root.querySelector('footer')||null);
  if(insertion)root.insertBefore(card,insertion);else root.appendChild(card);
  function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
  function load(src){return new Promise(resolve=>{if(!src)return resolve(null);const im=new Image();try{if(new URL(src,location.href).origin!==location.origin)im.crossOrigin='anonymous';}catch(e){}im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src;});}
@@ -30,13 +31,13 @@ function start(){
   ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
  }
  const ready=(async()=>{
-  if(!window.BDPhotoCard){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='../photo-card.js?v=1';script.onload=resolve;script.onerror=()=>reject(new Error('ফটোকার্ড ডিজাইন লোড হয়নি'));document.head.appendChild(script);});}
-  const photos=Array.from(document.querySelectorAll('.photo-gallery figure.photo-card img,.article-image,figure img')).filter((el,i,all)=>!el.closest('.photo-card-preview')&&all.findIndex(x=>(x.currentSrc||x.src)===(el.currentSrc||el.src))===i).slice(0,3).map(el=>({url:el.currentSrc||el.src,caption:(el.closest('figure')?.querySelector('figcaption,.caption')?.textContent||'').trim()}));
+  if(!window.BDPhotoCard){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/BD-Barguna-News/photo-card.js?v=8';script.onload=resolve;script.onerror=()=>reject(new Error('ফটোকার্ড ডিজাইন লোড হয়নি'));document.head.appendChild(script);});}
+  const photos=Array.from(document.querySelectorAll('.photo-gallery figure.photo-card img,.article-image,.photo,figure img')).filter((el,i,all)=>!el.closest('.photo-card-preview')&&all.findIndex(x=>(x.currentSrc||x.src)===(el.currentSrc||el.src))===i).slice(0,3).map(el=>({url:el.currentSrc||el.src,caption:(el.closest('figure')?.querySelector('figcaption,.caption')?.textContent||'').trim()}));
   const rendered=await window.BDPhotoCard.create({title,category,date:dateText,images:photos,logo:logoUrl});
   canvas.width=rendered.width;canvas.height=rendered.height;ctx.drawImage(rendered,0,0);
   preview.src=canvas.toDataURL('image/png');
  })().catch(error=>console.warn('BD Barguna photo card:',error));
- const style=document.createElement('style');style.textContent='.bd-auto-print-masthead{display:none}@media print{.bd-auto-print-masthead{display:block!important;text-align:center!important;margin:0 0 5mm!important;padding:0 0 3mm!important;border-bottom:3px double #111!important;color:#111!important;break-inside:avoid!important}.bd-auto-print-masthead .line{display:flex;justify-content:space-between;font-size:8pt;border-bottom:1px solid #333;padding-bottom:2mm}.bd-auto-print-masthead .brand{display:flex;align-items:center;justify-content:center;gap:4mm;font-size:25pt;font-weight:900;margin:2mm 0}.bd-auto-print-masthead img{width:15mm;height:15mm;object-fit:contain}.bd-auto-print-masthead .tag{font-size:9pt;font-weight:700}.bd-auto-actions,.bd-auto-card{display:none!important}}';
+ const style=document.createElement('style');style.textContent='@page{size:A4;margin:15mm}.bd-auto-print-masthead{display:none}@media print{body{background:#fff!important;color:#111!important;font-size:11pt!important}.bd-auto-print-masthead{display:block!important;text-align:center!important;margin:0 0 5mm!important;padding:0 0 3mm!important;border-bottom:3px double #111!important;color:#111!important;break-inside:avoid!important}.bd-auto-print-masthead .line{display:flex;justify-content:space-between;font-size:8pt;border-bottom:1px solid #333;padding-bottom:2mm}.bd-auto-print-masthead .brand{display:flex;align-items:center;justify-content:center;gap:4mm;font-size:25pt;font-weight:900;margin:2mm 0}.bd-auto-print-masthead img{width:15mm;height:15mm;object-fit:contain}.bd-auto-print-masthead .tag{font-size:9pt;font-weight:700}.bd-auto-actions,.bd-auto-card,.comments,.back,.top{display:none!important}.article,.paper,main{box-shadow:none!important;border:0!important;margin:0!important;padding:0!important;max-width:none!important}.photo{max-height:100mm!important;object-fit:contain!important}.body{font-size:11pt!important;line-height:1.65!important;color:#111!important}.publisher-footer{break-inside:avoid!important;background:#fff!important;color:#111!important}}';
  document.head.appendChild(style);
  const mast=document.createElement('div');mast.className='bd-auto-print-masthead';
  const line=document.createElement('div');line.className='line';
