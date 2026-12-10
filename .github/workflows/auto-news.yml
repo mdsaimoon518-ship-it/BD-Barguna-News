@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/auto_news.py"
+      - "scripts/generate_rss_article_pages.py"
       - ".github/workflows/auto-news.yml"
 
 permissions:
@@ -35,6 +36,9 @@ jobs:
       - name: Import latest RSS headlines
         run: python scripts/auto_news.py
 
+      - name: Generate static article pages with Facebook preview metadata
+        run: python scripts/generate_rss_article_pages.py
+
       - name: Share newly imported news to Facebook Page
         continue-on-error: true
         env:
@@ -46,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json facebook_pending.json
+          git add news.json facebook_pending.json articles/*.html
           if ! git diff --cached --quiet; then
             git commit -m "Automatically update latest news"
             git push
