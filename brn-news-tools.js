@@ -8,7 +8,7 @@
    const title=heading.textContent.trim(),summary=card.querySelector('.card-body p, p')?.textContent.trim()||'';
    const category=card.querySelector('.category')?.textContent.trim()||'সংবাদ';
    const date=card.querySelector('.meta')?.textContent.trim().replace(/^প্রকাশের তারিখ:\s*/,'')||'';
-   const image=card.querySelector('.card-image img,.mini img')?.getAttribute('src')||'';
+   const imageEl=card.querySelector('.card-image img,.mini img');const image=imageEl?(imageEl.currentSrc||imageEl.src||imageEl.getAttribute('src')||''):'';
    const link=card.querySelector('h3 a,.readmore')?.href||location.href;
    const row=document.createElement('div');row.className='brn-news-tools';
    let photo=card.querySelector('.download-card-btn');if(photo)photo.remove();else{photo=document.createElement('button');photo.type='button';photo.className='download-card-btn';photo.textContent='ফটো কার্ড ডাউনলোড';}
