@@ -50,7 +50,7 @@ def main() -> int:
         if not title or not slug:
             continue
 
-        article_url = SITE_BASE + "/news.html?" + urllib.parse.urlencode({"slug": slug})
+        article_url = SITE_BASE + "/articles/" + urllib.parse.quote(slug, safe="") + ".html"
         message = f"{title}\n\n{summary}\n\nসূত্র: {source}\nসম্পূর্ণ সংবাদ: {article_url}"
         endpoint = f"https://graph.facebook.com/{GRAPH_VERSION}/{page_id}/feed"
         data = urllib.parse.urlencode({
