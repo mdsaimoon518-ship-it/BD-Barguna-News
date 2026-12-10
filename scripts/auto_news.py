@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 NEWS_FILE = ROOT / "news.json"
+FACEBOOK_PENDING_FILE = ROOT / "facebook_pending.json"
 MAX_ITEMS = 600
 PER_FEED_LIMIT = 5
 TIMEZONE = ZoneInfo("Asia/Dhaka")
@@ -173,6 +174,19 @@ def main() -> int:
 
     imported.sort(key=lambda item: item["date"], reverse=True)
     combined = imported + [item for item in existing if isinstance(item, dict)]
+
+    try:
+        pending = json.loads(FACEBOOK_PENDING_FILE.read_text(encoding="utf-8"))
+        if not isinstance(pending, list):
+            pending = []
+    except (FileNotFoundError, json.JSONDecodeError):
+        pending = []
+    pending_ids = {str(item.get("id", "")) for item in pending if isinstance(item, dict)}
+    pending.extend(item for item in imported if item["id"] not in pending_ids)
+    FACEBOOK_PENDING_FILE.write_text(
+        json.dumps(pending, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
     NEWS_FILE.write_text(
         json.dumps(combined[:MAX_ITEMS], ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
