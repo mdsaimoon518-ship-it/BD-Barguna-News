@@ -7,14 +7,14 @@ function img(src){
   const raw=String(src).trim();let target;
   try{
    // GitHub Pages project sites need the repository base path for relative assets.
-   const clean=raw.replace(/^\\.\\//,'');
+   const clean=raw.replace(/^\.\//,'');
    target=new URL(clean,document.baseURI);
    if(!/^https?:|^data:|^blob:/i.test(raw)&&!raw.startsWith('/BD-Barguna-News/')){
-    target=new URL('/BD-Barguna-News/'+clean.replace(/^\\//,''),location.origin);
+    target=new URL('/BD-Barguna-News/'+clean.replace(/^\//,''),location.origin);
    }
   }catch(e){return resolve(null);}
   const attempts=[{url:target.href,cors:target.origin!==location.origin}];
-  const path=raw.replace(/^\\.\\//,'').replace(/^\\//,'');
+  const path=raw.replace(/^\.\//,'').replace(/^\//,'');
   if(!/^https?:|^data:|^blob:/i.test(raw)){
    attempts.push({url:'https://raw.githubusercontent.com/mdsaimoon518-ship-it/BD-Barguna-News/main/'+path,cors:true});
   }else if(target.origin!==location.origin){
