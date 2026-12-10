@@ -80,6 +80,19 @@ def category_for(title: str, raw_category: str) -> str:
             return category
     return "জাতীয়"
 
+def fallback_image(category: str) -> str:
+    """Return a local editorial placeholder when a feed has no image."""
+    value = str(category or "").lower()
+    if "বরগুনা" in value or "স্থানীয়" in value:
+        return "images/category-barguna.svg"
+    if "খেলা" in value:
+        return "images/category-sports.svg"
+    if "আন্তর্জাতিক" in value or "বিশ্ব" in value:
+        return "images/category-world.svg"
+    if "জাতীয়" in value or "বাংলাদেশ" in value:
+        return "images/category-national.svg"
+    return "images/news-placeholder.svg"
+
 def clean_title(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", html.unescape(value or ""))
     return re.sub(r"\s+", " ", value).strip()[:240]
@@ -139,7 +152,7 @@ def read_feed(name: str, url: str) -> list[dict]:
             "category": category_for(title, raw_category),
             "summary": summary,
             "body": body + f"\n\nসূত্র: {name}। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
-            "image": image_url,
+            "image": image_url or fallback_image(category_for(title, raw_category)),
             "date": parse_date(published),
             "source": name,
             "url": link,
