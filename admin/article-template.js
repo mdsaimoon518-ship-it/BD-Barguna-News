@@ -11,14 +11,14 @@ window.articleHTML = function articleHTML(n){
  if(n.image&&!imageEntries.some(item=>item.url===n.image))imageEntries.unshift({url:n.image,caption:n.caption||""});
  imageEntries.splice(3); // প্রতিটি নিউজে সর্বোচ্চ ৩টি ছবি দেখান
  const imageUrls=imageEntries.map(item=>/^https?:\/\//i.test(item.url)?item.url:"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/"+String(item.url).replace(/^\/+/, ""));
- const image=imageEntries.length?`<div class="photo-gallery" aria-label="সংবাদের ছবির গ্যালারি">${imageEntries.map((item,i)=>`<figure class="photo-card"><img src="${/^https?:\/\//i.test(item.url)?esc(item.url):"../"+esc(item.url).replace(/^\/+/, "")}" alt="${esc(n.title)} - ছবি ${i+1}" loading="lazy"><figcaption class="caption">${esc(item.caption||"ছবি: BD Barguna News")}</figcaption></figure>`).join("")}</div>`:"";
+ const image=imageEntries.length?`<div class="photo-gallery" aria-label="সংবাদের ছবির গ্যালারি">${imageEntries.map((item,i)=>`<figure class="photo-card"><img src="${/^https?:\/\//i.test(item.url)?esc(item.url):"../"+esc(item.url).replace(/^\/+/, "")}" alt="${esc(n.title)} - ছবি ${i+1}" loading="lazy"><figcaption class="caption">${esc(item.caption||"ছবি: Barguna Voice")}</figcaption></figure>`).join("")}</div>`:"";
 
  const date=new Date(n.date);
  const dateText=Number.isNaN(date.getTime())?esc(n.date):
  date.toLocaleString("bn-BD",{dateStyle:"long",timeStyle:"short"});
  const canonical="https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/articles/"+encodeURIComponent(n.slug)+".html";
  const description=String(n.body||n.title).replace(/\s+/g," ").trim().slice(0,160);
- const imageUrl=imageUrls[0]||"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261118";
+ const imageUrl=imageUrls[0]||"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261118";
  const publishedDate=Number.isNaN(date.getTime())?new Date().toISOString():date.toISOString();
  const modifiedDate=n.modifiedAt||publishedDate;
  const articleSchema=JSON.stringify({
@@ -32,7 +32,7 @@ window.articleHTML = function articleHTML(n){
   "dateModified":modifiedDate,
   "inLanguage":"bn-BD",
   "articleSection":n.category||"সংবাদ",
-  "publisher":{"@type":"NewsMediaOrganization","name":"BD Barguna News","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","logo":{"@type":"ImageObject","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261118"}}
+  "publisher":{"@type":"NewsMediaOrganization","name":"Barguna Voice","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","logo":{"@type":"ImageObject","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261118"}}
  }).replace(/</g,"\\u003c");
 
  return `<!DOCTYPE html>
@@ -48,10 +48,10 @@ window.articleHTML = function articleHTML(n){
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"><\/script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>
-<title>${esc(n.title)} | BD Barguna News</title>
+<title>${esc(n.title)} | Barguna Voice</title>
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="BD Barguna News">
+<meta property="og:site_name" content="Barguna Voice">
 <meta property="og:title" content="${esc(n.title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded',function(){
  if(!title)return;
  if(cat&&!paper.querySelector('.bd-breadcrumb')){const crumb=document.createElement('div');crumb.className='bd-breadcrumb';crumb.innerHTML='<a href="../">প্রচ্ছদ</a>　›　'+cat.textContent.trim();cat.parentNode.insertBefore(crumb,cat);}
  const tools=document.createElement('div');tools.className='bd-story-tools';
- tools.innerHTML='<span class="byline">BD Barguna News প্রতিবেদক</span><span class="published"></span><button type="button" class="font-down" aria-label="লেখা ছোট করুন">অ−</button><button type="button" class="font-up" aria-label="লেখা বড় করুন">অ＋</button><a href="#" class="print-link">প্রিন্ট সংস্করণ</a><a href="#photoCardPreview" class="photo-link">ফটো কার্ড</a>';
+ tools.innerHTML='<span class="byline">Barguna Voice প্রতিবেদক</span><span class="published"></span><button type="button" class="font-down" aria-label="লেখা ছোট করুন">অ−</button><button type="button" class="font-up" aria-label="লেখা বড় করুন">অ＋</button><a href="#" class="print-link">প্রিন্ট সংস্করণ</a><a href="#photoCardPreview" class="photo-link">ফটো কার্ড</a>';
  tools.querySelector('.published').textContent=date?date.textContent.replace(/^📅\s*/,''):'';
  if(date)date.insertAdjacentElement('afterend',tools);else title.insertAdjacentElement('afterend',tools);
  let size=body?parseFloat(getComputedStyle(body).fontSize)||19:19;
@@ -210,11 +210,11 @@ document.addEventListener('DOMContentLoaded',function(){
 </head>
 <body>
 <main class="paper">
-<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/bd-barguna-logo.webp?v=20261118" alt="BD Barguna News">BD BARGUNA NEWS</div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>BD BARGUNA NEWS</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
+<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo6.svg?v=20261118" alt="Barguna Voice">BARGUNA VOICE</div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>BARGUNA VOICE</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
 <header class="masthead">
-<img class="channel-logo" src="../images/bd-barguna-logo.webp?v=20261118" alt="BD Barguna News লোগো">
+<img class="channel-logo" src="../images/barguna-voice-logo6.svg?v=20261118" alt="Barguna Voice লোগো">
 <div>
-<p class="brand">BD Barguna News</p>
+<p class="brand">Barguna Voice</p>
 <p class="tagline">সত্যের সন্ধানে, মানুষের পাশে।</p>
 </div>
 </header>
@@ -228,7 +228,7 @@ ${image}
 <div class="article">${esc(n.body)}</div>
 <section style="margin-top:28px;padding-top:18px;border-top:1px solid #ddd"><h2 style="color:#b5122b;font-size:21px">পাঠকের মন্তব্য</h2><iframe id="articleComments" title="পাঠকের মন্তব্য" width="100%" height="420" style="border:0;background:#fff" loading="lazy"></iframe></section>
 <footer class="footer">
-<strong>BD Barguna News</strong><br>
+<strong>Barguna Voice</strong><br>
 সত্যের সন্ধানে, মানুষের পাশে।
 
 </footer>
@@ -322,7 +322,7 @@ window.buildNewsPhotoCard=async function(){
  if(!photos.length)throw new Error('এই নিউজের মূল ছবি লোড হয়নি। ছবির লিংক পরীক্ষা করুন।');
  const rawDate=document.querySelector('meta[property="article:published_time"]')?.content||document.querySelector('.date:not(#articleViewCount)')?.getAttribute('datetime')||document.querySelector('.date:not(#articleViewCount)')?.textContent||new Date().toISOString();
  const parsed=new Date(rawDate),dateText=Number.isNaN(parsed.getTime())?rawDate:new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(parsed);
- return window.BDPhotoCard.create({title:document.querySelector('h1')?.textContent||document.title,category:document.querySelector('.category')?.textContent||'সর্বশেষ সংবাদ',date:dateText,images:photos,logo:new URL('../images/bd-barguna-logo.webp?v=20261118',location.href).href});
+ return window.BDPhotoCard.create({title:document.querySelector('h1')?.textContent||document.title,category:document.querySelector('.category')?.textContent||'সর্বশেষ সংবাদ',date:dateText,images:photos,logo:new URL('../images/barguna-voice-logo6.svg?v=20261118',location.href).href});
 };
 window.downloadNewsPhotoCard=async function(){try{const c=await window.buildNewsPhotoCard();const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='BD-Barguna-News-PhotoCard.png';a.click();}catch(e){alert(e.message||'ফটোকার্ড ডাউনলোড করা যায়নি।');}};
 
