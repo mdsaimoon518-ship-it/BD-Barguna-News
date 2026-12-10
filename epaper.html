@@ -62,24 +62,37 @@
 (async function(){
  const status=document.getElementById('status'),grid=document.getElementById('newsGrid');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateText=v=>{if(!v)return '';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleDateString('bn-BD');};
+ const imageUrl=v=>{try{const u=new URL(String(v||''),new URL('./',location.href));return /^https?:$/.test(u.protocol)?u.href:'';}catch(e){return '';}};
  try{
-  const response=await fetch('./news.json?v='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('সংবাদের তথ্য পাওয়া যায়নি');
-  const data=await response.json();
-  if(!Array.isArray(data)||!data.length)throw new Error('প্রকাশিত সংবাদ পাওয়া যায়নি');
-  const items=data.filter(n=>n&&n.title&&n.body).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,12);
-  if(!items.length)throw new Error('প্রদর্শনের মতো সংবাদ পাওয়া যায়নি');
+  status.textContent='সংবাদ লোড হচ্ছে…';
+  const base=new URL('./',location.href);
+  const candidates=[new URL('news.json?epaper='+Date.now(),base),new URL('/BD-Barguna-News/news.json?epaper='+Date.now(),location.origin)];
+  let data=null,lastError=null;
+  for(const url of candidates){
+   try{
+    const response=await fetch(url.href,{cache:'no-store',headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const parsed=await response.json();
+    if(!Array.isArray(parsed))throw new Error('সংবাদের ডেটা তালিকা নয়');
+    data=parsed;break;
+   }catch(error){lastError=error;}
+  }
+  if(!data)throw lastError||new Error('সংবাদ পাওয়া যায়নি');
+  const items=data.filter(n=>n&&n.title).sort((a,b)=>new Date(b.date||b.publishedAt||0)-new Date(a.date||a.publishedAt||0)).slice(0,18);
+  if(!items.length)throw new Error('প্রকাশিত সংবাদ পাওয়া যায়নি');
   grid.innerHTML=items.map((n,i)=>{
-   const image=n.image?new URL(n.image,location.href).href:'';
-   const body=String(n.body||'').replace(/\n{3,}/g,'\n\n').trim();
+   const body=String(n.body||n.details||n.summary||n.description||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+   const image=imageUrl(n.image||n.imageUrl||n.photo||'');
    const cls=i===0?'lead':i<4?'secondary':'regular';
-   return '<article class="story '+cls+'"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h2>'+esc(n.title)+'</h2><div class="meta">'+esc(n.date?new Date(n.date).toLocaleDateString('bn-BD'):'')+'</div>'+(image?'<img '+(i<3?'fetchpriority="high"':'loading="lazy"')+' src="'+esc(image)+'" alt="'+esc(n.title)+'">':'')+(n.caption?'<div class="caption">'+esc(n.caption)+'</div>':'')+'<div class="body">'+esc(body)+'</div></article>';
+   return '<article class="story '+cls+'"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h2>'+esc(n.title)+'</h2><div class="meta">'+esc(dateText(n.date||n.publishedAt||n.createdAt))+'</div>'+(image?'<img '+(i<3?'fetchpriority="high"':'loading="lazy"')+' src="'+esc(image)+'" alt="'+esc(n.title)+'">':'')+(n.caption?'<div class="caption">'+esc(n.caption)+'</div>':'')+'<div class="body">'+esc(body||'বিস্তারিত তথ্য শিগগিরই প্রকাশ করা হবে।')+'</div></article>';
   }).join('');
   document.getElementById('editionDate').textContent=new Date().toLocaleDateString('bn-BD',{dateStyle:'long'});
   status.textContent='আজকের ই-পেপার • '+items.length.toLocaleString('bn-BD')+'টি সর্বশেষ সংবাদ';
  }catch(error){
-  status.textContent='ই-পেপার লোড হয়নি: '+error.message;
-  grid.innerHTML='<div class="empty">সংবাদ লোড করা যায়নি। অনুগ্রহ করে পৃষ্ঠাটি রিফ্রেশ করুন।</div>';
+  console.error('BD Barguna e-paper:',error);
+  status.textContent='ই-পেপার লোড হয়নি: '+(error&&error.message?error.message:'অজানা সমস্যা');
+  grid.innerHTML='<div class="empty">সংবাদ লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পৃষ্ঠাটি রিফ্রেশ করুন।</div>';
  }
 })();
 </script>
