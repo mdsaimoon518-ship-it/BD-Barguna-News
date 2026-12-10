@@ -17,7 +17,7 @@
    const image=/^(https?:\/\/|images\/)/i.test(img)?img:'images/news-placeholder.svg';
    const summary=String(n.summary||n.details||n.body||'').replace(/\s+/g,' ').trim().slice(0,180);
    const date=n.date||n.publishedAt||'';
-   return '<article class="news-card"><div class="card-image"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(n.title)+'" onerror="this.onerror=null;this.src=\'images/news-placeholder.svg\'"></div><div class="card-body"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(summary)+(summary.length>=180?'…':'')+'</p><div class="meta">'+esc(date)+'</div><a class="readmore" href="news.html?slug='+encodeURIComponent(n.slug||n.title||'')+'&index='+i+'">বিস্তারিত পড়ুন →</a></div></article>';
+   return '<article class="news-card"><div class="card-image"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(n.title)+'" onerror="this.onerror=null;this.src=\'images/news-placeholder.svg\'"></div><div class="card-body"><span class="category">'+esc(n.category||'সংবাদ')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(summary)+(summary.length>=180?'…':'')+'</p><div class="meta">'+esc(date)+'</div><a class="readmore" href="articles/'+encodeURIComponent(n.slug||'')+'.html'+'">বিস্তারিত পড়ুন →</a></div></article>';
   }).join('');
  }
  async function recover(){
