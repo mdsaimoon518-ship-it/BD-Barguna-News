@@ -30,7 +30,32 @@ function start(){
   const rendered=await window.BDPhotoCard.create({title,category,date:dateText,images:photos,logo:logoUrl});
   canvas.width=rendered.width;canvas.height=rendered.height;ctx.drawImage(rendered,0,0);
  })().catch(error=>console.warn('BD Barguna photo card:',error));
- const style=document.createElement('style');style.textContent='@page{size:A4;margin:15mm}.bd-auto-print-masthead{display:none}@media print{body{background:#fff!important;color:#111!important;font-size:11pt!important}.bd-auto-print-masthead{display:block!important;text-align:center!important;margin:0 0 5mm!important;padding:0 0 3mm!important;border-bottom:3px double #111!important;color:#111!important;break-inside:avoid!important}.bd-auto-print-masthead .line{display:flex;justify-content:space-between;font-size:8pt;border-bottom:1px solid #333;padding-bottom:2mm}.bd-auto-print-masthead .brand{display:flex;align-items:center;justify-content:center;gap:4mm;font-size:25pt;font-weight:900;margin:2mm 0}.bd-auto-print-masthead img{width:15mm;height:15mm;object-fit:contain}.bd-auto-print-masthead .tag{font-size:9pt;font-weight:700}.bd-auto-actions,.bd-auto-card,.comments,.back,.top{display:none!important}.article,.paper,main{box-shadow:none!important;border:0!important;margin:0!important;padding:0!important;max-width:none!important}.photo{max-height:100mm!important;object-fit:contain!important}.body{font-size:11pt!important;line-height:1.65!important;color:#111!important}.publisher-footer{break-inside:avoid!important;background:#fff!important;color:#111!important}}';
+ const style=document.createElement('style');style.textContent=`
+@page{size:A4 portrait;margin:12mm 13mm 14mm}
+.bd-auto-print-masthead{display:none}
+@media print{
+ html,body{background:#fff!important;color:#111!important;font-family:"Noto Serif Bengali","Noto Sans Bengali",serif!important}
+ body{font-size:10pt!important;line-height:1.55!important}
+ .bd-auto-print-masthead{display:block!important;text-align:center!important;margin:0 0 5mm!important;padding:0 0 3mm!important;border-bottom:4px double #111!important;color:#111!important;break-inside:avoid!important}
+ .bd-auto-print-masthead .line{display:flex;justify-content:space-between;align-items:center;font-size:8pt;border-bottom:1px solid #333;padding-bottom:2mm}
+ .bd-auto-print-masthead .brand{display:flex;align-items:center;justify-content:center;gap:4mm;font-size:27pt;font-weight:900;letter-spacing:.2px;margin:2mm 0;line-height:1.15}
+ .bd-auto-print-masthead img{width:17mm;height:17mm;object-fit:contain}
+ .bd-auto-print-masthead .tag{font-size:9pt;font-weight:700;letter-spacing:1px}
+ .bd-auto-actions,.bd-auto-card,.comments,.back,.top,.article-nav,.article-head,.share-row,.article-tags{display:none!important}
+ main,.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .article{display:block!important;background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+ .article>.category{display:block!important;text-align:center!important;color:#222!important;font-size:9pt!important;font-weight:800!important;margin:0 0 2mm!important}
+ .article .title{font-size:25pt!important;line-height:1.28!important;font-weight:900!important;text-align:center!important;color:#111!important;margin:1mm 0 3mm!important;padding:0 3mm 3mm!important;border-bottom:1px solid #555!important;break-after:avoid!important}
+ .byline{justify-content:center!important;font-size:8pt!important;color:#333!important;margin:2mm 0!important}
+ .author-dot{display:none!important}
+ .meta{text-align:center!important;color:#444!important;font-size:8pt!important;margin:0 0 3mm!important}
+ .photo{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:105mm!important;object-fit:contain!important;border-radius:0!important;margin:3mm auto 4mm!important;break-inside:avoid!important}
+ .body{font-size:10pt!important;line-height:1.65!important;color:#111!important;text-align:justify!important;column-count:3!important;column-gap:6mm!important;column-rule:1px solid #bbb!important;white-space:normal!important;overflow-wrap:break-word!important}
+ .body p{margin:0 0 3mm!important;break-inside:avoid-column!important;text-indent:1.5em!important}
+ .article:after{content:"BD Barguna News • সত্যের সন্ধানে, মানুষের পাশে";display:block!important;text-align:center!important;font-size:8pt!important;border-top:1px solid #777!important;margin-top:5mm!important;padding-top:2mm!important;color:#333!important}
+}
+`;
+
  document.head.appendChild(style);
  const mast=document.createElement('div');mast.className='bd-auto-print-masthead';
  const line=document.createElement('div');line.className='line';
