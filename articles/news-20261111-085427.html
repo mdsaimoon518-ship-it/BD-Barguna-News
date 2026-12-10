@@ -142,7 +142,7 @@ async function bdBnBuildFixedCard(){
  if(!el)throw new Error('এই নিউজের মূল ছবি পাওয়া যায়নি।');
  const meta=document.querySelector('meta[property="article:published_time"]')?.content||'';
  const parsed=new Date(meta),date=meta&&!Number.isNaN(parsed.getTime())?new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(parsed):new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());
- return window.BDPhotoCard.create({title:document.querySelector('h1,.title')?.textContent||document.title,category:document.querySelector('.category')?.textContent||'সর্বশেষ সংবাদ',date,images:[{url:el.currentSrc||el.src}],logo:new URL('../images/barguna-voice-logo6.svg?v=20261210',location.href).href});
+ return window.BDPhotoCard.create({title:document.querySelector('h1,.title')?.textContent||document.title,category:document.querySelector('.category')?.textContent||'সর্বশেষ সংবাদ',date,images:[{url:el.currentSrc||el.src}],logo:new URL('../images/barguna-voice-logo7.svg?v=20261210',location.href).href});
 }
 async function bdBnDownload(){try{const c=await bdBnBuildFixedCard(),a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='BD-Barguna-News-PhotoCard.png';a.click();}catch(e){alert(e.message||'ফটোকার্ড ডাউনলোড হয়নি');}}
 async function makeLegacyNewsPhotoCard(){return bdBnDownload();}
