@@ -11,13 +11,13 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261210",
+      "src": "/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210",
       "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261210",
+      "src": "/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210",
       "sizes": "any",
       "type": "image/webp",
       "purpose": "maskable"
