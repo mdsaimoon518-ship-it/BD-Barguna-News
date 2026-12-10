@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const W=1200,H=1200,F='"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif';
-function img(src){return new Promise(resolve=>{if(!src)return resolve(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=src;});}
+function img(src){return new Promise(resolve=>{if(!src)return resolve(null);const i=new Image();try{const target=new URL(src,document.baseURI);if(target.origin!==location.origin)i.crossOrigin='anonymous';i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=target.href;}catch(e){i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=src;}});}
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function cover(c,i,x,y,w,h){const s=Math.max(w/i.width,h/i.height),dw=i.width*s,dh=i.height*s;c.save();c.beginPath();roundRect(c,x,y,w,h,34);c.clip();c.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore();}
 function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').trim().split(/\s+/)){const next=line?line+' '+word:word;if(c.measureText(next).width<=max){line=next;continue;}if(line)out.push(line);line='';for(const ch of Array.from(word)){if(c.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}}if(line)out.push(line);return out;}
@@ -10,7 +10,7 @@ async function create(d){
  if(document.fonts&&document.fonts.ready)try{await document.fonts.ready;}catch(e){}
  const title=String(d.title||'সর্বশেষ সংবাদ').replace(/\s+/g,' ').trim();
  const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
- const photoSrc=d.image||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images[0].url):'');
+ const photoSrc=d.image||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
  const logoSrc=d.logo||'images/bd-barguna-logo.webp';
  const qrSrc='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(d.url||location.href);
  const [logo,photo,qr]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),img(photoSrc),img(qrSrc)]);
