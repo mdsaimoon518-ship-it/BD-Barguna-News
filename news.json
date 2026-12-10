@@ -45,7 +45,7 @@
     "category": "রাজনীতি",
     "summary": "বিবাহবহির্ভূত শারীরিক সম্পর্কের ক্ষেত্রে নারী ও পুরুষের সমান আইনগত দায়বদ্ধতা নিশ্চিত করার বিষয়টি বিবেচনায় নেওয়ার জন্য আইনসভাকে পরামর্শ দিয়েছেন হাইকোর্ট...",
     "body": "বিবাহবহির্ভূত শারীরিক সম্পর্কের ক্ষেত্রে নারী ও পুরুষের সমান আইনগত দায়বদ্ধতা নিশ্চিত করার বিষয়টি বিবেচনায় নেওয়ার জন্য আইনসভাকে পরামর্শ দিয়েছেন হাইকোর্ট...\n\nসূত্র: জাগো নিউজ ২৪। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
-    "image": "",
+    "image": "images/news-placeholder.svg",
     "date": "2026-12-11T02:06+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/law-courts/news/1189092",
@@ -97,7 +97,7 @@
     "category": "খেলাধুলা",
     "summary": "ব্যাট হাতে দুর্দান্ত পারফরম্যান্স দেখিয়েও শেষ পর্যন্ত জয় পাওয়া হলো না বাংলাদেশের। তানজিদ হাসান তামিমের অসাধারণ সেঞ্চুরিতে বড় সংগ্রহ গড়েছিল...",
     "body": "ব্যাট হাতে দুর্দান্ত পারফরম্যান্স দেখিয়েও শেষ পর্যন্ত জয় পাওয়া হলো না বাংলাদেশের। তানজিদ হাসান তামিমের অসাধারণ সেঞ্চুরিতে বড় সংগ্রহ গড়েছিল...\n\nসূত্র: জাগো নিউজ ২৪। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
-    "image": "",
+    "image": "images/category-sports.svg",
     "date": "2026-12-11T01:39+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/sports/cricket/1189091",
@@ -110,7 +110,7 @@
     "category": "জাতীয়",
     "summary": "চট্টগ্রামের কর্ণফুলীতে সন্দেহজনক এক তরুণকে চেকপোস্টে জিজ্ঞাসাবাদের জের ধরে পুলিশের এক উপ-পরিদর্শককে (এসআই) পিটিয়ে গুরুতর আহত...",
     "body": "চট্টগ্রামের কর্ণফুলীতে সন্দেহজনক এক তরুণকে চেকপোস্টে জিজ্ঞাসাবাদের জের ধরে পুলিশের এক উপ-পরিদর্শককে (এসআই) পিটিয়ে গুরুতর আহত...\n\nসূত্র: জাগো নিউজ ২৪। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
-    "image": "",
+    "image": "images/category-national.svg",
     "date": "2026-12-11T01:23+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/national/news/1189090",
@@ -123,7 +123,7 @@
     "category": "শিক্ষা",
     "summary": "বিএনপির প্রয়াত চেয়ারপারসন ও সাবেক প্রধানমন্ত্রী বেগম খালেদা জিয়ার মৃত্যুবার্ষিকী উপলক্ষে অবসরপ্রাপ্ত শিক্ষকদের জন্য সুখবর দিয়েছে সরকার। দীর্ঘদিন ধরে বকেয়া...",
     "body": "বিএনপির প্রয়াত চেয়ারপারসন ও সাবেক প্রধানমন্ত্রী বেগম খালেদা জিয়ার মৃত্যুবার্ষিকী উপলক্ষে অবসরপ্রাপ্ত শিক্ষকদের জন্য সুখবর দিয়েছে সরকার। দীর্ঘদিন ধরে বকেয়া...\n\nসূত্র: জাগো নিউজ ২৪। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
-    "image": "",
+    "image": "images/news-placeholder.svg",
     "date": "2026-12-11T00:42+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/education/news/1189089",
@@ -152,7 +152,8 @@
     "date": "2026-12-11T00:24+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/law-courts/news/1189088",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-9788016c2e53558dc8bc",
@@ -164,7 +165,8 @@
     "date": "2026-12-11T00:22+06:00",
     "source": "প্রথম আলো",
     "url": "https://www.prothomalo.com/business/economics/o4e3hw3pz7",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/news-placeholder.svg"
   },
   {
     "id": "rss-8521957e5dbebf049d1e",
@@ -176,7 +178,8 @@
     "date": "2026-12-11T00:18+06:00",
     "source": "প্রথম আলো",
     "url": "https://www.prothomalo.com/business/industry/3uznjw15qw",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-4270023d0bd492cf5ee8",
@@ -188,7 +191,8 @@
     "date": "2026-12-11T00:10+06:00",
     "source": "প্রথম আলো",
     "url": "https://www.prothomalo.com/bangladesh/district/cyw9at1taa",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-cf01ae95daea6b83ba1e",
@@ -200,7 +204,8 @@
     "date": "2026-12-11T00:00+06:00",
     "source": "প্রথম আলো",
     "url": "https://www.prothomalo.com/video/lj5i24zbfd",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/news-placeholder.svg"
   },
   {
     "id": "rss-3e53bc54113849cb3b57",
@@ -212,7 +217,8 @@
     "date": "2026-12-10T23:47+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/sports/cricket/1189087",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-sports.svg"
   },
   {
     "id": "rss-c39dd2008cd1b103d7b4",
@@ -224,7 +230,8 @@
     "date": "2026-12-10T23:23+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/economy/news/1189086",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/news-placeholder.svg"
   },
   {
     "id": "rss-05d9bb0b02cffd9bb5aa",
@@ -236,7 +243,8 @@
     "date": "2026-12-10T22:59+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/economy/news/1189085",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/news-placeholder.svg"
   },
   {
     "id": "rss-8da66812f581d916b334",
@@ -248,7 +256,8 @@
     "date": "2026-12-10T22:42+06:00",
     "source": "জাগো নিউজ ২৪",
     "url": "https://www.jagonews24.com/sports/cricket/1189084",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-sports.svg"
   },
   {
     "id": "rss-07270263a69afa72859f",
@@ -260,7 +269,8 @@
     "date": "2026-12-10T21:16+06:00",
     "source": "প্রথম আলো",
     "url": "https://www.prothomalo.com/sports/cricket/brxlzih69m",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-sports.svg"
   },
   {
     "id": "rss-be504a72878c5ab43f6d",
@@ -272,7 +282,8 @@
     "date": "2022-07-22T18:00+06:00",
     "source": "The Daily Star",
     "url": "https://www.thedailystar.net/youth/education/campus/news/cu-admin-identifies-2-molesters-3076956",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-caa7893ee8f4a076e9c0",
@@ -284,7 +295,8 @@
     "date": "2022-07-22T18:00+06:00",
     "source": "The Daily Star",
     "url": "https://www.thedailystar.net/rohingya-influx/news/rohingya-genocide-case-proceed-3076971",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-d64340da5ade815b443b",
@@ -296,7 +308,8 @@
     "date": "2022-07-22T18:00+06:00",
     "source": "The Daily Star",
     "url": "https://www.thedailystar.net/news/bangladesh/news/need-1-week-assess-situation-3076976",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-f0f294dfd17a047b02dc",
@@ -308,7 +321,8 @@
     "date": "2022-07-22T18:00+06:00",
     "source": "The Daily Star",
     "url": "https://www.thedailystar.net/news/bangladesh/news/wasfia-first-bangladeshi-conquer-k2-3076981",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "id": "rss-94320893a9e92c612693",
@@ -320,7 +334,8 @@
     "date": "2022-07-22T03:00+06:00",
     "source": "The Daily Star",
     "url": "https://www.thedailystar.net/news/bangladesh/crime-justice/news/cu-sexual-assault-fingers-pointed-bcl-men-3076216",
-    "autoImported": true
+    "autoImported": true,
+    "image": "images/category-national.svg"
   },
   {
     "title": "যাদের ভূমিকায় কেএনএফের উত্থান",
