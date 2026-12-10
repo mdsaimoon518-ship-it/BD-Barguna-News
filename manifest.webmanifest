@@ -13,13 +13,13 @@
     {
       "src": "/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210",
       "sizes": "any",
-      "type": "image/webp",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
       "src": "/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210",
       "sizes": "any",
-      "type": "image/webp",
+      "type": "image/svg+xml",
       "purpose": "maskable"
     }
   ]
