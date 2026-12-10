@@ -34,7 +34,7 @@ async function create(d){
  const photoSrc=d.image||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
  const logoSrc=d.logo||'images/bd-barguna-logo.webp';
  const qrSrc='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(d.url||location.href);
- const [logo,photo,qr]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),img(photoSrc),img(qrSrc)]);
+ const existing=d.sourceImage&&d.sourceImage.complete&&d.sourceImage.naturalWidth>0?d.sourceImage:null;const [logo,loadedPhoto,qr]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),existing?Promise.resolve(existing):img(photoSrc),img(qrSrc)]);const photo=loadedPhoto;
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');
  // pale top and red lower field, like the supplied reference
  c.fillStyle='#f8e5e2';c.fillRect(0,0,W,470);
