@@ -16,7 +16,7 @@ const img=safeUrl(n.image||n.imageUrl||'')||new URL(categoryFallback(n.category)
 document.title=(n.title||'সংবাদের বিস্তারিত')+' | BD Barguna News';
 const rawDescription=String(n.summary||n.details||n.body||'বরগুনা ও দেশের সর্বশেষ সংবাদ BD Barguna News-এ পড়ুন.').replace(/\s+/g,' ').trim();
 const pageDescription=rawDescription.slice(0,155);
-const canonicalUrl='https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/news.html?index='+index;
+const canonicalUrl='https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/news.html?'+(n.slug?'slug='+encodeURIComponent(n.slug):'index='+items.indexOf(n));
 const publishedDate=n.date&&Number.isFinite(Date.parse(n.date))?new Date(n.date).toISOString():'';
 document.getElementById('seoDescription').content=pageDescription;
 document.getElementById('seoCanonical').href=canonicalUrl;
@@ -34,4 +34,4 @@ const comments=document.getElementById('utterances-comments');
 const commentsUrl='https://www.facebook.com/plugins/comments.php?href='+encodeURIComponent(location.href)+'&width=100%25&numposts=5&order_by=reverse_time';
 comments.innerHTML='<iframe title="পাঠকের মন্তব্য" src="'+esc(commentsUrl)+'" width="100%" height="420" style="border:0;overflow:hidden;max-width:100%" loading="lazy" scrolling="no" allow="encrypted-media"></iframe><p class="comments-note">মন্তব্য দেখতে বা লিখতে Facebook-এ সাইন ইন করুন। <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook খুলুন</a></p>';
 }).catch(()=>{document.getElementById('article').innerHTML='<div class="empty">সংবাদটি পাওয়া যায়নি। <a class="back" href="./">প্রচ্ছদে ফিরে যান</a></div>'});
-</script></body></html>
+</script><script src="photo-card.js?v=8"></script><script src="article-tools.js?v=2"></script></body></html>
