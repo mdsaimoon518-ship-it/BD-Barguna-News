@@ -137,7 +137,7 @@ def read_feed(name: str, url: str) -> list[dict]:
             "title": title,
             "category": category_for(title, raw_category),
             "summary": summary,
-            "body": body + f"\\n\\nসূত্র: {name}। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
+            "body": body + f"\n\nসূত্র: {name}। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
             "image": image_url,
             "date": parse_date(published),
             "source": name,
