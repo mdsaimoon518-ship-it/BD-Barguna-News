@@ -56,7 +56,7 @@ function start(){
  .photo{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:105mm!important;object-fit:contain!important;border-radius:0!important;margin:3mm auto 4mm!important;break-inside:avoid!important}
  .body{font-size:10pt!important;line-height:1.65!important;color:#111!important;text-align:justify!important;column-count:3!important;column-gap:6mm!important;column-rule:1px solid #bbb!important;white-space:normal!important;overflow-wrap:break-word!important}
  .body p{margin:0 0 3mm!important;break-inside:avoid-column!important;text-indent:1.5em!important}
- .article:after{content:"BD Barguna News • সত্যের সন্ধানে, মানুষের পাশে";display:block!important;text-align:center!important;font-size:8pt!important;border-top:1px solid #777!important;margin-top:5mm!important;padding-top:2mm!important;color:#333!important}
+ .article:after{content:"Barguna Voice • সত্যের সন্ধানে, মানুষের পাশে";display:block!important;text-align:center!important;font-size:8pt!important;border-top:1px solid #777!important;margin-top:5mm!important;padding-top:2mm!important;color:#333!important}
 }
 `;
 
@@ -68,8 +68,8 @@ function start(){
  const right=document.createElement('span');right.textContent=dateText;
  line.append(left,mid,right);
  const brand=document.createElement('div');brand.className='brand';
- const logoPrint=document.createElement('img');logoPrint.src=logoUrl;logoPrint.alt='BD Barguna News';
- const name=document.createElement('span');name.textContent='BD BARGUNA NEWS';brand.append(logoPrint,name);
+ const logoPrint=document.createElement('img');logoPrint.src=logoUrl;logoPrint.alt='Barguna Voice';
+ const name=document.createElement('span');name.textContent='BARGUNA VOICE';brand.append(logoPrint,name);
  const tag=document.createElement('div');tag.className='tag';tag.textContent='সত্যের সন্ধানে, মানুষের পাশে।';
  mast.append(line,brand,tag);root.insertBefore(mast,root.firstChild);
  const old=root.querySelector('.buttons');if(old)old.remove();
