@@ -35,11 +35,17 @@ jobs:
       - name: Import latest RSS headlines
         run: python scripts/auto_news.py
 
+      - name: Share newly imported news to Facebook Page
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+        run: python scripts/facebook_auto_share.py
+
       - name: Save updated news index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json
+          git add news.json facebook_pending.json
           if ! git diff --cached --quiet; then
             git commit -m "Automatically update latest news"
             git push
