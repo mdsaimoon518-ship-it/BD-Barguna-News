@@ -2,6 +2,9 @@
 'use strict';
 function start(){
  const root=document.querySelector('main')||document.querySelector('.paper')||document.body;
+ // The article page fills #article asynchronously from news.json. Do not build
+ // the card until its real headline and image have been inserted.
+ if(document.getElementById('article')&&!document.querySelector('#article .title'))return;
  if(root.dataset.bdToolsReady==='1')return;root.dataset.bdToolsReady='1';
  const title=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||document.title;
  const category=(root.querySelector('.category,.cat')?.textContent||'সংবাদ').trim();
@@ -82,5 +85,18 @@ function start(){
  btn('WhatsApp শেয়ার','#128c4a',()=>window.open('https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href),'_blank','noopener'));
  root.appendChild(bar);
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+function boot(){
+ start();
+ const article=document.getElementById('article');
+ if(article){
+  const observer=new MutationObserver(()=>{
+   if(article.querySelector('.title')){
+    observer.disconnect();
+    start();
+   }
+  });
+  observer.observe(article,{childList:true,subtree:true});
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
