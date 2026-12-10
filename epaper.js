@@ -8,9 +8,17 @@ const short=(n,len)=>{const t=textOf(n).replace(/\s+/g,' ');return t.length>len?
 function imageTag(n,cls){const s=srcOf(n);return s?'<img class="'+cls+'" src="'+esc(s)+'" alt="'+esc(n.title||'সংবাদ ছবি')+'">':''}
 function sideStory(n){return '<article class="side-story">'+imageTag(n,'side-img')+'<div class="cat">'+esc(n.category||'সংবাদ')+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(short(n,260))+'</p><small>'+esc(n.date||today())+'</small></article>'}
 function lowerStory(n){return '<article class="lower-story">'+imageTag(n,'lower-img')+'<div class="cat">'+esc(n.category||'সংবাদ')+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(short(n,390))+'</p><small>'+esc(n.date||today())+'</small></article>'}
-function openPaper(){
- const all=Array.isArray(window.allNews)?window.allNews.filter(n=>n&&n.title):[];
- if(!all.length){alert('সংবাদ লোড হচ্ছে। কয়েক সেকেন্ড পর আবার চেষ্টা করুন।');return;}
+async function openPaper(){
+ let all=Array.isArray(window.allNews)?window.allNews.filter(n=>n&&n.title):[];
+ if(!all.length){
+  try{
+   const response=await fetch(new URL('news.json?print='+Date.now(),location.href),{cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json();
+   if(Array.isArray(data))all=data.filter(n=>n&&n.title);
+  }catch(error){console.error('Print news load failed:',error);}
+ }
+ if(!all.length){alert('সংবাদ পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');return;}
  const w=window.open('','_blank');if(!w){alert('প্রিন্ট পেজ খুলতে পপ-আপ অনুমতি দিন।');return;}
  const lead=all[0],left=all.slice(1,4),right=all.slice(4,7),lower=all.slice(7,16);
  const logo=new URL('images/bd-barguna-logo.webp',location.href).href;
