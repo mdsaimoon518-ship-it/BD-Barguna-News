@@ -11,13 +11,23 @@ function start(){
  // Keep the browser print header/footer branded with the current newspaper name on legacy articles too.
  const setPrintTitle=()=>{const heading=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||'সংবাদ';document.title=heading+' | Barguna Voice';};
  setPrintTitle();
- window.addEventListener('beforeprint',setPrintTitle);
+ window.addEventListener('beforeprint',()=>{
+  setPrintTitle();
+  document.querySelectorAll('.bd-auto-print-masthead .brand,.print-brand,.print-edition,.masthead .brand,.brand').forEach(el=>{
+   el.textContent=el.textContent.replace(/BD\\s*BARGUNA\\s*NEWS/gi,'BARGUNA VOICE');
+  });
+  document.querySelectorAll('img').forEach(img=>{
+   if(/bd-barguna-logo|barguna-voice-logo[0-9]*\\.svg/i.test(img.getAttribute('src')||'')){
+    img.src=logoUrl;img.alt='Barguna Voice';
+   }
+  });
+ },true);
  const dateNode=root.querySelector('.date:not(#articleViewCount),.meta:not(#articleViewCount)');
  const dateText=(dateNode?.textContent||'').replace(/^📅\s*প্রকাশিত:\s*/,'').trim()||new Date().toLocaleDateString('bn-BD');
  const article=root.querySelector('.body,.content')||root.querySelector('.article')||root.querySelector('article');
  const photo=root.querySelector('.photo-card img,.article-image,.photo,figure img,.featured-image');
  const imgUrl=photo?.currentSrc||photo?.src||'';
- const logoUrl=new URL('/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210',location.origin).href;
+ const logoUrl=new URL('/BD-Barguna-News/images/barguna-voice-logo8.svg?v=20261210-print2',location.origin).href;
  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1200;
  const ctx=canvas.getContext('2d');
  if(!ctx)return;
