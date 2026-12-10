@@ -8,6 +8,10 @@ function start(){
  if(root.dataset.bdToolsReady==='1')return;root.dataset.bdToolsReady='1';
  const title=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||document.title;
  const category=(root.querySelector('.category,.cat')?.textContent||'সংবাদ').trim();
+ // Keep the browser print header/footer branded with the current newspaper name on legacy articles too.
+ const setPrintTitle=()=>{const heading=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||'সংবাদ';document.title=heading+' | Barguna Voice';};
+ setPrintTitle();
+ window.addEventListener('beforeprint',setPrintTitle);
  const dateNode=root.querySelector('.date:not(#articleViewCount),.meta:not(#articleViewCount)');
  const dateText=(dateNode?.textContent||'').replace(/^📅\s*প্রকাশিত:\s*/,'').trim()||new Date().toLocaleDateString('bn-BD');
  const article=root.querySelector('.body,.content')||root.querySelector('.article')||root.querySelector('article');
