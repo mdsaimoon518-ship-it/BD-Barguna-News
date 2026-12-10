@@ -18,7 +18,7 @@ window.articleHTML = function articleHTML(n){
  date.toLocaleString("bn-BD",{dateStyle:"long",timeStyle:"short"});
  const canonical="https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/articles/"+encodeURIComponent(n.slug)+".html";
  const description=String(n.body||n.title).replace(/\s+/g," ").trim().slice(0,160);
- const imageUrl=imageUrls[0]||"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261118";
+ const imageUrl=imageUrls[0]||"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210";
  const publishedDate=Number.isNaN(date.getTime())?new Date().toISOString():date.toISOString();
  const modifiedDate=n.modifiedAt||publishedDate;
  const articleSchema=JSON.stringify({
@@ -32,7 +32,7 @@ window.articleHTML = function articleHTML(n){
   "dateModified":modifiedDate,
   "inLanguage":"bn-BD",
   "articleSection":n.category||"সংবাদ",
-  "publisher":{"@type":"NewsMediaOrganization","name":"Barguna Voice","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","logo":{"@type":"ImageObject","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261118"}}
+  "publisher":{"@type":"NewsMediaOrganization","name":"Barguna Voice","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","logo":{"@type":"ImageObject","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261210"}}
  }).replace(/</g,"\\u003c");
 
  return `<!DOCTYPE html>
@@ -41,7 +41,7 @@ window.articleHTML = function articleHTML(n){
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(n.body.slice(0,150))}">
-<script src="../photo-card.js?v=17"><\/script>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1816426000436287" crossorigin="anonymous"><\/script>
+<script src="../photo-card.js?v=18"><\/script>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1816426000436287" crossorigin="anonymous"><\/script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"><\/script>
@@ -210,9 +210,9 @@ document.addEventListener('DOMContentLoaded',function(){
 </head>
 <body>
 <main class="paper">
-<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo6.svg?v=20261118" alt="Barguna Voice">BARGUNA VOICE</div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>BARGUNA VOICE</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
+<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo6.svg?v=20261210" alt="Barguna Voice">BARGUNA VOICE</div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>BARGUNA VOICE</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
 <header class="masthead">
-<img class="channel-logo" src="../images/barguna-voice-logo6.svg?v=20261118" alt="Barguna Voice লোগো">
+<img class="channel-logo" src="../images/barguna-voice-logo6.svg?v=20261210" alt="Barguna Voice লোগো">
 <div>
 <p class="brand">Barguna Voice</p>
 <p class="tagline">সত্যের সন্ধানে, মানুষের পাশে।</p>
@@ -311,7 +311,7 @@ window.copyArticleLink=async function(){
  }catch(e){window.prompt('এই লিংকটি কপি করুন:',link);}
 };
 window.buildNewsPhotoCard=async function(){
- const scriptSrc=new URL('../photo-card.js?v=17',location.href).href;
+ const scriptSrc=new URL('../photo-card.js?v=18',location.href).href;
  if(!window.BDPhotoCard||typeof window.BDPhotoCard.create!=='function'){
   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=scriptSrc;script.onload=()=>window.BDPhotoCard&&typeof window.BDPhotoCard.create==='function'?resolve():reject(new Error('ফটোকার্ড স্ক্রিপ্ট চালু হয়নি।'));script.onerror=()=>reject(new Error('ফটোকার্ড ডিজাইন লোড হয়নি।'));document.head.appendChild(script);});
  }
@@ -322,7 +322,7 @@ window.buildNewsPhotoCard=async function(){
  if(!photos.length)throw new Error('এই নিউজের মূল ছবি লোড হয়নি। ছবির লিংক পরীক্ষা করুন।');
  const rawDate=document.querySelector('meta[property="article:published_time"]')?.content||document.querySelector('.date:not(#articleViewCount)')?.getAttribute('datetime')||document.querySelector('.date:not(#articleViewCount)')?.textContent||new Date().toISOString();
  const parsed=new Date(rawDate),dateText=Number.isNaN(parsed.getTime())?rawDate:new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(parsed);
- return window.BDPhotoCard.create({title:document.querySelector('h1')?.textContent||document.title,category:document.querySelector('.category')?.textContent||'সর্বশেষ সংবাদ',date:dateText,images:photos,logo:new URL('../images/barguna-voice-logo6.svg?v=20261118',location.href).href});
+ return window.BDPhotoCard.create({title:document.querySelector('h1')?.textContent||document.title,category:document.querySelector('.category')?.textContent||'সর্বশেষ সংবাদ',date:dateText,images:photos,logo:new URL('../images/barguna-voice-logo6.svg?v=20261210',location.href).href});
 };
 window.downloadNewsPhotoCard=async function(){try{const c=await window.buildNewsPhotoCard();const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='BD-Barguna-News-PhotoCard.png';a.click();}catch(e){alert(e.message||'ফটোকার্ড ডাউনলোড করা যায়নি।');}};
 
