@@ -184,7 +184,7 @@ def main() -> int:
     pending_ids = {str(item.get("id", "")) for item in pending if isinstance(item, dict)}
     pending.extend(item for item in imported if item["id"] not in pending_ids)
     FACEBOOK_PENDING_FILE.write_text(
-        json.dumps(pending, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(pending, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     NEWS_FILE.write_text(
