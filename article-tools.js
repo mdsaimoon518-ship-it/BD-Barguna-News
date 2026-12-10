@@ -56,7 +56,7 @@ function start(){
  body{font-size:10pt!important;line-height:1.55!important}
  .bd-auto-print-masthead{display:block!important;text-align:center!important;margin:0 0 5mm!important;padding:0 0 3mm!important;border-bottom:4px double #111!important;color:#111!important;break-inside:avoid!important}
  .bd-auto-print-masthead .line{display:flex;justify-content:space-between;align-items:center;font-size:8pt;border-bottom:1px solid #333;padding-bottom:2mm}
- .bd-auto-print-masthead .brand{display:flex;align-items:center;justify-content:center;gap:4mm;font-size:27pt;font-weight:900;letter-spacing:.2px;margin:2mm 0;line-height:1.15}
+ .bd-auto-print-masthead .brand{display:flex;align-items:center;justify-content:center;gap:3mm;font-family:Georgia,"Noto Serif Bengali",serif;font-size:30pt;font-weight:900;letter-spacing:1.6px;margin:2mm 0;line-height:1.12;color:#142d4e;text-shadow:0 .35mm 0 #d8dce3}.bd-auto-print-masthead .brand-main{color:#142d4e}.bd-auto-print-masthead .brand-accent{color:#b5122b;border-left:1px solid #b5122b;padding-left:3mm}.bd-auto-print-masthead .tag{font-size:9pt;font-weight:700;letter-spacing:1.2px;color:#8f172b}
  .bd-auto-print-masthead img{width:17mm;height:17mm;object-fit:contain}
  .bd-auto-print-masthead .tag{font-size:9pt;font-weight:700;letter-spacing:1px}
  .bd-auto-actions,.bd-auto-card,.comments,.back,.top,.article-nav,.article-head,.share-row,.article-tags{display:none!important}
@@ -83,7 +83,7 @@ function start(){
  line.append(left,mid,right);
  const brand=document.createElement('div');brand.className='brand';
  const logoPrint=document.createElement('img');logoPrint.src=logoUrl;logoPrint.alt='Barguna Voice';
- const name=document.createElement('span');name.textContent='BARGUNA VOICE';brand.append(logoPrint,name);
+ const name=document.createElement('span');name.innerHTML='<span class="brand-main">BARGUNA</span><span class="brand-accent">VOICE</span>';brand.append(logoPrint,name);
  const tag=document.createElement('div');tag.className='tag';tag.textContent='সত্যের সন্ধানে, মানুষের পাশে।';
  mast.append(line,brand,tag);root.insertBefore(mast,root.firstChild);
  const old=root.querySelector('.buttons');if(old)old.remove();
