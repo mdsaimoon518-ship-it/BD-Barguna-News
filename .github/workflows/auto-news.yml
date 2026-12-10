@@ -10,24 +10,17 @@ on:
     paths:
       - "scripts/auto_news.py"
       - ".github/workflows/auto-news.yml"
-      - "index.html"
-      - "news.html"
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: barguna-voice-pages
+  group: barguna-voice-news
   cancel-in-progress: false
 
 jobs:
-  update-and-deploy:
+  update-news:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out website
         uses: actions/checkout@v4
@@ -51,22 +44,5 @@ jobs:
             git commit -m "Automatically update latest news"
             git push
           else
-            echo "No news changes to save."
+            echo "No new headlines found."
           fi
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Prepare website files
-        run: |
-          mkdir _site
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='scripts/' --exclude='_site/' ./ _site/
-
-      - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - name: Publish website
-        id: deployment
-        uses: actions/deploy-pages@v4
