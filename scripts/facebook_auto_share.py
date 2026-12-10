@@ -69,10 +69,10 @@ def main() -> int:
             print(f"Facebook publish failed for '{title}': {exc}", file=sys.stderr)
             remaining.append(item)
             remaining.extend(pending[index + 1:])
-            PENDING_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            PENDING_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             return 1
 
-    PENDING_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    PENDING_FILE.write_text(json.dumps(remaining, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Facebook posts published: {posted}; waiting in queue: {len(remaining)}.")
     return 0
 
