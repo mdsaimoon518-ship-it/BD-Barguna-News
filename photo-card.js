@@ -4,9 +4,20 @@ const W=1200,H=1200,F='"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif';
 function img(src){
  return new Promise(resolve=>{
   if(!src)return resolve(null);
-  let target;try{target=new URL(src,document.baseURI);}catch(e){return resolve(null);}
+  const raw=String(src).trim();let target;
+  try{
+   // GitHub Pages project sites need the repository base path for relative assets.
+   const clean=raw.replace(/^\\.\\//,'');
+   target=new URL(clean,document.baseURI);
+   if(!/^https?:|^data:|^blob:/i.test(raw)&&!raw.startsWith('/BD-Barguna-News/')){
+    target=new URL('/BD-Barguna-News/'+clean.replace(/^\\//,''),location.origin);
+   }
+  }catch(e){return resolve(null);}
   const attempts=[{url:target.href,cors:target.origin!==location.origin}];
-  if(target.origin!==location.origin){
+  const path=raw.replace(/^\\.\\//,'').replace(/^\\//,'');
+  if(!/^https?:|^data:|^blob:/i.test(raw)){
+   attempts.push({url:'https://raw.githubusercontent.com/mdsaimoon518-ship-it/BD-Barguna-News/main/'+path,cors:true});
+  }else if(target.origin!==location.origin){
    const remote=target.host+target.pathname+target.search;
    attempts.push({url:'https://images.weserv.nl/?url='+encodeURIComponent(remote),cors:true});
    attempts.push({url:'https://wsrv.nl/?url='+encodeURIComponent(remote),cors:true});
