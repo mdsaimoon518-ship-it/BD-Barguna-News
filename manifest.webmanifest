@@ -12,16 +12,14 @@
   "icons": [
     {
       "src": "/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261210",
-      "type": "image/webp",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "any"
     },
     {
       "src": "/BD-Barguna-News/images/bd-barguna-logo.webp?v=20261210",
-      "type": "image/webp",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "maskable"
     }
   ]
