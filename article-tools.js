@@ -24,7 +24,7 @@ function start(){
   ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
  }
  const ready=(async()=>{
-  if(!window.BDPhotoCard){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/BD-Barguna-News/photo-card.js?v=14';script.onload=resolve;script.onerror=()=>reject(new Error('ফটোকার্ড ডিজাইন লোড হয়নি'));document.head.appendChild(script);});}
+  if(!window.BDPhotoCard){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/BD-Barguna-News/photo-card.js?v=15';script.onload=resolve;script.onerror=()=>reject(new Error('ফটোকার্ড ডিজাইন লোড হয়নি'));document.head.appendChild(script);});}
   const photos=Array.from(document.querySelectorAll('#article .photo,.photo-gallery figure.photo-card img,.article-image,figure img,.featured-image')).filter((el,i,all)=>!el.closest('.photo-card-preview')&&all.findIndex(x=>(x.currentSrc||x.src)===(el.currentSrc||el.src))===i).slice(0,3).map(el=>({url:el.currentSrc||el.src,caption:(el.closest('figure')?.querySelector('figcaption,.caption')?.textContent||'').trim()}));
   if(!photos.length&&imgUrl)photos.push({url:imgUrl});
   const rendered=await window.BDPhotoCard.create({title,category,date:dateText,images:photos,logo:logoUrl});
