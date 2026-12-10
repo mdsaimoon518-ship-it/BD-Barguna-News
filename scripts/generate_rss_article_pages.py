@@ -52,7 +52,7 @@ def make_page(item: dict) -> str:
         "author": {"@type": "Organization", "name": "Barguna Voice"},
         "publisher": {"@type": "NewsMediaOrganization", "name": "Barguna Voice", "url": BASE},
     }, ensure_ascii=False).replace("<", "\\u003c")
-    return f\'''<!doctype html>
+    return f'''<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -85,7 +85,7 @@ main{{max-width:850px;margin:22px auto;padding:24px;background:#fff;border:1px s
 <div class="meta">প্রকাশ: {esc(date)} · Barguna Voice</div>{image_html}
 <div class="story">{esc(description)}</div>{source_html}
 <a class="share" href="https://www.facebook.com/sharer/sharer.php?u={quote(canonical, safe='')}" target="_blank" rel="noopener noreferrer">Facebook-এ শেয়ার করুন</a>
-</main></body></html>\'''
+</main></body></html>'''
 
 
 def main() -> None:
