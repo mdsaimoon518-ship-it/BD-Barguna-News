@@ -157,6 +157,7 @@ def read_feed(name: str, url: str) -> list[dict]:
             "source": name,
             "url": link,
             "autoImported": True,
+            "breaking": True,
         })
     return output
 
