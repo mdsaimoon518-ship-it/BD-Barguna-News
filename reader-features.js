@@ -78,7 +78,7 @@ function initNotifications(){
   try{const r=await fetch(base+'news.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data)||!data.length)return;
    const first=data[0],id=String(first.id||first.url||first.title||'');if(!id)return;
    if(!latest){latest=id;return;}
-   if(id!==latest){latest=id;new Notification('BD Barguna News',{body:String(first.title||'নতুন সংবাদ প্রকাশিত হয়েছে').slice(0,120),icon:base+'images/bd-barguna-logo.webp'});}
+   if(id!==latest){latest=id;new Notification('BD Barguna News',{body:String(first.title||'নতুন সংবাদ প্রকাশিত হয়েছে').slice(0,120),icon:base+'images/barguna-voice-logo6.svg'});}
   }catch(e){}
  }
  check();setInterval(check,300000);
