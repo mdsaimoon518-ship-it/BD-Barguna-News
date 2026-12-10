@@ -97,10 +97,10 @@ def clean_title(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", html.unescape(value or ""))
     return re.sub(r"\s+", " ", value).strip()[:240]
 
-def clean_feed_text(value: str, limit: int = 3000) -> str:
+def clean_feed_text(value: str, limit: int = 6000) -> str:
     value = html.unescape(value or "")
     value = re.sub("<[^>]+>", " ", value)
-    value = re.sub(r"\\s+", " ", value).strip()
+    value = re.sub(r"\s+", " ", value).strip()
     return value[:limit]
 
 def image_from_entry(entry: ET.Element) -> str:
