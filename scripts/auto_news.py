@@ -83,6 +83,24 @@ def clean_title(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", html.unescape(value or ""))
     return re.sub(r"\s+", " ", value).strip()[:240]
 
+def clean_feed_text(value: str, limit: int = 3000) -> str:
+    value = html.unescape(value or "")
+    value = re.sub("<[^>]+>", " ", value)
+    value = re.sub(r"\\s+", " ", value).strip()
+    return value[:limit]
+
+def image_from_entry(entry: ET.Element) -> str:
+    for node in entry.iter():
+        tag = local_name(node.tag)
+        candidate = ""
+        if tag == "enclosure" and node.attrib.get("type", "").startswith("image/"):
+            candidate = node.attrib.get("url", "")
+        elif tag in ("content", "thumbnail") and node.attrib.get("url"):
+            candidate = node.attrib.get("url", "")
+        if candidate.startswith(("https://", "http://")):
+            return candidate
+    return ""
+
 def read_feed(name: str, url: str) -> list[dict]:
     request = urllib.request.Request(
         url,
@@ -108,14 +126,19 @@ def read_feed(name: str, url: str) -> list[dict]:
             continue
         raw_category = child_text(entry, "category")
         published = child_text(entry, "pubDate", "published", "updated", "date")
+        description = clean_feed_text(child_text(entry, "description", "summary", "encoded"))
+        image_url = image_from_entry(entry)
         item_id = hashlib.sha256(link.encode("utf-8")).hexdigest()[:20]
+        summary = description[:420] if description else f"{name}-এ প্রকাশিত সংবাদ।"
+        body = description if description else "এই সংবাদটির বিস্তারিত মূল সংবাদমাধ্যমে পড়ুন।"
         output.append({
             "id": "rss-" + item_id,
             "slug": "rss-" + item_id,
             "title": title,
             "category": category_for(title, raw_category),
-            "summary": f"এই শিরোনামটি {name}-এ প্রকাশিত হয়েছে। সম্পূর্ণ প্রতিবেদন মূল সংবাদমাধ্যমে পড়ুন।",
-            "body": f"এই সংবাদটি {name}-এর RSS ফিড থেকে স্বয়ংক্রিয়ভাবে যুক্ত হয়েছে। Barguna Voice এখানে শুধু শিরোনাম, প্রকাশ-তথ্য ও মূল সংবাদমাধ্যমের লিংক দেখাচ্ছে; মূল প্রতিবেদনটি পড়তে নিচের লিংকে যান।",
+            "summary": summary,
+            "body": body + f"\\n\\nসূত্র: {name}। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
+            "image": image_url,
             "date": parse_date(published),
             "source": name,
             "url": link,
