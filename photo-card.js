@@ -44,7 +44,7 @@ async function create(d){
  const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
  const source=d.sourceImage;
  const photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
- const logoSrc=d.logo||'images/bd-barguna-logo.webp';
+ const logoSrc=d.logo||'images/barguna-voice-logo6.svg';
  const qrSrc='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(d.url||location.href);
  // Always reload the article photo with CORS enabled. Reusing a previously displayed
  // cross-origin <img> can taint the canvas and prevent PNG download on many stories.
