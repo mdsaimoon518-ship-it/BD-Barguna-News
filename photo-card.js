@@ -24,7 +24,7 @@ function img(src){
  });
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
-function cover(c,i,x,y,w,h){const s=Math.max(w/i.width,h/i.height),dw=i.width*s,dh=i.height*s;c.save();c.beginPath();roundRect(c,x,y,w,h,34);c.clip();c.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore();}
+function cover(c,i,x,y,w,h){c.save();c.beginPath();roundRect(c,x,y,w,h,26);c.clip();c.fillStyle='#f1f1f1';c.fillRect(x,y,w,h);const s=Math.min(w/i.naturalWidth,h/i.naturalHeight),dw=i.naturalWidth*s,dh=i.naturalHeight*s;c.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore();}
 function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').trim().split(/\s+/)){const next=line?line+' '+word:word;if(c.measureText(next).width<=max){line=next;continue;}if(line)out.push(line);line='';for(const ch of Array.from(word)){if(c.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}}if(line)out.push(line);return out;}
 function corner(c,left){c.fillStyle='#b90d0d';c.beginPath();if(left){c.moveTo(0,0);c.lineTo(105,0);c.lineTo(0,105);}else{c.moveTo(W,0);c.lineTo(W-105,0);c.lineTo(W,105);}c.closePath();c.fill();}
 async function create(d){
