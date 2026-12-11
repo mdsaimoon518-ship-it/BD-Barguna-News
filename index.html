@@ -938,4 +938,41 @@ body.brn-large-text main .card-body h3,body.brn-large-text main .hero h1,body.br
 </script>
 <style id="brn-news-tools-style">.brn-news-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.brn-news-tools button{border:0;border-radius:7px;padding:8px 11px;background:#18212b;color:#fff;font:700 12px Arial,"Noto Sans Bengali",sans-serif;cursor:pointer}.brn-news-tools .download-card-btn{background:#a90e27}.brn-news-tools button:hover{filter:brightness(1.12)}@media(max-width:520px){.brn-news-tools button{font-size:11px;padding:8px 9px}}@media print{.brn-news-tools{display:none!important}}</style><script src="brn-news-tools.js?v=3" defer></script>
 <script src="epaper.js?v=2" defer></script>
+
+<!-- Barguna Voice automatic news refresh -->
+<script>
+(function(){
+ 'use strict';
+ let lastKey='';
+ function keyOf(items){
+  const first=Array.isArray(items)?items.find(x=>x&&x.title):null;
+  return first?String(first.id||first.slug||first.url||first.title):'';
+ }
+ async function refreshNews(){
+  try{
+   const response=await fetch('news.json?liveRefresh='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache'}});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const items=await response.json();
+   if(!Array.isArray(items))throw new Error('সংবাদের তালিকা সঠিক নয়');
+   const nextKey=keyOf(items);
+   if(!nextKey||nextKey===lastKey)return;
+   lastKey=nextKey;
+   if(typeof allNews!=='undefined')allNews=items;
+   if(typeof showBreaking==='function')showBreaking(items);
+   if(typeof updateFeaturedNews==='function')updateFeaturedNews(items);
+   if(typeof showSpecialNews==='function')showSpecialNews(items);
+   if(typeof showNews==='function')showNews(items,typeof activeCategory!=='undefined'?activeCategory:'all');
+   if(typeof showPopular==='function')showPopular(items);
+  }catch(error){console.warn('Barguna Voice auto refresh:',error);}
+ }
+ function start(){
+  if(typeof allNews!=='undefined')lastKey=keyOf(allNews);
+  window.setInterval(refreshNews,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshNews();});
+  window.addEventListener('pageshow',refreshNews);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 </body></html>
