@@ -14,10 +14,11 @@ function start(){
  window.addEventListener('beforeprint',()=>{
   setPrintTitle();
   document.querySelectorAll('.bd-auto-print-masthead .brand,.print-brand,.print-edition,.masthead .brand,.brand').forEach(el=>{
-   el.textContent=el.textContent.replace(/BD\\s*BARGUNA\\s*NEWS/gi,'BARGUNA VOICE');
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   let node;while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/BD\s*BARGUNA\s*NEWS/gi,'BARGUNA VOICE');
   });
   document.querySelectorAll('img').forEach(img=>{
-   if(/bd-barguna-logo|barguna-voice-logo[0-9]*\\.svg/i.test(img.getAttribute('src')||'')){
+   if(/bd-barguna-logo|barguna-voice-logo[0-9]*\.svg/i.test(img.getAttribute('src')||'')){
     img.src=logoUrl;img.alt='Barguna Voice';
    }
   });
@@ -93,7 +94,7 @@ function start(){
  async function copyText(){const value=[title,category,dateText,(article?.textContent||'').trim(),'সংবাদের লিংক: '+location.href].filter(Boolean).join('\n\n');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.focus();field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('কপি করা যায়নি');}alert('সম্পূর্ণ নিউজ কপি হয়েছে।');}catch(e){window.prompt('নিউজটি কপি করুন:',value);}}
  btn('🖼️ ফটোকার্ড ডাউনলোড','#087b42',download);
  btn('📋 সম্পূর্ণ নিউজ কপি','#334155',copyText);
- btn('🖨️ ফটোকার্ড প্রিন্ট','#475569',async()=>{await ready;const w=window.open('','_blank');if(!w)return;w.document.write('<img style="width:100%;max-width:900px" src="'+canvas.toDataURL('image/png')+'" onload="window.print()">');w.document.close();});
+ btn('🖨️ ফটোকার্ড প্রিন্ট','#475569',async()=>{const w=window.open('','_blank');if(!w){alert('প্রিন্ট করার জন্য পপ-আপ অনুমতি দিন।');return;}try{await ready;w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barguna Voice ফটোকার্ড</title></head><body style="margin:0;text-align:center"><img style="width:100%;max-width:900px;height:auto" src="'+canvas.toDataURL('image/png')+'" onload="window.print()"></body></html>');w.document.close();}catch(e){w.close();alert('ফটোকার্ড প্রিন্ট করা যায়নি: '+e.message);}});
  btn('🖨️ সংবাদ প্রিন্ট','#475569',()=>window.print());
  btn('🔗 কপি লিংক','#334155',async()=>{try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(location.href);else throw Error();alert('নিউজের লিংক কপি হয়েছে');}catch(e){window.prompt('নিউজের লিংক কপি করুন:',location.href);}});
  btn('Facebook শেয়ার','#1877f2',()=>window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank','noopener'));
