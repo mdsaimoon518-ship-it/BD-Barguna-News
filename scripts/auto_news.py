@@ -151,9 +151,11 @@ def read_feed(name: str, url: str) -> list[dict]:
         published = child_text(entry, "pubDate", "published", "updated", "date")
         description = clean_feed_text(child_text(entry, "description", "summary", "encoded"))
         image_url = image_from_entry(entry)
+        category = category_for(title, raw_category)
         if not image_url:
-            print(f"Skipped (no original image in feed): {title}")
-            continue
+            # Do not discard a valid headline just because the publisher omits an image.
+            image_url = fallback_image(category)
+            print(f"Using category placeholder image: {title}")
         item_id = hashlib.sha256(link.encode("utf-8")).hexdigest()[:20]
         summary = description[:420] if description else f"{name}-এ প্রকাশিত সংবাদ।"
         body = description if description else "এই সংবাদটির বিস্তারিত মূল সংবাদমাধ্যমে পড়ুন।"
@@ -161,7 +163,7 @@ def read_feed(name: str, url: str) -> list[dict]:
             "id": "rss-" + item_id,
             "slug": "rss-" + item_id,
             "title": title,
-            "category": category_for(title, raw_category),
+            "category": category,
             "summary": summary,
             "body": body + f"\n\nসূত্র: {name}। সম্পূর্ণ প্রতিবেদন ও হালনাগাদ তথ্যের জন্য মূল সংবাদমাধ্যমের লিংকে যান।",
             "image": image_url,
