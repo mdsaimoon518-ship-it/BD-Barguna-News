@@ -110,6 +110,20 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 <p class="note">এই বাটনে চাপ দিলে প্রকাশিত সব নিউজের আর্টিকেল পেজ নতুন টেমপ্লেটে আপডেট হবে; নিউজের লেখা বা ছবি মুছবে না।</p>
 <div id="newsList"></div>
 
+
+<hr>
+<h3>📰 দৈনিক ই-পেপার প্রকাশ</h3>
+<p class="note">পত্রিকার PDF নির্বাচন করে প্রকাশ করুন। PDF সর্বোচ্চ 20 MB হতে পারবে।</p>
+<form id="epaperForm">
+<label>পত্রিকার শিরোনাম</label><input id="epaperTitle" required placeholder="যেমন: Barguna Voice — আজকের ই-পেপার">
+<label>প্রকাশের তারিখ</label><input id="epaperDate" type="date" required>
+<label>পত্রিকার PDF ফাইল</label><input id="epaperFile" type="file" accept="application/pdf,.pdf" required>
+<button id="epaperPublish" type="submit">ই-পেপার প্রকাশ করুন</button>
+</form>
+<p id="epaperStatus" class="status" role="status"></p>
+<button id="loadEpapers" class="blue" type="button">প্রকাশিত ই-পেপার দেখুন</button>
+<div id="epaperList"></div>
+
 <hr>
 <h3>🎥 ভিডিও নিউজ প্রকাশ</h3>
 <form id="videoForm">
@@ -491,6 +505,65 @@ $("refreshAllArticles").addEventListener("click",async function(){
   show("status","সমস্যা: "+err.message,true);
   btn.textContent="আবার চেষ্টা করুন";
  }finally{btn.disabled=false;}
+});
+
+
+/* DAILY E-PAPER */
+async function loadEpapers(){
+ $("epaperList").textContent="ই-পেপার লোড হচ্ছে...";
+ try{
+  const items=await readJSON("epaper.json");
+  $("epaperList").innerHTML=items.length?items.map((p,i)=>'<div class="card"><strong>'+esc(p.title)+'</strong><p>'+esc(p.dateLabel||p.date)+'</p><div class="actions"><a class="blue" style="display:block;text-align:center;padding:12px;border-radius:6px;color:white;text-decoration:none" href="../'+esc(p.file)+'" target="_blank" rel="noopener">PDF দেখুন</a><button class="red" data-epaper-delete="'+i+'">ডিলিট</button></div></div>').join(""):"এখনো কোনো ই-পেপার প্রকাশ হয়নি।";
+ }catch(e){$("epaperList").textContent=e.message}
+}
+$("loadEpapers").onclick=loadEpapers;
+$("epaperList").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-epaper-delete]");
+ if(!b)return;
+ if(!confirm("এই ই-পেপারটি ডিলিট করবেন?"))return;
+ b.disabled=true;
+ try{
+  const items=await readJSON("epaper.json");
+  const p=items[Number(b.dataset.epaperDelete)];
+  if(!p)return;
+  await removeFile(p.file);
+  items.splice(Number(b.dataset.epaperDelete),1);
+  await saveFile("epaper.json",JSON.stringify(items,null,2),"Delete e-paper");
+  show("epaperStatus","ই-পেপার ডিলিট হয়েছে।");
+  await loadEpapers();
+ }catch(err){show("epaperStatus",err.message,true);b.disabled=false}
+});
+$("epaperForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("epaperPublish");btn.disabled=true;
+ show("epaperStatus","PDF আপলোড ও প্রকাশ করা হচ্ছে...");
+ try{
+  const file=$("epaperFile").files[0];
+  if(!file||file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))throw new Error("একটি PDF ফাইল নির্বাচন করুন।");
+  if(file.size>20*1024*1024)throw new Error("PDF ফাইল 20 MB-এর বেশি হতে পারবে না।");
+  const title=$("epaperTitle").value.trim();
+  const date=$("epaperDate").value;
+  const safeDate=date.replace(/[^0-9-]/g,"");
+  const path="epapers/barguna-voice-"+safeDate+"-"+Date.now()+".pdf";
+  const base=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(String(reader.result).split(",")[1]);
+   reader.onerror=()=>reject(new Error("PDF ফাইল পড়া যায়নি।"));
+   reader.readAsDataURL(file);
+  });
+  const response=await fetch(api(path),{
+   method:"PUT",headers:{...getHeaders(),"Content-Type":"application/json"},
+   body:JSON.stringify({message:"Publish daily e-paper PDF",content:base,branch:BRANCH})
+  });
+  if(!response.ok)throw new Error(await errorText(response));
+  const items=await readJSON("epaper.json");
+  items.unshift({title,date,dateLabel:new Date(date+"T00:00:00").toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"}),file:path,publishedAt:new Date().toISOString()});
+  await saveFile("epaper.json",JSON.stringify(items,null,2),"Publish daily e-paper");
+  $("epaperForm").reset();
+  show("epaperStatus","সফল! ই-পেপার প্রকাশ হয়েছে। ওয়েবসাইটের ই-পেপার পাতায় দেখা যাবে।");
+  await loadEpapers();
+ }catch(err){show("epaperStatus","সমস্যা: "+err.message,true)}
+ finally{btn.disabled=false}
 });
 
 /* VIDEO NEWS */
