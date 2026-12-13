@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import permitted RSS metadata into the Barguna Voice news index.
+"""Import permitted RSS metadata into the অনুসন্ধান টাইমস news index.
 
 Only headlines, source names, timestamps and canonical links are published.
 Full article text and publisher images are not copied.
