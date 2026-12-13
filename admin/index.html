@@ -639,7 +639,7 @@ $("videoForm").addEventListener("submit",async e=>{
   else{alert('হোম স্ক্রিনে যোগ করতে: Chrome-এর উপরের ডান পাশে ⋮ চাপুন → “Install app” অথবা “Add to Home screen” চাপুন → Add/Install দিন।');}
  };
  window.addEventListener('appinstalled',function(){const button=document.getElementById('installNewsAdmin');if(button)button.textContent='✓ হোম স্ক্রিনে যোগ হয়েছে';});
- if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/'}).catch(function(error){console.log('Service worker registration failed',error);});});}
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/',updateViaCache:'none'}).catch(function(error){console.log('Service worker registration failed',error);});});}
 })();
 </script>
 </body>
