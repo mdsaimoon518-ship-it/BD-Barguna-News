@@ -44,7 +44,7 @@ async function create(d){
  const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
  const source=d.sourceImage;
  const photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
- const logoSrc=d.logo||'images/barguna-voice-logo6.svg';
+ const logoSrc=d.logo||'images/onushondhan-times-logo.svg';
  const qrSrc='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data='+encodeURIComponent(d.url||location.href);
  // Always reload the article photo with CORS enabled. Reusing a previously displayed
  // cross-origin <img> can taint the canvas and prevent PNG download on many stories.
@@ -55,7 +55,7 @@ async function create(d){
  c.fillStyle='#b90d0d';c.fillRect(0,470,W,730);corner(c,true);corner(c,false);
  // top brand area
  if(logo){const s=Math.min(220/logo.width,105/logo.height);c.drawImage(logo,135,48,logo.width*s,logo.height*s);}
- else{c.fillStyle='#17633d';c.font='bold 42px '+F;c.textAlign='left';c.fillText('BARGUNA VOICE',135,110);}
+ else{c.fillStyle='#17633d';c.font='bold 42px '+F;c.textAlign='left';c.fillText('অনুসন্ধান টাইমস',135,110);}
  c.fillStyle='#8d3038';c.textAlign='right';c.textBaseline='middle';c.font='bold 37px '+F;c.fillText(date,1080,92);
  // framed main photo
  c.save();c.shadowColor='rgba(0,0,0,.12)';c.shadowBlur=15;c.shadowOffsetY=5;roundRect(c,85,160,1030,560,42);c.fillStyle='#fff';c.fill();c.restore();
