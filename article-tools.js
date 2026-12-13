@@ -15,7 +15,7 @@ function start(){
   setPrintTitle();
   document.querySelectorAll('.bd-auto-print-masthead .brand,.print-brand,.print-edition,.masthead .brand,.brand').forEach(el=>{
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-   let node;while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/BD\s*BARGUNA\s*NEWS/gi,'BARGUNA VOICE');
+   let node;while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/BD\s*BARGUNA\s*NEWS/gi,'অনুসন্ধান টাইমস');
   });
   document.querySelectorAll('img').forEach(img=>{
    if(/bd-barguna-logo|barguna-voice-logo[0-9]*\.svg/i.test(img.getAttribute('src')||'')){
@@ -28,7 +28,7 @@ function start(){
  const article=root.querySelector('.body,.content')||root.querySelector('.article')||root.querySelector('article');
  const photo=root.querySelector('.photo-card img,.article-image,.photo,figure img,.featured-image');
  const imgUrl=photo?.currentSrc||photo?.src||'';
- const logoUrl=new URL('/BD-Barguna-News/images/barguna-voice-logo8.svg?v=20261210-print2',location.origin).href;
+ const logoUrl=new URL('/BD-Barguna-News/images/onushondhan-times-logo.svg?v=20261210-print2',location.origin).href;
  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1200;
  const ctx=canvas.getContext('2d');
  if(!ctx)return;
