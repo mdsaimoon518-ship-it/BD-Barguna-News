@@ -49,6 +49,7 @@
 </head>
 <body>
 <div class="toolbar"><a href="./">← প্রচ্ছদ</a><button type="button" onclick="window.print()">📰 পত্রিকার মতো প্রিন্ট</button></div>
+<section id="pdfArchive" style="max-width:1100px;margin:14px auto;padding:0 12px"></section>
 <div id="status">প্রকাশিত সব সংবাদ সংগ্রহ করা হচ্ছে…</div>
 <main class="paper">
 <header class="masthead">
@@ -61,6 +62,20 @@
 <script>
 (async function(){
  const status=document.getElementById('status'),grid=document.getElementById('newsGrid');
+ const archive=document.getElementById('pdfArchive');
+ try{
+  const pr=await fetch('./epaper.json?v='+Date.now(),{cache:'no-store'});
+  if(pr.ok){
+   const papers=await pr.json();
+   if(Array.isArray(papers)&&papers.length){
+    archive.innerHTML='<div style="background:#fff;border:1px solid #e3e7ee;border-radius:10px;padding:16px;margin-bottom:14px"><h2 style="margin:0 0 10px;color:#a90e27">📚 প্রকাশিত PDF ই-পেপার</h2>'+papers.map(p=>{
+     const safe=String(p.file||'').split('/').map(encodeURIComponent).join('/');
+     const title=String(p.title||'Barguna Voice ই-পেপার').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+     return '<div style="padding:10px 0;border-top:1px solid #eee"><strong>'+title+'</strong><div style="font-size:13px;color:#667085">'+String(p.dateLabel||p.date||'')+'</div><a href="./'+safe+'" target="_blank" rel="noopener" style="display:inline-block;margin:7px 8px 0 0;padding:8px 13px;background:#a90e27;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold">PDF পড়ুন</a><a href="./'+safe+'" download style="display:inline-block;margin-top:7px;padding:8px 13px;background:#344054;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold">ডাউনলোড</a></div>';
+    }).join('')+'</div>';
+   }
+  }
+ }catch(e){console.warn('PDF archive unavailable',e);}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const dateText=v=>{if(!v)return '';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleDateString('bn-BD');};
  const imageUrl=v=>{try{const u=new URL(String(v||''),new URL('./',location.href));return /^https?:$/.test(u.protocol)?u.href:'';}catch(e){return '';}};
