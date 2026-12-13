@@ -158,7 +158,7 @@ h1{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif!important;text-ali
 .photo-card-preview{margin:24px 0!important;border-radius:0!important}
 .footer{border-top:1px solid #ddd!important;text-align:left!important}
 @media(max-width:650px){.paper{padding:0 14px!important}.masthead .brand{font-size:19px!important}.article-nav a{padding:10px!important;font-size:12px!important}.article{font-size:17px!important;line-height:1.95!important}h1{font-size:26px!important}}
-@media print{.masthead,.article-nav,.bd-breadcrumb,.bd-story-tools,.buttons,.home{display:none!important}.paper{padding:0!important}.article{font-size:12pt!important}}
+@media print{.print-masthead{display:block!important;visibility:visible!important;margin:0 0 12px!important;padding:0 0 9px!important;border-bottom:4px double #a30d25!important;text-align:center!important}.print-masthead .print-brand{display:flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;gap:12px!important;color:#a30d25!important;font-size:30px!important;font-weight:900!important}.print-masthead .print-logo{display:block!important;visibility:visible!important;width:58px!important;height:58px!important;object-fit:contain!important}.masthead,.article-nav,.bd-breadcrumb,.bd-story-tools,.buttons,.home{display:none!important}.paper{padding:0!important}.article{font-size:12pt!important}}
 </style>
 <style id="bd-print-three-photo-layout">
 @media print{
