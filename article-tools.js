@@ -9,7 +9,7 @@ function start(){
  const title=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||document.title;
  const category=(root.querySelector('.category,.cat')?.textContent||'সংবাদ').trim();
  // Keep the browser print header/footer branded with the current newspaper name on legacy articles too.
- const setPrintTitle=()=>{const heading=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||'সংবাদ';document.title=heading+' | Barguna Voice';};
+ const setPrintTitle=()=>{const heading=(root.querySelector('h1')||document.querySelector('h1'))?.textContent?.trim()||'সংবাদ';document.title=heading+' | অনুসন্ধান টাইমস';};
  setPrintTitle();
  window.addEventListener('beforeprint',()=>{
   setPrintTitle();
@@ -19,7 +19,7 @@ function start(){
   });
   document.querySelectorAll('img').forEach(img=>{
    if(/bd-barguna-logo|barguna-voice-logo[0-9]*\.svg/i.test(img.getAttribute('src')||'')){
-    img.src=logoUrl;img.alt='Barguna Voice';
+    img.src=logoUrl;img.alt='অনুসন্ধান টাইমস';
    }
   });
  },true);
@@ -71,7 +71,7 @@ function start(){
  .photo{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:105mm!important;object-fit:contain!important;border-radius:0!important;margin:3mm auto 4mm!important;break-inside:avoid!important}
  .body{font-size:10pt!important;line-height:1.65!important;color:#111!important;text-align:justify!important;column-count:3!important;column-gap:6mm!important;column-rule:1px solid #bbb!important;white-space:normal!important;overflow-wrap:break-word!important}
  .body p{margin:0 0 3mm!important;break-inside:avoid-column!important;text-indent:1.5em!important}
- .article:after{content:"Barguna Voice • সত্যের সন্ধানে, মানুষের পাশে";display:block!important;text-align:center!important;font-size:8pt!important;border-top:1px solid #777!important;margin-top:5mm!important;padding-top:2mm!important;color:#333!important}
+ .article:after{content:"অনুসন্ধান টাইমস • সত্যের সন্ধানে, মানুষের পাশে";display:block!important;text-align:center!important;font-size:8pt!important;border-top:1px solid #777!important;margin-top:5mm!important;padding-top:2mm!important;color:#333!important}
 }
 `;
 
@@ -83,7 +83,7 @@ function start(){
  const right=document.createElement('span');right.textContent=dateText;
  line.append(left,mid,right);
  const brand=document.createElement('div');brand.className='brand';
- const logoPrint=document.createElement('img');logoPrint.src=logoUrl;logoPrint.alt='Barguna Voice';
+ const logoPrint=document.createElement('img');logoPrint.src=logoUrl;logoPrint.alt='অনুসন্ধান টাইমস';
  const name=document.createElement('span');name.innerHTML='<span class="brand-main">BARGUNA</span><span class="brand-accent">VOICE</span>';brand.append(logoPrint,name);
  const tag=document.createElement('div');tag.className='tag';tag.textContent='সত্যের সন্ধানে, মানুষের পাশে।';
  mast.append(line,brand,tag);root.insertBefore(mast,root.firstChild);
@@ -94,7 +94,7 @@ function start(){
  async function copyText(){const value=[title,category,dateText,(article?.textContent||'').trim(),'সংবাদের লিংক: '+location.href].filter(Boolean).join('\n\n');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.focus();field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw Error('কপি করা যায়নি');}alert('সম্পূর্ণ নিউজ কপি হয়েছে।');}catch(e){window.prompt('নিউজটি কপি করুন:',value);}}
  btn('🖼️ ফটোকার্ড ডাউনলোড','#087b42',download);
  btn('📋 সম্পূর্ণ নিউজ কপি','#334155',copyText);
- btn('🖨️ ফটোকার্ড প্রিন্ট','#475569',async()=>{const w=window.open('','_blank');if(!w){alert('প্রিন্ট করার জন্য পপ-আপ অনুমতি দিন।');return;}try{await ready;w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barguna Voice ফটোকার্ড</title></head><body style="margin:0;text-align:center"><img style="width:100%;max-width:900px;height:auto" src="'+canvas.toDataURL('image/png')+'" onload="window.print()"></body></html>');w.document.close();}catch(e){w.close();alert('ফটোকার্ড প্রিন্ট করা যায়নি: '+e.message);}});
+ btn('🖨️ ফটোকার্ড প্রিন্ট','#475569',async()=>{const w=window.open('','_blank');if(!w){alert('প্রিন্ট করার জন্য পপ-আপ অনুমতি দিন।');return;}try{await ready;w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>অনুসন্ধান টাইমস ফটোকার্ড</title></head><body style="margin:0;text-align:center"><img style="width:100%;max-width:900px;height:auto" src="'+canvas.toDataURL('image/png')+'" onload="window.print()"></body></html>');w.document.close();}catch(e){w.close();alert('ফটোকার্ড প্রিন্ট করা যায়নি: '+e.message);}});
  btn('🖨️ সংবাদ প্রিন্ট','#475569',()=>window.print());
  btn('🔗 কপি লিংক','#334155',async()=>{try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(location.href);else throw Error();alert('নিউজের লিংক কপি হয়েছে');}catch(e){window.prompt('নিউজের লিংক কপি করুন:',location.href);}});
  btn('Facebook শেয়ার','#1877f2',()=>window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank','noopener'));
