@@ -207,10 +207,22 @@ document.addEventListener('DOMContentLoaded',function(){
  tools.querySelector('.print-link').addEventListener('click',e=>{e.preventDefault();window.print();});
 });
 </script>
+<style id="barguna-voice-print-brand-fix">
+@media print{
+ .print-masthead{display:block!important;visibility:visible!important;margin:0 0 12px!important;padding:0 0 9px!important;border-bottom:4px double #a30d25!important;text-align:center!important}
+ .print-brand{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;color:#a30d25!important;font-size:30px!important;font-weight:900!important;line-height:1.15!important}
+ .print-logo{display:block!important;visibility:visible!important;width:58px!important;height:58px!important;object-fit:contain!important}
+ .print-brand-name{display:inline!important;color:#a30d25!important;font-size:30px!important;font-weight:900!important}
+ .print-tagline,.print-rule,.print-edition,.print-topline{display:block!important;visibility:visible!important}
+ .masthead,.article-nav,.article-subnav{display:none!important}
+ .footer{display:block!important;visibility:visible!important;color:#222!important;text-align:center!important}
+ .footer strong{color:#a30d25!important;font-size:15px!important}
+}
+</style>
 </head>
 <body>
 <main class="paper">
-<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo6.svg?v=20261213" alt="Barguna Voice"></div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>Barguna Voice</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
+<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo6.svg?v=20261213" alt="Barguna Voice"><span class="print-brand-name">Barguna Voice</span></div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>Barguna Voice</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
 <header class="masthead">
 <img class="channel-logo" src="../images/barguna-voice-logo6.svg?v=20261213" alt="Barguna Voice লোগো">
 <div>
@@ -229,8 +241,8 @@ ${image}
 <section style="margin-top:28px;padding-top:18px;border-top:1px solid #ddd"><h2 style="color:#b5122b;font-size:21px">পাঠকের মন্তব্য</h2><iframe id="articleComments" title="পাঠকের মন্তব্য" width="100%" height="420" style="border:0;background:#fff" loading="lazy"></iframe></section>
 <footer class="footer">
 <strong>Barguna Voice</strong><br>
-সত্যের সন্ধানে, মানুষের পাশে।
-
+সত্যের সন্ধানে, মানুষের পাশে।<br>
+প্রকাশক / সম্পাদক: মোঃ সাইমুন মিয়া
 </footer>
 <section class="bd-article-actions" aria-label="সংবাদ ডাউনলোড ও শেয়ার">
 <h2>সংবাদ ডাউনলোড ও শেয়ার করুন</h2>
