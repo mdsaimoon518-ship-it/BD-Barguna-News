@@ -1,6 +1,6 @@
-const CACHE_NAME='barguna-voice-shell-v33';
+const CACHE_NAME='barguna-voice-shell-v34';
 const APP_ROOT='/BD-Barguna-News/';
-const SHELL=[APP_ROOT,APP_ROOT+'manifest.webmanifest',APP_ROOT+'images/barguna-voice-logo6.svg?v=20261210'];
+const SHELL=[APP_ROOT,APP_ROOT+'manifest.webmanifest',APP_ROOT+'images/barguna-voice-logo6.svg?v=20261214'];
 const STATIC_FILE=/\.(?:css|js|mjs|svg|png|jpe?g|webp|gif|ico|woff2?|ttf)$/i;
 function cacheKey(url){return new Request(url.href,{method:'GET'});}
 self.addEventListener('install',event=>{
