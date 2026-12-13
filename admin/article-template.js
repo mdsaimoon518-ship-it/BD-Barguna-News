@@ -11,7 +11,7 @@ window.articleHTML = function articleHTML(n){
  if(n.image&&!imageEntries.some(item=>item.url===n.image))imageEntries.unshift({url:n.image,caption:n.caption||""});
  imageEntries.splice(3); // প্রতিটি নিউজে সর্বোচ্চ ৩টি ছবি দেখান
  const imageUrls=imageEntries.map(item=>/^https?:\/\//i.test(item.url)?item.url:"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/"+String(item.url).replace(/^\/+/, ""));
- const image=imageEntries.length?`<div class="photo-gallery" aria-label="সংবাদের ছবির গ্যালারি">${imageEntries.map((item,i)=>`<figure class="photo-card"><img src="${/^https?:\/\//i.test(item.url)?esc(item.url):"../"+esc(item.url).replace(/^\/+/, "")}" alt="${esc(n.title)} - ছবি ${i+1}" loading="lazy"><figcaption class="caption">${esc(item.caption||"ছবি: Barguna Voice")}</figcaption></figure>`).join("")}</div>`:"";
+ const image=imageEntries.length?`<div class="photo-gallery" aria-label="সংবাদের ছবির গ্যালারি">${imageEntries.map((item,i)=>`<figure class="photo-card"><img src="${/^https?:\/\//i.test(item.url)?esc(item.url):"../"+esc(item.url).replace(/^\/+/, "")}" alt="${esc(n.title)} - ছবি ${i+1}" loading="lazy"><figcaption class="caption">${esc(item.caption||"ছবি: অনুসন্ধান টাইমস")}</figcaption></figure>`).join("")}</div>`:"";
 
  const date=new Date(n.date);
  const dateText=Number.isNaN(date.getTime())?esc(n.date):
@@ -32,7 +32,7 @@ window.articleHTML = function articleHTML(n){
   "dateModified":modifiedDate,
   "inLanguage":"bn-BD",
   "articleSection":n.category||"সংবাদ",
-  "publisher":{"@type":"NewsMediaOrganization","name":"Barguna Voice","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","logo":{"@type":"ImageObject","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo8.svg?v=20261210-print"}}
+  "publisher":{"@type":"NewsMediaOrganization","name":"অনুসন্ধান টাইমস","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/","logo":{"@type":"ImageObject","url":"https://mdsaimoon518-ship-it.github.io/BD-Barguna-News/images/barguna-voice-logo8.svg?v=20261210-print"}}
  }).replace(/</g,"\\u003c");
 
  return `<!DOCTYPE html>
@@ -48,10 +48,10 @@ window.articleHTML = function articleHTML(n){
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"><\/script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>
-<title>${esc(n.title)} | Barguna Voice</title>
+<title>${esc(n.title)} | অনুসন্ধান টাইমস</title>
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Barguna Voice">
+<meta property="og:site_name" content="অনুসন্ধান টাইমস">
 <meta property="og:title" content="${esc(n.title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded',function(){
  if(!title)return;
  if(cat&&!paper.querySelector('.bd-breadcrumb')){const crumb=document.createElement('div');crumb.className='bd-breadcrumb';crumb.innerHTML='<a href="../">প্রচ্ছদ</a>　›　'+cat.textContent.trim();cat.parentNode.insertBefore(crumb,cat);}
  const tools=document.createElement('div');tools.className='bd-story-tools';
- tools.innerHTML='<span class="byline">Barguna Voice প্রতিবেদক</span><span class="published"></span><button type="button" class="font-down" aria-label="লেখা ছোট করুন">অ−</button><button type="button" class="font-up" aria-label="লেখা বড় করুন">অ＋</button><a href="#" class="print-link">প্রিন্ট সংস্করণ</a><a href="#photoCardPreview" class="photo-link">ফটো কার্ড</a>';
+ tools.innerHTML='<span class="byline">অনুসন্ধান টাইমস প্রতিবেদক</span><span class="published"></span><button type="button" class="font-down" aria-label="লেখা ছোট করুন">অ−</button><button type="button" class="font-up" aria-label="লেখা বড় করুন">অ＋</button><a href="#" class="print-link">প্রিন্ট সংস্করণ</a><a href="#photoCardPreview" class="photo-link">ফটো কার্ড</a>';
  tools.querySelector('.published').textContent=date?date.textContent.replace(/^📅\s*/,''):'';
  if(date)date.insertAdjacentElement('afterend',tools);else title.insertAdjacentElement('afterend',tools);
  let size=body?parseFloat(getComputedStyle(body).fontSize)||19:19;
@@ -210,11 +210,11 @@ document.addEventListener('DOMContentLoaded',function(){
 </head>
 <body>
 <main class="paper">
-<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo8.svg?v=20261210-print" alt="Barguna Voice">BARGUNA VOICE</div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>BARGUNA VOICE</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
+<div class="print-masthead"><div class="print-topline"><span>জাতীয় অনলাইন সংবাদপত্র</span><span>বরগুনা • বাংলাদেশ</span><span>${dateText}</span></div><div class="print-brand"><img class="print-logo" src="../images/barguna-voice-logo8.svg?v=20261210-print" alt="অনুসন্ধান টাইমস">BARGUNA VOICE</div><div class="print-tagline">সত্যের সন্ধানে, মানুষের পাশে।</div><div class="print-rule"></div><div class="print-edition"><span>BARGUNA VOICE</span><span>বিশেষ সংবাদ সংস্করণ</span><span>বরগুনা</span></div></div>
 <header class="masthead">
-<img class="channel-logo" src="../images/barguna-voice-logo8.svg?v=20261210-print" alt="Barguna Voice লোগো">
+<img class="channel-logo" src="../images/barguna-voice-logo8.svg?v=20261210-print" alt="অনুসন্ধান টাইমস লোগো">
 <div>
-<p class="brand">Barguna Voice</p>
+<p class="brand">অনুসন্ধান টাইমস</p>
 <p class="tagline">সত্যের সন্ধানে, মানুষের পাশে।</p>
 </div>
 </header>
@@ -228,7 +228,7 @@ ${image}
 <div class="article">${esc(n.body)}</div>
 <section style="margin-top:28px;padding-top:18px;border-top:1px solid #ddd"><h2 style="color:#b5122b;font-size:21px">পাঠকের মন্তব্য</h2><iframe id="articleComments" title="পাঠকের মন্তব্য" width="100%" height="420" style="border:0;background:#fff" loading="lazy"></iframe></section>
 <footer class="footer">
-<strong>Barguna Voice</strong><br>
+<strong>অনুসন্ধান টাইমস</strong><br>
 সত্যের সন্ধানে, মানুষের পাশে।
 
 </footer>
