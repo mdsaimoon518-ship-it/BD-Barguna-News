@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish newly imported Barguna Voice articles to its Facebook Page."""
+"""Publish newly imported অনুসন্ধান টাইমস articles to its Facebook Page."""
 from __future__ import annotations
 
 import json
@@ -46,7 +46,7 @@ def main() -> int:
         title = str(item.get("title", "")).strip()
         slug = str(item.get("slug") or item.get("id") or "").strip()
         summary = str(item.get("summary", "")).strip()
-        source = str(item.get("source", "Barguna Voice")).strip()
+        source = str(item.get("source", "অনুসন্ধান টাইমস")).strip()
         if not title or not slug:
             continue
 
