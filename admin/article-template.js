@@ -117,8 +117,10 @@ button{padding:11px 18px;border:0;border-radius:6px;color:white;background:#087b
 @media print{body{background:white;padding:0}.paper{box-shadow:none;border:0;padding:0}.buttons,.home{display:none!important}}
 </style>
 <style id="bd-fullscreen-clean-top">
-/* Remove all content above the news category and use the full screen */
-.print-masthead,.masthead,.article-nav,.article-subnav{display:none!important}
+/* Keep the online page clean, but never hide the newspaper masthead in print. */
+@media screen{
+ .print-masthead,.masthead,.article-nav,.article-subnav{display:none!important}
+}
 html,body{width:100%!important;min-height:100%!important;margin:0!important;padding:0!important}
 body{background:#fff!important}
 .paper{display:block!important;width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:18px clamp(14px,3vw,42px)!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
