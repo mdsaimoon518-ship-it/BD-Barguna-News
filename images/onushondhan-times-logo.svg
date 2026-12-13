@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="t d"><title id="t">অনুসন্ধান টাইমস</title><desc id="d">অনুসন্ধান টাইমস সংবাদমাধ্যমের লোগো</desc><rect width="720" height="260" rx="28" fill="#fff"/><circle cx="116" cy="112" r="66" fill="none" stroke="#b5122b" stroke-width="18"/><path d="M164 160l52 52" stroke="#18212b" stroke-width="22" stroke-linecap="round"/><path d="M78 112h76M116 74v76" stroke="#b5122b" stroke-width="10" stroke-linecap="round"/><text x="245" y="124" font-family="Noto Sans Bengali, Hind Siliguri, sans-serif" font-size="68" font-weight="900" fill="#b5122b">অনুসন্ধান</text><text x="248" y="196" font-family="Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="5" fill="#18212b">TIMES</text><path d="M245 213h400" stroke="#b5122b" stroke-width="8" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img" aria-labelledby="title desc">
+<title id="title">অনুসন্ধান টাইমস</title><desc id="desc">ম্যাগনিফাইং গ্লাসসহ অনুসন্ধান টাইমসের লোগো</desc>
+<defs>
+ <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#159447"/><stop offset="1" stop-color="#07552e"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3434"/><stop offset="1" stop-color="#bd071c"/></linearGradient>
+ <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eafaff" stop-opacity=".95"/><stop offset="1" stop-color="#a8d7ec" stop-opacity=".42"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M205 27 Q460 -10 725 25" fill="none" stroke="#08763c" stroke-width="13" stroke-linecap="round"/>
+<path d="M215 222 Q540 250 950 215" fill="none" stroke="#d20d24" stroke-width="12" stroke-linecap="round"/>
+<g filter="url(#shadow)">
+ <text x="205" y="151" font-family="Noto Sans Bengali,Hind Siliguri,sans-serif" font-size="118" font-weight="900" fill="url(#green)" stroke="#fff" stroke-width="3" paint-order="stroke">অনুসন্ধান</text>
+ <text x="700" y="151" font-family="Noto Sans Bengali,Hind Siliguri,sans-serif" font-size="112" font-weight="900" fill="url(#red)" stroke="#fff" stroke-width="3" paint-order="stroke">টাইমস</text>
+</g>
+<g filter="url(#shadow)">
+ <path d="M137 161 L202 220" stroke="#17212b" stroke-width="27" stroke-linecap="round"/>
+ <path d="M137 161 L202 220" stroke="#697783" stroke-width="15" stroke-linecap="round"/>
+ <circle cx="103" cy="105" r="79" fill="#fff" stroke="#17212b" stroke-width="13"/>
+ <circle cx="103" cy="105" r="66" fill="url(#lens)" stroke="#16804a" stroke-width="9"/>
+ <path d="M58 87 Q95 42 145 74" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".9"/>
+ <circle cx="103" cy="105" r="35" fill="none" stroke="#0c6a39" stroke-width="7"/>
+ <path d="M127 130 L151 154" stroke="#0c6a39" stroke-width="8" stroke-linecap="round"/>
+</g>
+</svg>
