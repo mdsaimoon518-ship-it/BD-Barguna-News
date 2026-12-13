@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b5122b">
 <link rel="manifest" href="./publisher-manifest.webmanifest">
-<title>অনুসন্ধান টাইমস Admin Panel</title>
+<title>Barguna Voice Admin Panel</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:12px;background:#f1f3f6;font-family:Arial,sans-serif}
@@ -31,7 +31,7 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 </head>
 <body>
 <main>
-<h2>📰 অনুসন্ধান টাইমস</h2>
+<h2>📰 Barguna Voice</h2>
 <p>Admin Control Panel</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px"><button id="installNewsAdmin" type="button" onclick="window.__bdInstallNewsAdmin && window.__bdInstallNewsAdmin()" style="width:auto;background:#087b42;padding:11px 16px;margin:0">📲 হোম স্ক্রিনে যোগ করুন</button><a href="../admin.html" style="display:inline-block;background:#b5122b;color:#fff;text-decoration:none;padding:11px 16px;border-radius:7px;font-weight:bold">📢 বিজ্ঞাপন পরিচালনা প্যানেল</a><a href="../" style="display:inline-block;background:#475467;color:#fff;text-decoration:none;padding:11px 16px;border-radius:7px;font-weight:bold">🌐 ওয়েবসাইট দেখুন</a></div>
 
@@ -96,7 +96,7 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 <input id="imageFile" type="file" accept="image/*">
 
 <label>ছবির ক্যাপশন</label>
-<input id="caption" placeholder="ছবি: অনুসন্ধান টাইমস">
+<input id="caption" placeholder="ছবি: Barguna Voice">
 
 <button id="publishBtn" type="submit">সংবাদ প্রকাশ করুন</button>
 <button id="cancelEdit" type="button" class="gray" hidden>এডিট বাতিল</button>
@@ -149,7 +149,7 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 <p id="liveStatus" class="status"></p>
 <button id="loadLive" type="button" class="blue">লাইভ সেটিং দেখুন</button>
 <hr>
-<p class="note">অনুসন্ধান টাইমস | সত্যের সন্ধানে, মানুষের পাশে।</p>
+<p class="note">Barguna Voice | সত্যের সন্ধানে, মানুষের পাশে।</p>
 </main>
 
 <script src="article-template.js?v=20261120photo"></script>
@@ -596,7 +596,7 @@ $("liveForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const btn=e.submitter;btn.disabled=true;
  try{
-  const title=$("liveTitleInput").value.trim()||"অনুসন্ধান টাইমস লাইভ";
+  const title=$("liveTitleInput").value.trim()||"Barguna Voice লাইভ";
   const url=$("liveUrlInput").value.trim();
   const u=new URL(url);
   if(!["youtube.com","www.youtube.com","youtu.be","m.youtube.com","music.youtube.com"].includes(u.hostname.toLowerCase()))throw new Error("সঠিক YouTube Live URL দিন");
