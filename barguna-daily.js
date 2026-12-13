@@ -1,0 +1,9 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const bn=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
+const weatherText=code=>{if(code===0)return'আকাশ পরিষ্কার';if([1,2].includes(code))return'আংশিক মেঘলা';if(code===3)return'মেঘলা';if([45,48].includes(code))return'কুয়াশা থাকতে পারে';if([51,53,55,56,57].includes(code))return'গুঁড়ি গুঁড়ি বৃষ্টি হতে পারে';if([61,63,65,66,67,80,81,82].includes(code))return'বৃষ্টির সম্ভাবনা আছে';if([95,96,99].includes(code))return'বজ্রসহ বৃষ্টির সম্ভাবনা';return'পূর্বাভাস পাওয়া গেছে';};
+async function loadWeather(){const el=$('bargunaWeather');if(!el)return;try{const url='https://api.open-meteo.com/v1/forecast?latitude=22.1597&longitude=90.0752&current=temperature_2m,precipitation,weather_code&daily=precipitation_probability_max,precipitation_sum&timezone=Asia%2FDhaka&forecast_days=1';const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('weather '+res.status);const d=await res.json();const c=d.current||{},day=d.daily||{};const chance=day.precipitation_probability_max?.[0],mm=day.precipitation_sum?.[0];const rain=typeof chance==='number'?'বৃষ্টির সম্ভাবনা '+bn(chance)+'%':(typeof mm==='number'?'সম্ভাব্য বৃষ্টি '+bn(mm)+' মিমি':'বৃষ্টির তথ্য পাওয়া যায়নি');el.textContent=weatherText(c.weather_code)+' · '+rain+(typeof c.temperature_2m==='number'?' · এখন '+bn(Math.round(c.temperature_2m))+'°C':'');}catch(e){el.textContent='এ মুহূর্তে আবহাওয়ার তথ্য পাওয়া যাচ্ছে না।';}}
+function stamp(){const el=$('bargunaUpdated');if(el)el.textContent='সর্বশেষ দেখা: '+new Intl.DateTimeFormat('bn-BD',{hour:'numeric',minute:'2-digit',day:'numeric',month:'short'}).format(new Date());}
+function start(){loadWeather();stamp();setInterval(()=>{loadWeather();stamp();},30*60*1000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
