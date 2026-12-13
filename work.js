@@ -4,7 +4,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/") {
-      return new Response("BD Barguna News API is running!", {
+      return new Response("অনুসন্ধান টাইমস API is running!", {
         headers: {
           "Content-Type": "text/plain; charset=UTF-8"
         }
