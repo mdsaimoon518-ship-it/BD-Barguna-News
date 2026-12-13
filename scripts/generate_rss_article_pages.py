@@ -33,7 +33,7 @@ def make_page(item: dict) -> str:
         image = BASE + image.lstrip("/")
     canonical = BASE + "articles/" + quote(slug, safe="") + ".html"
     date = str(item.get("date") or "").strip()
-    description = summary or f"{category} বিভাগের সর্বশেষ সংবাদ Barguna Voice-এ পড়ুন।"
+    description = summary or f"{category} বিভাগের সর্বশেষ সংবাদ অনুসন্ধান টাইমস-এ পড়ুন।"
     image_meta = f'<meta property="og:image" content="{esc(image)}">\\n<meta name="twitter:image" content="{esc(image)}">' if image else ""
     image_html = f'<img class="hero" src="{esc(image)}" alt="{esc(title)}">' if image else ""
     source_html = (f'<p class="source">সূত্র: {esc(source)} · '
@@ -49,18 +49,18 @@ def make_page(item: dict) -> str:
         "dateModified": date or None,
         "articleSection": category,
         "inLanguage": "bn-BD",
-        "author": {"@type": "Organization", "name": "Barguna Voice"},
-        "publisher": {"@type": "NewsMediaOrganization", "name": "Barguna Voice", "url": BASE},
+        "author": {"@type": "Organization", "name": "অনুসন্ধান টাইমস"},
+        "publisher": {"@type": "NewsMediaOrganization", "name": "অনুসন্ধান টাইমস", "url": BASE},
     }, ensure_ascii=False).replace("<", "\\u003c")
     return f'''<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<title>{esc(title)} | Barguna Voice</title>
+<title>{esc(title)} | অনুসন্ধান টাইমস</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Barguna Voice">
+<meta property="og:site_name" content="অনুসন্ধান টাইমস">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -80,9 +80,9 @@ main{{max-width:850px;margin:22px auto;padding:24px;background:#fff;border:1px s
 .story{{font-size:19px;white-space:pre-wrap}}.source a{{color:#b5122b;font-weight:700}}
 .share{{display:inline-block;background:#1877f2;color:white;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700;margin-top:14px}}
 @media(max-width:600px){{main{{margin:10px;padding:16px;border-radius:0}}.story{{font-size:17px}}}}
-</style></head><body><header><a href="{BASE}">Barguna Voice</a></header>
+</style></head><body><header><a href="{BASE}">অনুসন্ধান টাইমস</a></header>
 <main><div class="category">{esc(category)}</div><h1>{esc(title)}</h1>
-<div class="meta">প্রকাশ: {esc(date)} · Barguna Voice</div>{image_html}
+<div class="meta">প্রকাশ: {esc(date)} · অনুসন্ধান টাইমস</div>{image_html}
 <div class="story">{esc(description)}</div>{source_html}
 <a class="share" href="https://www.facebook.com/sharer/sharer.php?u={quote(canonical, safe='')}" target="_blank" rel="noopener noreferrer">Facebook-এ শেয়ার করুন</a>
 </main></body></html>'''
