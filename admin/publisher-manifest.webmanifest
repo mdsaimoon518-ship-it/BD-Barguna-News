@@ -1,8 +1,8 @@
 {
   "id": "/BD-Barguna-News/admin/",
-  "name": "BD Barguna News News Publisher",
+  "name": "Barguna Voice News Publisher",
   "short_name": "News Admin",
-  "description": "BD Barguna News সংবাদ প্রকাশ ও পরিচালনা প্যানেল",
+  "description": "Barguna Voice সংবাদ প্রকাশ ও পরিচালনা প্যানেল",
   "start_url": "/BD-Barguna-News/admin/",
   "scope": "/BD-Barguna-News/admin/",
   "display": "standalone",
