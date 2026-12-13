@@ -13,9 +13,13 @@ function start(){
  setPrintTitle();
  window.addEventListener('beforeprint',()=>{
   setPrintTitle();
-  document.querySelectorAll('.bd-auto-print-masthead .brand,.print-brand,.print-edition,.masthead .brand,.brand').forEach(el=>{
+  document.querySelectorAll('.bd-auto-print-masthead,.print-masthead,.masthead,.footer,.publisher-info').forEach(el=>{
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-   let node;while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/BD\s*BARGUNA\s*NEWS/gi,'Barguna Voice');
+   let node;while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/BD\s*BARGUNA\s*NEWS/gi,'Barguna Voice').replace(/BD Barguna News/gi,'Barguna Voice');
+  });
+  document.querySelectorAll('.bd-auto-print-masthead,.print-masthead').forEach(el=>{
+   el.style.setProperty('display','block','important');
+   el.style.setProperty('visibility','visible','important');
   });
   document.querySelectorAll('img').forEach(img=>{
    if(/bd-barguna-logo|barguna-voice-logo[0-9]*\.svg/i.test(img.getAttribute('src')||'')){
