@@ -30,7 +30,7 @@
    render(items);
   }catch(error){
    if(root&&!root.querySelector('.news-card'))root.innerHTML='<div class="empty"><strong>সংবাদ লোড করা যায়নি।</strong>পেজ রিফ্রেশ করুন অথবা কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
-   console.error('BD Barguna News recovery:',error);
+   console.error('অনুসন্ধান টাইমস recovery:',error);
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(recover,5000),{once:true});
