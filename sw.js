@@ -1,4 +1,4 @@
-const CACHE_NAME='barguna-voice-shell-v34';
+const CACHE_NAME='barguna-voice-shell-v35';
 const APP_ROOT='/BD-Barguna-News/';
 const SHELL=[APP_ROOT,APP_ROOT+'manifest.webmanifest',APP_ROOT+'images/barguna-voice-logo6.svg?v=20261214'];
 const STATIC_FILE=/\.(?:css|js|mjs|svg|png|jpe?g|webp|gif|ico|woff2?|ttf)$/i;
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>{
  self.skipWaiting();
 });
 self.addEventListener('activate',event=>{
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('bd-barguna-news-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))));
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith('bd-barguna-news-')||key.startsWith('barguna-voice-shell-'))&&key!==CACHE_NAME).map(key=>caches.delete(key)))));
  self.clients.claim();
 });
 self.addEventListener('fetch',event=>{
