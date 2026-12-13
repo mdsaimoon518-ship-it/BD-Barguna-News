@@ -505,6 +505,27 @@ footer{background:#18232d!important;padding:35px 0;border-top:4px solid var(--re
 <button id="backToTop" type="button" aria-label="পাতার উপরে যান" title="উপরে যান">↑</button>
 <a class="news-tip-float" href="https://wa.me/8801609320308?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Barguna%20Voice-%E0%A6%8F%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%2F%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%5Cn%5Cn%E0%A6%B8%E0%A6%82%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A6%BF%E0%A6%B7%E0%A7%9F%3A%20%5Cn%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%3A%20%5Cn%E0%A6%AC%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A4%3A%20" target="_blank" rel="noopener" aria-label="আপনার এলাকার সংবাদ, ছবি বা ভিডিও পাঠান"><span class="news-tip-icon" aria-hidden="true">✉</span><span><strong>খবর পাঠান</strong><small>ছবি ও ভিডিওসহ</small></span></a>
 <div class="topbar"><div class="wrap"><span id="today">আজকের সংবাদ</span><span class="digital-clock" id="digitalClock" aria-label="বাংলাদেশের বর্তমান সময়">সময়: --:--:--</span><span>বরগুনা, বাংলাদেশ</span></div></div>
+<script>
+(function(){
+  const clock = document.getElementById('digitalClock');
+  if (!clock) return;
+  function showBangladeshTime() {
+    try {
+      clock.textContent = 'বাংলাদেশ সময়: ' + new Intl.DateTimeFormat('bn-BD', {
+        timeZone: 'Asia/Dhaka',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23'
+      }).format(new Date());
+    } catch (error) {
+      clock.textContent = new Date().toLocaleTimeString('bn-BD');
+    }
+  }
+  showBangladeshTime();
+  window.setInterval(showBangladeshTime, 1000);
+})();
+</script>
 
 <section class="victory-month" id="victoryMonthBanner" aria-label="বিজয় মাস">
   <div class="victory-month-inner">
