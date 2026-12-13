@@ -131,7 +131,7 @@ body{background:#fff!important}
 /* Clean online-news article layout inspired by the supplied reference */
 .paper{max-width:100%!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 clamp(14px,3.2vw,48px)!important;background:#fff!important}
 body{background:#fff!important;padding:0!important}
-.print-masthead{display:none!important}
+@media screen{.print-masthead{display:none!important}}
 .masthead{display:flex!important;align-items:center!important;gap:12px!important;padding:12px 0!important;border-bottom:1px solid #ddd!important;border-top:0!important}
 .masthead .logo,.masthead .logo-mark{width:46px!important;height:46px!important;flex:0 0 46px!important}
 .masthead .logo-mark span{font-size:19px!important}.masthead .logo-mark b,.masthead .logo-mark i{font-size:6px!important}.masthead .logo-mark i{padding:2px 5px!important}
