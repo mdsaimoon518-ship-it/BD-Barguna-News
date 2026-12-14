@@ -1089,4 +1089,52 @@ body.brn-large-text main .card-body h3,body.brn-large-text main .hero h1,body.br
 
 
 <script id="special-days-countdown">(()=>{const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);const months=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];const cards=[...document.querySelectorAll(".special-day-card[data-month][data-day]")];function update(){const now=new Date();cards.forEach(card=>{const month=Number(card.dataset.month)-1,day=Number(card.dataset.day);let year=now.getFullYear(),target=new Date(year,month,day,0,0,0,0);if(target<=now)target=new Date(year+1,month,day,0,0,0,0);const total=Math.max(0,Math.floor((target-now)/1000)),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60),seconds=total%60;const label=card.querySelector(".special-day-count");if(label)label.textContent=days===0&&hours===0&&minutes===0&&seconds===0?"আজকের দিন":bn(days)+" দিন "+bn(hours)+" ঘণ্টা "+bn(minutes)+" মিনিট "+bn(seconds)+" সেকেন্ড বাকি";const date=card.querySelector("p");if(date)date.textContent=bn(day)+" "+months[month];});}if(cards.length){update();setInterval(update,1000);}})();</script>
+
+<style id="barguna-voice-app-install-style">
+#bargunaVoiceInstall{position:fixed;right:14px;bottom:18px;z-index:1200;border:0;border-radius:999px;background:#a90e27;color:#fff;padding:12px 17px;font:800 13px Arial,"Noto Sans Bengali",sans-serif;box-shadow:0 6px 22px #17212b35;cursor:pointer}
+#bargunaVoiceInstall[hidden]{display:none}
+@media(max-width:520px){#bargunaVoiceInstall{right:10px;bottom:12px;padding:11px 14px;font-size:12px}}
+@media print{#bargunaVoiceInstall{display:none!important}}
+</style>
+<button id="bargunaVoiceInstall" type="button" hidden>📲 অ্যাপ ইনস্টল</button>
+<script id="barguna-voice-pwa-setup">
+(()=> {
+ const installButton=document.getElementById('bargunaVoiceInstall');
+ if(!installButton)return;
+ let installPrompt=null;
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(isStandalone){installButton.hidden=true;}
+ else{
+  installButton.hidden=false;
+  window.addEventListener('beforeinstallprompt',event=>{
+   event.preventDefault();installPrompt=event;
+   installButton.textContent='📲 Barguna Voice অ্যাপ ইনস্টল';
+  });
+  window.addEventListener('appinstalled',()=>{
+   installPrompt=null;installButton.hidden=true;
+  });
+  installButton.addEventListener('click',async()=>{
+   if(installPrompt){
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt=null;
+    return;
+   }
+   if(isIOS){
+    alert('Barguna Voice অ্যাপ ইনস্টল করতে Safari-তে ওয়েবসাইট খুলুন। এরপর Share (শেয়ার) চাপুন → Add to Home Screen (হোম স্ক্রিনে যোগ) নির্বাচন করুন → Add চাপুন।');
+   }else{
+    alert('Chrome-এর উপরের ⋮ মেনু চাপুন, তারপর “Install app” অথবা “Add to Home screen” নির্বাচন করুন।');
+   }
+  });
+ }
+ if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+   navigator.serviceWorker.register('/BD-Barguna-News/sw.js',{scope:'/BD-Barguna-News/'})
+    .catch(error=>console.warn('Barguna Voice offline/app setup:',error));
+  });
+ }
+})();
+</script>
+
 </body></html>
