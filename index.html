@@ -1402,4 +1402,36 @@ footer{background:#171b22;color:#e8ebef;margin-top:34px}
 }
 </style>
 
+
+<!-- Breaking ticker independent live loader -->
+<script id="barguna-breaking-live">
+(function(){
+ 'use strict';
+ const root=document.getElementById('breakingTicker');
+ if(!root)return;
+ const base='./';
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function render(items){
+  const list=(Array.isArray(items)?items:[]).filter(n=>n&&n.title&&(n.breaking===true||n.breaking==='true'||n.breaking===1))
+   .sort((a,b)=>Date.parse(b.date||b.publishedAt||b.createdAt||0)-Date.parse(a.date||a.publishedAt||a.createdAt||0)).slice(0,8);
+  if(!list.length){root.innerHTML='<span>বরগুনা ও দেশের গুরুত্বপূর্ণ খবর জানতে চোখ রাখুন Barguna Voice-এ।</span>';return;}
+  root.innerHTML='<div class="ticker-run">'+list.map(n=>{
+   const href=n.slug?'articles/'+encodeURIComponent(n.slug)+'.html':'news.html?slug='+encodeURIComponent(n.id||n.title);
+   return '<a href="'+href+'">'+esc(n.title)+'</a>';
+  }).join('')+'</div>';
+ }
+ async function refresh(){
+  try{
+   const response=await fetch(base+'news.json?breakingLive='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache'}});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const items=await response.json();
+   render(items);
+  }catch(error){console.warn('Barguna Voice breaking ticker:',error);}
+ }
+ refresh();
+ window.setInterval(refresh,60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+})();
+</script>
+
 </body></html>
