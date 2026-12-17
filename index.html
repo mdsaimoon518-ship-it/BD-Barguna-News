@@ -543,6 +543,39 @@ footer{background:#18232d!important;padding:35px 0;border-top:4px solid var(--re
 @media(max-width:360px){#latest #newsCards .news-card{grid-template-columns:100px minmax(0,1fr)}#latest #newsCards .card-image{min-height:130px}#latest #newsCards .card-body h3{font-size:13px}}
 </style>
 
+
+<style id="barguna-voice-modern-main-header">
+/* Barguna Voice modern masthead */
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#fff 0%,#fff 72%,#fff5f6 100%);border-bottom:1px solid #e8eaf0;box-shadow:0 5px 22px rgba(24,33,43,.045)}
+header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#d21b3b,#8f0d22)}
+header .head{max-width:1240px;min-height:112px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:18px 22px}
+header .head>div:first-child{min-width:0}
+header .brand{display:flex;align-items:center;gap:14px;color:#a90e27;line-height:1.05}
+header .brand img{width:74px;height:74px;max-height:74px;flex:0 0 74px;object-fit:contain;padding:5px;background:#fff;border:1px solid #f0dce0;border-radius:18px;box-shadow:0 7px 20px rgba(169,14,39,.10)}
+header .brand-name{display:inline-block;font-size:clamp(27px,3.2vw,39px);font-weight:950;letter-spacing:-1.2px;white-space:nowrap;color:#a90e27;text-shadow:none}
+header .tagline{margin:6px 0 0 88px;font-size:13px;font-weight:700;letter-spacing:.1px;color:#687386}
+header .search{max-width:410px;width:min(410px,42%);display:flex;align-items:center;gap:7px;padding:5px;background:#f5f6f8;border:1px solid #e6e9ef;border-radius:999px;box-shadow:inset 0 1px 2px rgba(20,30,50,.025)}
+header .search input{min-width:0;flex:1;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:999px;padding:10px 14px;font-size:14px;outline:none}
+header .search input:focus{box-shadow:inset 0 0 0 1px #d9a1ab!important}
+header .search button{flex:0 0 auto;border:0;border-radius:999px;background:linear-gradient(135deg,#c81736,#940d25);color:#fff;padding:10px 19px;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(181,18,43,.18)}
+header .search button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+@media(max-width:700px){
+ header .head{min-height:0;flex-direction:column;align-items:stretch;gap:13px;padding:14px 16px}
+ header .brand{gap:11px}
+ header .brand img{width:58px;height:58px;max-height:58px;flex-basis:58px;border-radius:14px;padding:4px}
+ header .brand-name{font-size:clamp(25px,7vw,33px);letter-spacing:-.8px}
+ header .tagline{margin:5px 0 0 69px;font-size:11px}
+ header .search{width:100%;max-width:none;padding:4px}
+ header .search input{padding:9px 12px;font-size:13px}
+ header .search button{padding:9px 17px;font-size:12px}
+}
+@media(max-width:360px){
+ header .brand img{width:52px;height:52px;flex-basis:52px}
+ header .brand-name{font-size:24px}
+ header .tagline{margin-left:63px;font-size:10px}
+}
+</style>
+
 </head>
 <body>
 <div id="readingProgress" aria-hidden="true"></div>
