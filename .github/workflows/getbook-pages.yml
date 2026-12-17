@@ -1,0 +1,40 @@
+name: Deploy Getbook to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "getbook/**"
+      - ".github/workflows/getbook-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "getbook-pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Getbook site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./getbook"
+
+      - name: Deploy Getbook
+        id: deployment
+        uses: actions/deploy-pages@v4
