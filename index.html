@@ -1385,4 +1385,21 @@ footer{background:#171b22;color:#e8ebef;margin-top:34px}
 }
 </style>
 
+
+
+<style id="barguna-voice-mobile-news-card-fix">
+/* Mobile news cards: keep two columns, image above text, never a tall side-by-side card */
+@media(max-width:560px){
+  #latest #newsCards.cards,#latest .cards,#newsCards.cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:start!important}
+  #latest #newsCards .news-card,#newsCards .news-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important;height:auto!important}
+  #latest #newsCards .card-image,#newsCards .card-image{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;flex:none!important;overflow:hidden!important}
+  #latest #newsCards .card-image img,#newsCards .card-image img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+  #latest #newsCards .card-body,#newsCards .card-body{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:100%!important;min-width:0!important;padding:9px!important;gap:5px!important}
+  #latest #newsCards .card-body h3,#newsCards .card-body h3{font-size:13px!important;line-height:1.45!important;-webkit-line-clamp:3!important}
+  #latest #newsCards .card-body p,#newsCards .card-body p{font-size:11px!important;line-height:1.5!important;-webkit-line-clamp:2!important}
+  #latest #newsCards .meta,#newsCards .meta{font-size:10px!important}
+  #latest #newsCards .readmore,#newsCards .readmore{font-size:11px!important}
+}
+</style>
+
 </body></html>
