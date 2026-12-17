@@ -373,6 +373,17 @@ footer{background:#202a36;border-top:3px solid #b51b30;padding:30px 0}
 #breakingTicker:hover .ticker-run{animation-play-state:paused!important;}
 @keyframes bargunaBreakingMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:520px){#breakingTicker .ticker-run a{font-size:13px!important}}
+
+.journalist-committees{margin:24px auto 30px}
+.journalist-committee-card{background:var(--paper,#fff);border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 5px 18px rgba(15,23,42,.05)}
+.journalist-committee-card h3{margin:0 0 5px;color:var(--red,#b5122b);font-size:19px}
+.journalist-committee-card .committee-period{color:var(--muted,#667085);font-size:13px;margin:0 0 10px}
+.journalist-committee-card .committee-description{line-height:1.7}
+.journalist-committee-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.journalist-committee-member{padding:10px;border:1px solid var(--line,#e5e7eb);border-radius:8px;background:rgba(127,127,127,.035)}
+.journalist-committee-member strong{display:block}
+.journalist-committee-member span{font-size:13px;color:var(--muted,#667085)}
+@media(max-width:560px){.journalist-committee-members{grid-template-columns:1fr}}
 </style>
 
 <style id="barguna-voice-modern-main-header-v2">
@@ -734,6 +745,12 @@ header .search button:hover{filter:brightness(1.07);transform:translateY(-1px)}
 </section>
 <div class="columns"><section><div class="section-head"><h2 class="section-title">আরও খবর</h2></div><div id="moreNews"><div class="empty">আরও সংবাদ যুক্ত হলে এখানে দেখা যাবে।</div></div></section><aside class="popular"><h2 class="section-title">জনপ্রিয় সংবাদ</h2><ol id="popularNews"><li>পাঠসংখ্যা অনুযায়ী জনপ্রিয় সংবাদ এখানে দেখা যাবে।</li></ol></aside></div>
 </main>
+
+<section class="journalist-committees wrap" id="journalist-committees">
+ <div class="section-head"><h2 class="section-title">বরগুনার সাংবাদিক কমিটি</h2><span class="muted">কমিটির পরিচিতি ও সদস্যবৃন্দ</span></div>
+ <div id="journalistCommitteePublic"><div class="empty">কমিটির তথ্য লোড হচ্ছে...</div></div>
+</section>
+
 
 <section class="brn-features wrap" id="reader-services">
  <div class="section-head"><h2 class="section-title">পাঠক সেবা ও অংশগ্রহণ</h2><span class="muted">আপনার মতামতই আমাদের শক্তি</span></div>
@@ -1436,6 +1453,21 @@ footer{background:#171b22;color:#e8ebef;margin-top:34px}
  refresh();
  setInterval(refresh,60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+})();
+</script>
+
+
+<script id="journalist-committee-public">
+(async function(){
+ const root=document.getElementById("journalistCommitteePublic");if(!root)return;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ try{
+  const r=await fetch("./journalist-committees.json?v="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("তথ্য পাওয়া যায়নি");
+  const data=await r.json();
+  if(!Array.isArray(data)||!data.length){root.innerHTML='<div class="empty">এখনো কোনো সাংবাদিক কমিটির তথ্য প্রকাশ করা হয়নি।</div>';return;}
+  root.innerHTML=data.map(c=>'<article class="journalist-committee-card"><h3>'+esc(c.name)+'</h3>'+(c.period?'<p class="committee-period">মেয়াদ: '+esc(c.period)+'</p>':'')+(c.description?'<p class="committee-description">'+esc(c.description)+'</p>':'')+'<div class="journalist-committee-members">'+(c.members||[]).map(m=>'<div class="journalist-committee-member"><span>'+esc(m.position)+'</span><strong>'+esc(m.name)+'</strong>'+(m.phone?'<span>'+esc(m.phone)+'</span>':'')+'</div>').join('')+'</div></article>').join('');
+ }catch(e){root.innerHTML='<div class="empty">কমিটির তথ্য পরে আবার দেখুন।</div>';}
 })();
 </script>
 
