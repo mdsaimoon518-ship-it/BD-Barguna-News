@@ -1365,5 +1365,24 @@ footer{background:#171b22;color:#e8ebef;margin-top:34px}
 }
 @media(max-width:420px){.cards{grid-template-columns:1fr}.side-card h3{font-size:14px}}
 </style>
+<style id="barguna-voice-two-column-news">
+/* Latest news: two columns (two news cards side by side) on desktop and mobile */
+#latest .cards,
+#newsCards.cards,
+.cards:has(> .news-card) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+#latest .news-card .card-image,
+#newsCards .news-card .card-image {aspect-ratio:16/9;height:auto;min-height:0}
+@media(max-width:520px){
+ #latest .cards,
+ #newsCards.cards,
+ .cards:has(> .news-card) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+ #latest .news-card .card-body,
+ #newsCards .news-card .card-body {padding:9px}
+ #latest .news-card h3,
+ #newsCards .news-card h3 {font-size:13px;line-height:1.45}
+ #latest .news-card .card-image,
+ #newsCards .news-card .card-image {height:auto;aspect-ratio:16/9}
+}
+</style>
 
 </body></html>
