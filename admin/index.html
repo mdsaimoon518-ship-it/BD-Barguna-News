@@ -111,6 +111,24 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 <div id="newsList"></div>
 
 
+
+<hr>
+<section id="journalistCommitteeAdmin">
+<h3>👥 বরগুনার সাংবাদিক কমিটি পরিচালনা</h3>
+<p class="note">কমিটির নাম ও মেয়াদ লিখুন। প্রতিটি সদস্যের তথ্য আলাদা লাইনে লিখুন: পদবি | নাম | মোবাইল নম্বর। যেমন: সভাপতি | মোঃ উদাহরণ | 01XXXXXXXXX</p>
+<form id="committeeForm">
+<label>কমিটির নাম</label><input id="committeeName" required placeholder="যেমন: বরগুনা প্রেসক্লাব">
+<label>কমিটির মেয়াদ / সাল</label><input id="committeePeriod" placeholder="যেমন: ২০২৭">
+<label>সংক্ষিপ্ত পরিচিতি (ঐচ্ছিক)</label><textarea id="committeeDescription" placeholder="কমিটি সম্পর্কে সংক্ষিপ্ত তথ্য"></textarea>
+<label>সদস্যদের তালিকা</label><textarea id="committeeMembers" required placeholder="সভাপতি | নাম | মোবাইল নম্বর&#10;সাধারণ সম্পাদক | নাম | মোবাইল নম্বর"></textarea>
+<button id="committeeSave" type="submit">কমিটি সংরক্ষণ করুন</button>
+<button id="committeeCancel" type="button" class="gray" hidden>সম্পাদনা বাতিল</button>
+</form>
+<p id="committeeStatus" class="status" role="status"></p>
+<button id="committeeLoad" type="button" class="blue">কমিটির তালিকা দেখুন</button>
+<div id="committeeList"></div>
+</section>
+
 <hr>
 <h3>📰 দৈনিক ই-পেপার প্রকাশ</h3>
 <p class="note">পত্রিকার PDF নির্বাচন করে প্রকাশ করুন। PDF সর্বোচ্চ 20 MB হতে পারবে।</p>
@@ -641,6 +659,62 @@ $("videoForm").addEventListener("submit",async e=>{
  window.addEventListener('appinstalled',function(){const button=document.getElementById('installNewsAdmin');if(button)button.textContent='✓ হোম স্ক্রিনে যোগ হয়েছে';});
  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'/BD-Barguna-News/',updateViaCache:'none'}).catch(function(error){console.log('Service worker registration failed',error);});});}
 })();
+
+/* JOURNALIST COMMITTEE MANAGEMENT */
+const COMMITTEES="journalist-committees.json";
+let cachedCommittees=[],editingCommitteeId=null;
+function parseCommitteeMembers(raw){
+ return raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
+  const parts=line.split("|").map(x=>x.trim());
+  return {position:parts[0]||"",name:parts[1]||"",phone:parts[2]||""};
+ }).filter(m=>m.position&&m.name);
+}
+function committeeMemberText(members){
+ return (members||[]).map(m=>[m.position,m.name,m.phone||""].join(" | ")).join("\n");
+}
+async function loadCommittees(){
+ $("committeeList").textContent="কমিটির তালিকা লোড হচ্ছে...";
+ try{
+  cachedCommittees=await readJSON(COMMITTEES);
+  if(!cachedCommittees.length){$("committeeList").textContent="এখনো কোনো কমিটি যোগ করা হয়নি।";return;}
+  $("committeeList").innerHTML=cachedCommittees.map((c,i)=>'<div class="card"><strong>'+esc(c.name)+'</strong><p>'+esc(c.period||"")+'</p><p>'+esc((c.members||[]).map(m=>m.position+" — "+m.name+(m.phone?" ("+m.phone+")":"")).join(" • "))+'</p><div class="actions"><button class="blue" data-committee-action="edit" data-i="'+i+'">এডিট</button><button class="red" data-committee-action="delete" data-i="'+i+'">ডিলিট</button></div></div>').join("");
+ }catch(e){$("committeeList").textContent=e.message;}
+}
+$("committeeLoad").onclick=loadCommittees;
+$("committeeList").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-committee-action]");if(!b)return;
+ const c=cachedCommittees[Number(b.dataset.i)];if(!c)return;
+ if(b.dataset.committeeAction==="edit"){
+  editingCommitteeId=c.id;$("committeeName").value=c.name||"";$("committeePeriod").value=c.period||"";
+  $("committeeDescription").value=c.description||"";$("committeeMembers").value=committeeMemberText(c.members);
+  $("committeeSave").textContent="কমিটি আপডেট করুন";$("committeeCancel").hidden=false;
+  $("journalistCommitteeAdmin").scrollIntoView({behavior:"smooth"});
+ }else if(confirm("এই কমিটি মুছে ফেলবেন?")){
+  b.disabled=true;
+  try{const latest=await readJSON(COMMITTEES);await saveFile(COMMITTEES,JSON.stringify(latest.filter(x=>x.id!==c.id),null,2),"Delete journalist committee");show("committeeStatus","কমিটি মুছে ফেলা হয়েছে");await loadCommittees();}
+  catch(err){show("committeeStatus",err.message,true);b.disabled=false;}
+ }
+});
+$("committeeCancel").onclick=()=>{
+ editingCommitteeId=null;$("committeeForm").reset();$("committeeSave").textContent="কমিটি সংরক্ষণ করুন";$("committeeCancel").hidden=true;
+};
+$("committeeForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("committeeSave");btn.disabled=true;show("committeeStatus","কমিটি সংরক্ষণ হচ্ছে...");
+ try{
+  const members=parseCommitteeMembers($("committeeMembers").value);
+  if(!members.length)throw new Error("অন্তত একজন সদস্যের পদবি ও নাম দিন।");
+  const latest=await readJSON(COMMITTEES);
+  const old=editingCommitteeId?latest.find(x=>x.id===editingCommitteeId):null;
+  if(editingCommitteeId&&!old)throw new Error("সম্পাদনার কমিটি পাওয়া যায়নি।");
+  const item={id:old?.id||("committee-"+Date.now()),name:$("committeeName").value.trim(),period:$("committeePeriod").value.trim(),description:$("committeeDescription").value.trim(),members,updatedAt:new Date().toISOString()};
+  const updated=old?latest.map(x=>x.id===editingCommitteeId?item:x):[item,...latest];
+  await saveFile(COMMITTEES,JSON.stringify(updated,null,2),old?"Update journalist committee":"Add journalist committee");
+  editingCommitteeId=null;$("committeeForm").reset();$("committeeSave").textContent="কমিটি সংরক্ষণ করুন";$("committeeCancel").hidden=true;
+  show("committeeStatus","কমিটি ওয়েবসাইটে প্রকাশের জন্য সংরক্ষিত হয়েছে।");await loadCommittees();
+ }catch(err){show("committeeStatus",err.message,true);}
+ finally{btn.disabled=false;}
+});
+
 </script>
 </body>
 </html>
