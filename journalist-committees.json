@@ -7,17 +7,20 @@
       {
         "position": "সভাপতি",
         "name": "সোহেল হাফিজ",
-        "phone": ""
+        "phone": "",
+        "photo": "images/sohel-hafiz.jpg"
       },
       {
         "position": "সিনিয়র সহ-সভাপতি",
         "name": "আবু জাফর মো. সালেহ",
-        "phone": ""
+        "phone": "",
+        "photo": "images/abu-jafar-saleh.jpg"
       },
       {
         "position": "সাধারণ সম্পাদক",
         "name": "ফেরদৌস খান ইমন",
-        "phone": ""
+        "phone": "",
+        "photo": "images/ferdous-khan-imon.jpg"
       }
     ]
   }
