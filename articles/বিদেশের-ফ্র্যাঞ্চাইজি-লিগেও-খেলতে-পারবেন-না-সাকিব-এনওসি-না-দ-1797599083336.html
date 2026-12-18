@@ -8,7 +8,7 @@
 প্রকাশ: ১৮ ডিসেম্বর ২০২৬
 
 বাংলাদেশের ক্রিকেটের অন্যতম আলোচিত তারকা সাকিব আল হাসানকে ঘিরে নতুন করে তৈরি হয়েছে বড় আলোচনা। ">
-<script src="../photo-card.js?v=18"></script>
+<script src="../photo-card.js?v=20261218-centered-v2"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1816426000436287" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -331,8 +331,8 @@ window.copyArticleLink=async function(){
  }catch(e){window.prompt('এই লিংকটি কপি করুন:',link);}
 };
 window.buildNewsPhotoCard=async function(){
- const scriptSrc=new URL('../photo-card.js?v=18',location.href).href;
- if(!window.BDPhotoCard||typeof window.BDPhotoCard.create!=='function'){
+ const scriptSrc=new URL('../photo-card.js?v=20261218-centered-v2',location.href).href;
+ if(!window.BDPhotoCard||window.BDPhotoCard.build!=='20261218-centered-v2'||typeof window.BDPhotoCard.create!=='function'){
   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=scriptSrc;script.onload=()=>window.BDPhotoCard&&typeof window.BDPhotoCard.create==='function'?resolve():reject(new Error('ফটোকার্ড স্ক্রিপ্ট চালু হয়নি।'));script.onerror=()=>reject(new Error('ফটোকার্ড ডিজাইন লোড হয়নি।'));document.head.appendChild(script);});
  }
  const candidates=Array.from(document.querySelectorAll('.photo-card img,.photo-gallery img,.article-image,figure img,#newsImage,img[src*="/images/news/"]'));
