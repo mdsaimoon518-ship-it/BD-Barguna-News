@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+// Barguna Voice photo card renderer — centered masthead build 2026-12-18.
 const W=1200,H=1200,F='"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif';
 function img(src){
  return new Promise(resolve=>{
@@ -53,9 +54,9 @@ async function create(d){
  // pale top and red lower field, like the supplied reference
  c.fillStyle='#f8e5e2';c.fillRect(0,0,W,470);
  c.fillStyle='#b90d0d';c.fillRect(0,470,W,730);corner(c,true);corner(c,false);
- // top brand area
- if(logo){const s=Math.min(310/logo.width,120/logo.height);const w=logo.width*s,h=logo.height*s;c.drawImage(logo,(W-w)/2,32+(120-h)/2,w,h);}
- else{c.fillStyle='#17633d';c.font='bold 42px '+F;c.textAlign='center';c.fillText('Barguna Voice',W/2,92);}
+ // top brand area — logo must be horizontally centered, date stays at upper right
+ if(logo){const s=Math.min(360/logo.width,140/logo.height);const w=logo.width*s,h=logo.height*s;c.drawImage(logo,(W-w)/2,18+(140-h)/2,w,h);}
+ else{c.fillStyle='#17633d';c.font='bold 48px '+F;c.textAlign='center';c.fillText('Barguna Voice',W/2,88);}
  c.fillStyle='#8d3038';c.textAlign='right';c.textBaseline='middle';c.font='bold 37px '+F;c.fillText(date,1080,92);
  // framed main photo
  c.save();c.shadowColor='rgba(0,0,0,.12)';c.shadowBlur=15;c.shadowOffsetY=5;roundRect(c,85,160,1030,560,42);c.fillStyle='#fff';c.fill();c.restore();
