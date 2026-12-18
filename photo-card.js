@@ -79,5 +79,5 @@ async function create(d){
 }
 function download(c){return new Promise((resolve,reject)=>c.toBlob(blob=>{if(!blob)return reject(new Error('PNG তৈরি হয়নি'));const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='BD-Barguna-News-PhotoCard.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);resolve();},'image/png'));}
 
-window.BDPhotoCard={create,download:async d=>download(await create(d))};
+window.BDPhotoCard={build:'20261218-centered-v2',create,download:async d=>download(await create(d))};
 })();
