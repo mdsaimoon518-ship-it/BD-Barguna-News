@@ -220,6 +220,14 @@ document.addEventListener('DOMContentLoaded',function(){
  .footer{display:block!important;visibility:visible!important;color:#222!important;text-align:center!important}
  .footer strong{color:#a30d25!important;font-size:15px!important}
 }
+
+/* Centered large Barguna Voice logo on every generated news article */
+.masthead{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;text-align:center!important;padding:8px 0 18px!important;border-bottom:4px solid #b5122b!important}
+.masthead .channel-logo{display:block!important;flex:0 1 auto!important;width:clamp(210px,42vw,330px)!important;max-width:90%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0 auto!important}
+.masthead>div{text-align:center!important}
+.masthead .brand{font-size:0!important;line-height:0!important;margin:0!important}
+.masthead .tagline{font-size:14px!important;font-weight:700!important;text-align:center!important}
+@media(max-width:520px){.masthead .channel-logo{width:clamp(190px,65vw,260px)!important}}
 </style>
 </head>
 <body>
