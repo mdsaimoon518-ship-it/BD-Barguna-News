@@ -324,11 +324,32 @@ async function removeFile(path){
 }
 
 async function readJSON(path){
- const f=await readFile(path);
- if(!f.data)return [];
- const data=JSON.parse(f.data);
- if(!Array.isArray(data))throw new Error("JSON ফাইলের ফরম্যাট ভুল");
- return data;
+ // Prefer the public raw file for reading: GitHub Contents API can omit/truncate
+ // large files, and the public news list must work even before a token is entered.
+ let rawError=null;
+ try{
+  const url="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+path.split("/").map(encodeURIComponent).join("/");
+  const response=await fetch(url+"?v="+Date.now(),{cache:"no-store"});
+  if(response.ok){
+   const data=await response.json();
+   if(!Array.isArray(data))throw new Error("JSON ফাইলের ফরম্যাট ভুল");
+   return data;
+  }
+  if(response.status!==404)throw new Error("Public file HTTP "+response.status);
+ }catch(error){rawError=error;}
+ // Private or newly-created files can still be read through the authenticated API.
+ try{
+  const file=await readFile(path);
+  if(!file.data){
+   if(rawError)throw rawError;
+   return [];
+  }
+  const data=JSON.parse(file.data);
+  if(!Array.isArray(data))throw new Error("JSON ফাইলের ফরম্যাট ভুল");
+  return data;
+ }catch(error){
+  throw new Error("নিউজ ফাইল পড়া যায়নি: "+(rawError?.message||error.message));
+ }
 }
 
 function esc(s){
