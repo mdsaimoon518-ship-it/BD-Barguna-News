@@ -536,16 +536,12 @@ $("newsForm").addEventListener("submit",async e=>{
    :[n,...latest];
 
   await saveFile("articles/"+n.slug+".html",buildArticleHTML(n),"Publish article page");
-  await saveFile(NEWS,JSON.stringify(updated,null,2),old?"Update news":"Publish news");
-
-  // Verify through the authenticated GitHub Contents API, not raw.githubusercontent.com.
-  // The public raw CDN can briefly serve an older cached news.json immediately after a commit.
-  const verifiedFile=await readFile(NEWS);
-  if(!verifiedFile.data)throw new Error("GitHub-এ news.json পাওয়া যায়নি; সংরক্ষণ যাচাই করা সম্ভব হয়নি।");
-  const verified=JSON.parse(verifiedFile.data);
-  if(!Array.isArray(verified))throw new Error("GitHub-এর news.json সঠিক JSON তালিকা নয়।");
-  if(!verified.some(item=>item&&item.slug===n.slug&&item.title===n.title)){
-   throw new Error("GitHub-এ নিউজ লেখা হয়েছে, কিন্তু নতুন তালিকায় পাওয়া যায়নি। কিছুক্ষণ পর তালিকা রিফ্রেশ করুন।");
+  // GitHub Contents API returns the committed file metadata in the successful PUT response.
+  // Use that authoritative write receipt instead of an immediate follow-up GET, which may
+  // return 404 for tokens that can write but cannot read, or due to transient API visibility.
+  const savedNews=await saveFile(NEWS,JSON.stringify(updated,null,2),old?"Update news":"Publish news");
+  if(!savedNews||!savedNews.content||savedNews.content.path!==NEWS||!savedNews.content.sha){
+   throw new Error("GitHub নিউজ সংরক্ষণের নিশ্চিত রসিদ দেয়নি। Token-এর Contents: Read and write অনুমতি পরীক্ষা করুন।");
   }
 
   editingSlug=null;
