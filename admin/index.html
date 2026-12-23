@@ -538,9 +538,14 @@ $("newsForm").addEventListener("submit",async e=>{
   await saveFile("articles/"+n.slug+".html",buildArticleHTML(n),"Publish article page");
   await saveFile(NEWS,JSON.stringify(updated,null,2),old?"Update news":"Publish news");
 
-  const verified=await readJSON(NEWS);
+  // Verify through the authenticated GitHub Contents API, not raw.githubusercontent.com.
+  // The public raw CDN can briefly serve an older cached news.json immediately after a commit.
+  const verifiedFile=await readFile(NEWS);
+  if(!verifiedFile.data)throw new Error("GitHub-এ news.json পাওয়া যায়নি; সংরক্ষণ যাচাই করা সম্ভব হয়নি।");
+  const verified=JSON.parse(verifiedFile.data);
+  if(!Array.isArray(verified))throw new Error("GitHub-এর news.json সঠিক JSON তালিকা নয়।");
   if(!verified.some(item=>item&&item.slug===n.slug&&item.title===n.title)){
-   throw new Error("GitHub-এ নিউজ সংরক্ষণ যাচাই করা যায়নি। আবার চেষ্টা করুন।");
+   throw new Error("GitHub-এ নিউজ লেখা হয়েছে, কিন্তু নতুন তালিকায় পাওয়া যায়নি। কিছুক্ষণ পর তালিকা রিফ্রেশ করুন।");
   }
 
   editingSlug=null;
