@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const W=1200,H=1200,F='"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif';
-function img(src){return new Promise(resolve=>{if(!src)return resolve(null);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>{const fallback=new Image();fallback.onload=()=>resolve(fallback);fallback.onerror=()=>resolve(null);fallback.src=src;};im.src=src;});}
+function img(src){return new Promise(resolve=>{if(!src)return resolve(null);const load=(url)=>new Promise(done=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>done(im);im.onerror=()=>done(null);im.src=url;});(async()=>{let result=await load(src);if(!result){try{const u=new URL(src,document.baseURI);if(u.origin!==location.origin){const proxy='https://images.weserv.nl/?url='+encodeURIComponent(u.host+u.pathname+u.search)+'&output=jpg';result=await load(proxy);}}catch(e){}}resolve(result);})();});}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function cover(c,i,x,y,w,h,r){c.save();rr(c,x,y,w,h,r);c.clip();const s=Math.max(w/i.naturalWidth,h/i.naturalHeight),dw=i.naturalWidth*s,dh=i.naturalHeight*s;c.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);c.restore();}
 function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').trim().split(/\s+/)){const n=line?line+' '+word:word;if(c.measureText(n).width<=max){line=n;continue;}if(line)out.push(line);line='';for(const ch of Array.from(word)){if(c.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}}if(line)out.push(line);return out;}
@@ -49,5 +49,5 @@ async function create(d){
  return c;
 }
 function download(c){return new Promise((resolve,reject)=>c.toBlob(blob=>{if(!blob)return reject(new Error('PNG তৈরি হয়নি'));const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Barguna-Voice-News-Card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);resolve();},'image/png'));}
-window.BDPhotoCard={build:'20261227-barguna-voice-live-v8',create,download:async d=>download(await create(d))};
+window.BDPhotoCard={build:'20261227-cors-safe-v11',create,download:async d=>download(await create(d))};
 })();
