@@ -11,7 +11,7 @@ async function create(d){
  const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
  const category=String(d.category||'সর্বশেষ সংবাদ').trim();
  const source=d.sourceImage,photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
- const logoSrc=d.logo||'images/barguna-voice-logo6.svg';
+ const logoSrc=d.logo||'/BD-Barguna-News/images/barguna-voice-logo6.svg';
  const [logo,photo]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),img(photoSrc)]);
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  // Barguna Voice: red newsroom frame inspired by the supplied reference.
