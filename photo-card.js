@@ -8,7 +8,7 @@ function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').
 async function create(d){
  if(document.fonts?.ready)try{await document.fonts.ready;}catch(e){}
  const title=String(d.title||'সর্বশেষ সংবাদ').replace(/\s+/g,' ').trim();
- const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\\s*/,'').trim();
+ const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
  const category=String(d.category||'সর্বশেষ সংবাদ').trim();
  const source=d.sourceImage,photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
  const logoSrc=d.logo||'/BD-Barguna-News/images/barguna-voice-logo6.svg';
