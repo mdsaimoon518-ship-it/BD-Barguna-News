@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<script src="photo-card.js?v=20261227-barguna-voice-live-v8"></script>
+<script src="photo-card.js?v=20261227-all-news-v9"></script>
 <meta charset="UTF-8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1816426000436287" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -900,7 +900,7 @@ function updateFeaturedNews(items){
  if(body){
   const summary=String(n.summary||n.details||n.body||'').replace(/\s+/g,' ').trim().slice(0,240);
   const date=n.date||n.publishedAt||n.createdAt||'';
-  body.innerHTML='<span class="category">'+esc(n.category||'সর্বশেষ সংবাদ')+'</span><h1><a href="'+detail+'">'+esc(n.title)+'</a></h1>'+(summary?'<p class="summary">'+esc(summary)+'</p>':'')+'<div class="meta">'+(date?'প্রকাশের তারিখ: '+esc(date)+' · ':'')+'Barguna Voice</div><a class="hero-read" href="'+detail+'">বিস্তারিত পড়ুন →</a>';
+  body.innerHTML='<span class="category">'+esc(n.category||'সর্বশেষ সংবাদ')+'</span><h1><a href="'+detail+'">'+esc(n.title)+'</a></h1>'+(summary?'<p class="summary">'+esc(summary)+'</p>':'')+'<div class="meta">'+(date?'প্রকাশের তারিখ: '+esc(date)+' · ':'')+'Barguna Voice</div><a class="hero-read" href="'+detail+'">বিস্তারিত পড়ুন →</a><div class="share-row"><button type="button" class="download-card-btn" data-card-image="'+esc(image)+'" data-card-date="'+esc(date)+'" data-card-category="'+esc(n.category||'সর্বশেষ সংবাদ')+'" data-card-title="'+esc(n.title)+'" data-card-url="'+esc(new URL(detail,location.href).href)+'">🖼️ ফটো কার্ড তৈরি</button></div>';
  }
 }
 function showBreaking(items){const root=document.getElementById('breakingTicker');if(!root)return;const list=Array.isArray(items)?items.filter(n=>n&&n.title&&(n.breaking===true||n.breaking==='true'||n.breaking===1||n.autoImported===true)).sort((a,b)=>Date.parse(b.date||b.publishedAt||b.createdAt||0)-Date.parse(a.date||a.publishedAt||a.createdAt||0)).slice(0,8):[];if(!list.length){root.innerHTML='<span>বরগুনা ও দেশের গুরুত্বপূর্ণ খবর জানতে চোখ রাখুন Barguna Voice-এ।</span>';return;}const links=list.map(n=>'<a href="'+articlePath(n,items.indexOf(n))+'">'+esc(n.title)+'</a>').join('');root.innerHTML='<div class="ticker-run">'+links+links+'</div>';}
@@ -1004,7 +1004,7 @@ async function fetchLatestNews(){let lastError;for(let attempt=0;attempt<4;attem
 fetchLatestNews().then(news=>Promise.all([Promise.resolve(news),fetch(siteBase+'videos.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch(siteBase+'poll.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch(siteBase+'live.json'+cacheBust,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([news,videos,polls,live])=>{allNews=news;allVideos=videos;renderBargunaPhotoGallery(news);showBreaking(news);updateFeaturedNews(news);showSpecialNews(news);showNews(allNews,activeCategory);showVideos(allVideos);showLive(live);showPoll(polls);database?database.ref('articleViews').once('value').then(snapshot=>{viewCounts=snapshot.val()||{};showPopular(allNews)}).catch(()=>showPopular(allNews)):showPopular(allNews)}).catch(err=>{document.getElementById('newsCards').innerHTML='<div class="empty"><strong>সংবাদ লোড করা যায়নি</strong>পেজটি আবার রিফ্রেশ করুন। ('+esc(err.message)+')</div>';document.getElementById('moreNews').innerHTML=''}));
 document.addEventListener('click',async e=>{
  const b=e.target.closest('.download-card-btn');if(!b)return;
- const card=b.closest('.news-card,.list-story');const imageEl=card?.querySelector('.card-image img,.mini img');const src=(imageEl&&(imageEl.currentSrc||imageEl.src))||b.dataset.cardImage||'',title=b.dataset.cardTitle||'সর্বশেষ সংবাদ',date=b.dataset.cardDate||'',url=b.dataset.cardUrl||location.href;
+ const card=b.closest('.news-card,.list-story,.hero');const imageEl=card?.querySelector('.card-image img,.mini img,.hero-image img');const src=(imageEl&&(imageEl.currentSrc||imageEl.src))||b.dataset.cardImage||'',title=b.dataset.cardTitle||'সর্বশেষ সংবাদ',date=b.dataset.cardDate||'',url=b.dataset.cardUrl||location.href;
  const old=b.textContent;b.disabled=true;b.textContent='ফটোকার্ড তৈরি হচ্ছে…';
  try{await window.BDPhotoCard.download({title,category:b.dataset.cardCategory||'সংবাদ',date,url,image:src,sourceImage:imageEl,logo:'/BD-Barguna-News/images/barguna-voice-logo6.svg?v=20261227-new-editorial-card-v7'});}
  catch(err){alert('ফটোকার্ড তৈরি হয়নি: '+(err.message||err));}
