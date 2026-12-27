@@ -49,5 +49,5 @@ async function create(d){
  return c;
 }
 function download(c){return new Promise((resolve,reject)=>c.toBlob(blob=>{if(!blob)return reject(new Error('PNG তৈরি হয়নি'));const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Barguna-Voice-News-Card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);resolve();},'image/png'));}
-window.BDPhotoCard={build:'20261227-new-editorial-card-v4',create,download:async d=>download(await create(d))};
+window.BDPhotoCard={build:'20261227-barguna-voice-live-v8',create,download:async d=>download(await create(d))};
 })();
