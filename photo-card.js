@@ -8,7 +8,7 @@ function wrap(c,t,max){const out=[];let line='';for(const word of String(t||'').
 async function create(d){
  if(document.fonts?.ready)try{await document.fonts.ready;}catch(e){}
  const title=String(d.title||'সর্বশেষ সংবাদ').replace(/\s+/g,' ').trim();
- const date=String(d.date||new Intl.DateTimeFormat('bn-BD',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date())).replace(/^প্রকাশের তারিখ:\s*/,'').trim();
+ const rawDate=String(d.date||'').replace(/^প্রকাশের তারিখ:\s*/,'').trim();let date;if(rawDate){const parsed=new Date(rawDate);date=!Number.isNaN(parsed.getTime())?new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(parsed):rawDate;}else{date=new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());}
  const category=String(d.category||'সর্বশেষ সংবাদ').trim();
  const source=d.sourceImage,photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
  const logoSrc=d.logo||'/BD-Barguna-News/images/barguna-voice-logo6.svg';
@@ -23,7 +23,7 @@ async function create(d){
  else{x.fillStyle='#e20d19';x.font='900 55px Arial';x.fillText('BARGUNA VOICE',55,130);}
  // date and category capsule
  x.fillStyle='#e20d19';rr(x,710,72,435,104,48);x.fill();
- x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 36px "Noto Sans Bengali","Hind Siliguri",Arial';x.fillText(date.length>25?date.slice(0,25):date,927,124);
+ x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';let dateSize=36;x.font='bold '+dateSize+'px "Noto Sans Bengali","Hind Siliguri",Arial';while(x.measureText(date).width>400&&dateSize>22){dateSize-=2;x.font='bold '+dateSize+'px "Noto Sans Bengali","Hind Siliguri",Arial';}x.fillText(date,927,124);
  x.fillStyle='#252525';rr(x,850,185,295,48,22);x.fill();
  x.fillStyle='#fff';x.font='bold 25px "Noto Sans Bengali","Hind Siliguri",Arial';x.fillText(category.length>22?category.slice(0,22):category,997,209);
  // Main news photograph
@@ -37,17 +37,17 @@ async function create(d){
  const grad=x.createLinearGradient(0,850,0,1080);grad.addColorStop(0,'#e60012');grad.addColorStop(1,'#b9000c');x.fillStyle=grad;
  x.beginPath();x.moveTo(0,850);x.lineTo(1200,850);x.lineTo(1200,1078);x.lineTo(0,1078);x.closePath();x.fill();
  x.fillStyle='rgba(255,255,255,.16)';x.fillRect(45,870,7,185);x.fillRect(65,870,3,185);
- let size=62,lines=[];while(size>=34){x.font='bold '+size+'px "Noto Sans Bengali","Hind Siliguri",Arial';lines=wrap(x,title,1060);if(lines.length<=3)break;size-=2;}
- x.font='bold '+size+'px "Noto Sans Bengali","Hind Siliguri",Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=4;
- const lh=size*1.32,total=Math.min(3,lines.length)*lh;let y=964-total/2+lh/2;lines.slice(0,3).forEach(line=>{x.fillText(line,610,y);y+=lh;});x.shadowBlur=0;
+ let size=60,lines=[],maxLines=4;while(size>=24){x.font='bold '+size+'px "Noto Sans Bengali","Hind Siliguri",Arial';lines=wrap(x,title,1050);if(lines.length<=maxLines&&lines.length*size*1.16<=204)break;size-=2;}if(lines.length>maxLines){size=24;x.font='bold '+size+'px "Noto Sans Bengali","Hind Siliguri",Arial';lines=wrap(x,title,1050);maxLines=5;} 
+ x.font='bold '+size+'px "Noto Sans Bengali","Hind Siliguri",Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=3;
+ const shown=lines.slice(0,maxLines),lh=Math.min(size*1.16,204/shown.length),total=shown.length*lh;let y=964-total/2+lh/2;shown.forEach(line=>{x.fillText(line,610,y,1050);y+=lh;});x.shadowBlur=0;
  // brand footer
  x.fillStyle='#fff';x.fillRect(0,1090,1200,110);x.fillStyle='#e20d19';x.fillRect(0,1090,1200,7);
  x.fillStyle='#222';x.textAlign='left';x.textBaseline='middle';x.font='bold 31px Arial';x.fillText('www.bargunavoice.com',285,1148);
  x.fillStyle='#1877f2';x.beginPath();x.arc(835,1147,28,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.font='bold 35px Arial';x.textAlign='center';x.fillText('f',835,1149);
  x.fillStyle='#e60023';rr(x,880,1119,66,56,13);x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(904,1130);x.lineTo(928,1147);x.lineTo(904,1164);x.closePath();x.fill();
- x.fillStyle='#111';x.font='bold 24px Arial';x.textAlign='left';x.fillText('বরগুনা ও দেশের সর্বশেষ সংবাদ',970,1148);
+ x.fillStyle='#111';x.textAlign='left';let footSize=22;x.font='bold '+footSize+'px "Noto Sans Bengali","Hind Siliguri",Arial';while(x.measureText('বরগুনা ও দেশের সর্বশেষ সংবাদ').width>220&&footSize>14){footSize-=1;x.font='bold '+footSize+'px "Noto Sans Bengali","Hind Siliguri",Arial';}x.fillText('বরগুনা ও দেশের সর্বশেষ সংবাদ',970,1148,220);
  return c;
 }
 function download(c){return new Promise((resolve,reject)=>c.toBlob(blob=>{if(!blob)return reject(new Error('PNG তৈরি হয়নি'));const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Barguna-Voice-News-Card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);resolve();},'image/png'));}
-window.BDPhotoCard={build:'20261227-cors-safe-v11',create,download:async d=>download(await create(d))};
+window.BDPhotoCard={build:'20261227-full-text-v12',create,download:async d=>download(await create(d))};
 })();
