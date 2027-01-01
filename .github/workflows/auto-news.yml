@@ -40,18 +40,11 @@ jobs:
       - name: Generate static article pages with Facebook preview metadata
         run: python scripts/generate_rss_article_pages.py
 
-      - name: Share newly imported news to Facebook Page
-        continue-on-error: true
-        env:
-          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
-          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
-        run: python scripts/facebook_auto_share.py
-
       - name: Save updated news index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json facebook_pending.json articles/*.html
+          git add news.json articles/*.html
           if ! git diff --cached --quiet; then
             git commit -m "Automatically update latest news"
             git pull --rebase origin main
