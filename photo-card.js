@@ -11,7 +11,7 @@ async function create(d){
  const rawDate=String(d.date||'').replace(/^প্রকাশের তারিখ:\s*/,'').trim();let date;if(rawDate){const parsed=new Date(rawDate);date=!Number.isNaN(parsed.getTime())?new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(parsed):rawDate;}else{date=new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());}
  const category=String(d.category||'সর্বশেষ সংবাদ').trim();
  const source=d.sourceImage,photoSrc=d.image||(source&&(source.currentSrc||source.getAttribute('src')||source.getAttribute('data-src')||source.getAttribute('data-lazy-src')))||(Array.isArray(d.images)&&d.images.length?(typeof d.images[0]==='string'?d.images[0]:d.images.find(x=>x&&x.url)?.url||''):'');
- const logoSrc=d.logo||'/BD-Barguna-News/images/barguna-voice-logo6.svg';
+ const logoSrc=d.logo||'/BD-Barguna-News/images/barguna-voice-newyear-2027.svg';
  const [logo,photo]=await Promise.all([img(new URL(logoSrc,document.baseURI).href),img(photoSrc)]);
  const c=document.createElement('canvas');c.width=1200;c.height=1200;const x=c.getContext('2d');
  // New Barguna Voice editorial card: no legacy blue side panels or old frame.
