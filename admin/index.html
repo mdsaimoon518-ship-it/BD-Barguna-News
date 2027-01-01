@@ -112,6 +112,7 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 
 <hr>
 <h3>📚 প্রকাশিত সংবাদ পরিচালনা</h3>
+<div class="card" style="background:#fff7f7;border-color:#f1c6ce"><strong style="font-size:18px;color:#b5122b">মোট প্রকাশিত নিউজ: <span id="newsTotalCount">গণনা হচ্ছে…</span></strong><p class="note" style="margin:4px 0 0">news.json-এ যতটি প্রকাশিত সংবাদ থাকবে, এখানে স্বয়ংক্রিয়ভাবে সেই সংখ্যা দেখাবে।</p></div>
 <button id="loadNews" class="blue" type="button">সংবাদের তালিকা দেখুন</button>
 <button id="refreshAllArticles" type="button" class="gray">🔄 পুরোনো সব নিউজে নতুন ডিজাইন ও ছবি ঠিক করুন</button>
 <p class="note">এই বাটনে চাপ দিলে প্রকাশিত সব নিউজের আর্টিকেল পেজ নতুন টেমপ্লেটে আপডেট হবে; নিউজের লেখা বা ছবি মুছবে না।</p>
@@ -233,10 +234,12 @@ async function checkSiteHealth(){
   if(!Array.isArray(items))throw new Error("news.json-এর ফরম্যাট JSON array নয়");
   const published=items.filter(item=>item&&typeof item.title==="string"&&item.title.trim());
   count.textContent="প্রকাশিত নিউজ: "+published.length+"টি";
+  const totalDisplay=$("newsTotalCount");if(totalDisplay)totalDisplay.textContent=published.length.toLocaleString("bn-BD")+"টি";
   status.textContent="সফল: নিউজ ফাইল পাওয়া গেছে। সর্বশেষ নিউজ: "+(published[0]?.title||"তথ্য নেই");
   status.style.color="#087b42";
  }catch(error){
   count.textContent="নিউজের সংখ্যা যাচাই করা যায়নি";
+  const totalDisplay=$("newsTotalCount");if(totalDisplay)totalDisplay.textContent="যাচাই হয়নি";
   status.textContent="সমস্যা: "+error.message;
   status.style.color="#b42318";
  }finally{if(button)button.disabled=false;}
