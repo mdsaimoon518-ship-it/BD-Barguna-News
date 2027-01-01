@@ -718,6 +718,24 @@ header .search button:hover{filter:brightness(1.07);transform:translateY(-1px)}
     <span aria-hidden="true" style="font-size:clamp(27px,5vw,44px)">✨</span>
   </div>
 </section>
+<script>
+(function(){
+  function ensureNewYearBanner(){
+    var old=document.getElementById('victoryMonthBanner');
+    if(old) old.remove();
+    var banner=document.getElementById('newYearBanner');
+    if(!banner){
+      var host=document.querySelector('.victory-month')||document.querySelector('header');
+      if(host){
+        host.insertAdjacentHTML('afterend','<section class="victory-month newyear-banner" id="newYearBanner" aria-label="নতুন বছরের শুভেচ্ছা" style="background:linear-gradient(112deg,#075b3b 0%,#07864e 48%,#b5122b 48%,#8f1028 100%);border-bottom:4px solid #e7bd48"><div class="victory-month-inner"><span aria-hidden="true">🎉</span><div class="victory-month-copy"><span class="victory-month-kicker">নতুন আশা · নতুন স্বপ্ন · নতুন সম্ভাবনা</span><h2>শুভ নববর্ষ ২০২৭</h2><p>নতুন বছর সবার জীবনে বয়ে আনুক সুখ, শান্তি ও সমৃদ্ধি</p></div><span aria-hidden="true">✨</span></div></section>');
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureNewYearBanner,{once:true});
+  else ensureNewYearBanner();
+})();
+</script>
+
 
 <header><div class="wrap head"><div><div class="brand"><img src="images/barguna-voice-newyear-2027.svg?v=20270101" alt="Barguna Voice লোগো"><span class="brand-name">Barguna Voice</span></div><div class="tagline">বরগুনা ও দেশের সর্বশেষ সংবাদ</div></div><form class="search" id="searchForm"><input id="q" type="search" placeholder="খবর খুঁজুন..." aria-label="খবর খুঁজুন"><button type="submit">খুঁজুন</button></form></div></header>
 <nav aria-label="প্রধান বিভাগ"><div class="wrap nav"><details class="more-menu"><summary aria-label="আরও মেনু">⋮</summary><div class="more-menu-panel"><a href="#latest" data-category="all">হোম</a><a href="#latest" data-category="আজকের সর্বশেষ খবর">আজকের সর্বশেষ খবর</a><a href="#videos">ভিডিও</a><a href="#bargunaPhotoGallery">ছবিতে বরগুনা</a><a href="#factCheck">তথ্য যাচাই</a><a href="#quick-links">ই-পেপার ও প্রয়োজনীয় লিংক</a><a href="admin/">অ্যাডমিন প্যানেল</a><a href="contact.html">যোগাযোগ</a></div></details><a href="#latest" data-category="all">হোম</a><a href="#latest" data-category="all">আজকের সর্বশেষ খবর</a><a href="#latest" data-category="বিশেষ সংবাদ">বিশেষ সংবাদ</a><a href="#latest" data-category="করোনাভাইরাস">করোনাভাইরাস</a><a href="#latest" data-category="বরগুনা">বরগুনা</a><a href="#latest" data-category="সম্পাদকীয়">সম্পাদকীয়</a><a href="#latest" data-category="জাতীয়">জাতীয়</a><a href="#latest" data-category="রাজধানী">রাজধানী</a><a href="#latest" data-category="সারাদেশ">সারাদেশ</a><a href="#latest" data-category="রাজনীতি">রাজনীতি</a><a href="#latest" data-category="বিশ্ব সংবাদ">বিশ্ব সংবাদ</a><a href="#latest" data-category="খেলা">খেলা</a><a href="#latest" data-category="বিনোদন">বিনোদন</a><a href="#latest" data-category="অর্থনীতি">অর্থনীতি</a><a href="#latest" data-category="টেক">টেক</a><a href="#latest" data-category="শিক্ষা">শিক্ষা</a><a href="#latest" data-category="স্বাস্থ্য">স্বাস্থ্য</a><a href="#latest" data-category="চাকরি">চাকরি</a><a href="#latest" data-category="সোশ্যাল মিডিয়া">সোশ্যাল মিডিয়া</a><a href="#latest" data-category="আইন-আদালত">আইন-আদালত</a><a href="#latest" data-category="প্রজন্ম">প্রজন্ম</a><a href="#latest" data-category="প্রবাস">প্রবাস</a><a href="#latest" data-category="ক্যাম্পাস">ক্যাম্পাস</a><a href="#latest" data-category="সাহিত্য">সাহিত্য</a><a href="#latest" data-category="ধর্ম">ধর্ম</a><a href="#latest" data-category="ছবি">ছবি</a><a href="#videos">ভিডিও</a><a href="#quick-links">ই-পেপার</a><a href="#latest" data-category="English">English</a></div></nav>
