@@ -1,4 +1,4 @@
-const CACHE_NAME='barguna-voice-shell-v40';
+const CACHE_NAME='barguna-voice-shell-v41';
 const APP_ROOT='/BD-Barguna-News/';
 const SHELL=[APP_ROOT,APP_ROOT+'manifest.webmanifest',APP_ROOT+'images/barguna-voice-newyear-2027.svg?v=20270101'];
 const STATIC_FILE=/\.(?:css|js|mjs|svg|png|jpe?g|webp|gif|ico|woff2?|ttf)$/i;
